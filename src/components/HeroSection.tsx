@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { eventPhotos, EVENT_PHOTO_EYEBROW } from "@/data/eventPhotos";
@@ -30,14 +31,43 @@ const Particle = ({ delay }: { delay: number }) => (
 
 const HeroSection = ({ active = true }: { active?: boolean }) => {
   // Golden Jubilee photos, scrolling through on a loop.
-  const { photoIndex } = usePhotoSlideshow(eventPhotos, active);
-  const photo = eventPhotos[photoIndex];
+  // After the last photo, the campus video plays in the same frame, then the loop starts again.
+  const { photoIndex, next, onExtraSlide: showVideo } = usePhotoSlideshow(eventPhotos, active, { extraSlide: true });
+  const photo = eventPhotos[Math.min(photoIndex, eventPhotos.length - 1)];
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (showVideo) {
+      video.currentTime = 0;
+      video.play().catch(() => next()); // if the video cannot play, carry on with the photos
+    } else {
+      video.pause();
+    }
+  }, [showVideo, next]);
 
   return (
     // Phones: full screen, photo on top. Tablet/desktop: 3:2, close to the photos' own shape, so they show whole.
     <section className="relative h-[calc(100svh-72px)] min-h-[500px] md:h-auto md:min-h-0 md:aspect-[3/2] overflow-hidden bg-secondary">
       <div className="absolute inset-0">
-        <PhotoSlideshow photos={eventPhotos} index={photoIndex} />
+        <PhotoSlideshow photos={eventPhotos} index={Math.min(photoIndex, eventPhotos.length - 1)} />
+        {/* Campus video: plays after the last photo (muted, no controls), then hands back to the photos */}
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${showVideo ? "opacity-100" : "opacity-0"}`}
+          poster="/videos/campus-hero-poster.jpg"
+          muted
+          playsInline
+          preload="auto"
+          onEnded={next}
+          onError={() => showVideo && next()}
+          aria-hidden={!showVideo}
+          data-testid="hero-campus-video"
+        >
+          <source src="/videos/campus-hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/videos/campus-hero-1080.mp4" type="video/mp4" />
+        </video>
         {/* Shade along the bottom, behind the text */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 md:h-2/5 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
       </div>
@@ -71,10 +101,10 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
                 className="border-l-2 border-gold pl-4 md:pl-5 mb-4 md:mb-5"
               >
                 <p className="text-gold-light text-[11px] md:text-xs uppercase tracking-[0.25em] font-medium mb-1.5 text-shadow">
-                  {EVENT_PHOTO_EYEBROW}
+                  {showVideo ? "Life at S-VYASA" : EVENT_PHOTO_EYEBROW}
                 </p>
                 <p className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-foreground text-shadow-lg leading-tight">
-                  {photo.caption}
+                  {showVideo ? "Prashanti Kutiram & Global City Campuses" : photo.caption}
                 </p>
               </motion.div>
             </AnimatePresence>

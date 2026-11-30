@@ -5,7 +5,6 @@ import MegaFooter from "@/components/MegaFooter";
 import FloatingActions from "@/components/FloatingActions";
 import ScrollProgress from "@/components/society/ScrollProgress";
 import HeroSection from "@/components/HeroSection";
-import CampusHeroVideo from "@/components/CampusHeroVideo";
 import StatsSection from "@/components/StatsSection";
 import PresidentsNote from "@/components/PresidentsNote";
 import ChancellorsNote from "@/components/ChancellorsNote";
@@ -72,7 +71,6 @@ const Index = () => {
         <MegaMenuHeader />
         <main>
           <HeroSection active={!isLoading} />
-          <CampusHeroVideo />
           <StatsSection />
           <AnnouncementsTicker />
           <ProgramsSection />
