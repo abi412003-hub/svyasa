@@ -1,6 +1,7 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState, useCallback, useEffect } from "react";
-import { FileText, Download, Star, Award, Building2, Users, Eye, X, ExternalLink, AlertCircle } from "lucide-react";
+import { FileText, Download, Star, Award, Building2, Users, Eye, X, ExternalLink, AlertCircle, BookOpen, Files } from "lucide-react";
+import { Link } from "react-router-dom";
 import { disclosureCategories, MDDocument, MDCategory } from "./mandatoryDisclosureData";
 
 const categoryIcons: Record<string, React.ElementType> = {
@@ -8,6 +9,8 @@ const categoryIcons: Record<string, React.ElementType> = {
   star: Star,
   building: Building2,
   people: Users,
+  book: BookOpen,
+  file: Files,
 };
 
 function usePdfBlobUrl(pdfPath: string | null) {
@@ -275,7 +278,27 @@ const DocumentCard = ({ doc, index, isInView, baseDelay, onPreview }: DocumentCa
             {doc.title}
           </h3>
 
-          {doc.pdfPath ? (
+          {doc.link ? (
+            doc.link.external ? (
+              <a
+                href={doc.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg text-primary bg-primary/5 hover:bg-primary hover:text-white transition-all duration-300"
+              >
+                <ExternalLink className="w-4 h-4" />
+                {doc.link.label}
+              </a>
+            ) : (
+              <Link
+                to={doc.link.href}
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg text-primary bg-primary/5 hover:bg-primary hover:text-white transition-all duration-300"
+              >
+                <ExternalLink className="w-4 h-4" />
+                {doc.link.label}
+              </Link>
+            )
+          ) : doc.pdfPath ? (
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => onPreview(doc)}

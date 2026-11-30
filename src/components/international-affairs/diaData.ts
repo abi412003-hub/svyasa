@@ -47,10 +47,10 @@ export const exploreLinks = [
 ];
 
 export const socialLinks = [
-  { name: "Facebook", url: "https://www.facebook.com/svyasauniversity", icon: "facebook", color: "#1877F2" },
-  { name: "Twitter", url: "https://twitter.com/svyasa", icon: "twitter", color: "#1DA1F2" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/school/svyasa/", icon: "linkedin", color: "#0A66C2" },
-  { name: "Instagram", url: "https://www.instagram.com/svyasauniversity/", icon: "instagram", color: "#E4405F" },
+  { name: "Facebook", url: "https://www.facebook.com/svyasayoga", icon: "facebook", color: "#1877F2" },
+  { name: "Twitter", url: "https://x.com/Svyasa_soas", icon: "twitter", color: "#1DA1F2" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/s-vyasa-school-of-advanced-studies/", icon: "linkedin", color: "#0A66C2" },
+  { name: "Instagram", url: "https://www.instagram.com/svyasa.university", icon: "instagram", color: "#E4405F" },
   { name: "YouTube", url: "https://www.youtube.com/c/SVYASA", icon: "youtube", color: "#FF0000" },
 ];
 

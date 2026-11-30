@@ -49,11 +49,11 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
 };
 
 const socialLinks = [
-  { icon: Facebook, label: "Facebook", color: "hover:bg-blue-600", href: "https://www.facebook.com/svyasauniversity" },
-  { icon: Instagram, label: "Instagram", color: "hover:bg-pink-600", href: "https://www.instagram.com/svyasauniversity" },
-  { icon: Twitter, label: "Twitter", color: "hover:bg-sky-500", href: "https://twitter.com/svyasa" },
-  { icon: Youtube, label: "YouTube", color: "hover:bg-red-600", href: "https://www.youtube.com/@svyasa" },
-  { icon: Linkedin, label: "LinkedIn", color: "hover:bg-blue-700", href: "https://www.linkedin.com/school/svyasa" },
+  { icon: Facebook, label: "Facebook", color: "hover:bg-blue-600", href: "https://www.facebook.com/svyasayoga" },
+  { icon: Instagram, label: "Instagram", color: "hover:bg-pink-600", href: "https://www.instagram.com/svyasa.university" },
+  { icon: Twitter, label: "X (Twitter)", color: "hover:bg-sky-500", href: "https://x.com/Svyasa_soas" },
+  { icon: Youtube, label: "YouTube", color: "hover:bg-red-600", href: "https://www.youtube.com/@svyasablr" },
+  { icon: Linkedin, label: "LinkedIn", color: "hover:bg-blue-700", href: "https://www.linkedin.com/company/s-vyasa-school-of-advanced-studies/" },
 ];
 
 const Footer = () => {
