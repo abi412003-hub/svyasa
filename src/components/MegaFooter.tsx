@@ -55,6 +55,7 @@ const prashantiPrograms: ProgramGroup[] = [
       { label: "YIC", href: "/courses/yoga-instructor-course" },
       { label: "SMET", href: "/courses/self-management-excessive-tension" },
       { label: "Ayurveda Lifestyle", href: "/courses/ayurveda-lifestyle-management" },
+      { label: "PDC", href: "/personality-development-camp" },
     ],
   },
   {
