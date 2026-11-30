@@ -7,6 +7,7 @@ import NewsEventsHero from "@/components/news-events/NewsEventsHero";
 import NewsGrid from "@/components/news-events/NewsGrid";
 import EventsTimeline from "@/components/news-events/EventsTimeline";
 import NewsEventsCTA from "@/components/news-events/NewsEventsCTA";
+import WatchVideos from "@/components/news-events/WatchVideos";
 
 type TabType = "news" | "events";
 
@@ -116,6 +117,9 @@ const NewsEvents = () => {
           </AnimatePresence>
         </div>
       </section>
+
+      {/* Watch Video */}
+      <WatchVideos />
 
       <NewsEventsCTA />
     </Layout>
