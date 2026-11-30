@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { programs, Program } from "./programsData";
 import ProgramFilters from "./ProgramFilters";
@@ -12,6 +13,15 @@ interface Filters {
 }
 
 const ProgramCatalog = () => {
+  // "Explore Programs" links here as /admissions#programmes: scroll straight to the catalogue.
+  const location = useLocation();
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (location.hash !== "#programmes") return;
+    const t = window.setTimeout(() => sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    return () => window.clearTimeout(t);
+  }, [location.hash]);
+
   const [filters, setFilters] = useState<Filters>({
     campus: [],
     level: [],
@@ -116,7 +126,7 @@ const ProgramCatalog = () => {
   }, [filteredPrograms]);
 
   return (
-    <section className="py-16 bg-cream">
+    <section ref={sectionRef} id="programmes" className="py-16 bg-cream scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Filters Sidebar */}
