@@ -39,6 +39,10 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    // iPhone Safari only autoplays when the video is muted as a property and an attribute.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
     if (showVideo) {
       video.currentTime = 0;
       video.play().catch(() => next()); // if the video cannot play, carry on with the photos

@@ -12,6 +12,9 @@ import { newsVideos, type NewsVideo } from "./newsVideosData";
 interface YTPlayer {
   playVideo: () => void;
   pauseVideo: () => void;
+  mute: () => void;
+  unMute: () => void;
+  getPlayerState: () => number;
   destroy: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getDuration: () => number;
@@ -75,8 +78,24 @@ interface PlayerProps {
   registerControls: (c: PlayerControls | null) => void;
 }
 
+/**
+ * iPhone (and some Android browsers) only allow sound when the visitor taps the video
+ * itself. When the next video starts automatically and sound is refused, it plays
+ * muted and this button turns the sound on with one tap.
+ */
+const TapForSound = ({ onTap }: { onTap: () => void }) => (
+  <button
+    type="button"
+    onClick={onTap}
+    className="absolute left-1/2 top-4 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-navy shadow-lg ring-4 ring-primary/30 animate-pulse"
+  >
+    <Volume2 className="h-4 w-4" /> Tap for sound
+  </button>
+);
+
 const FilePlayer = ({ video, onEnded, registerControls }: PlayerProps & { video: Extract<NewsVideo, { type: "file" }> }) => {
   const ref = useRef<HTMLVideoElement>(null);
+  const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -84,12 +103,25 @@ const FilePlayer = ({ video, onEnded, registerControls }: PlayerProps & { video:
     registerControls({ play: () => void el.play().catch(() => {}), pause: () => el.pause() });
     el.muted = false;
     el.play().catch(() => {
-      /* autoplay with sound blocked: controls stay visible so the visitor can press play */
+      // Sound refused (iPhone Safari after an automatic move): play muted instead.
+      el.muted = true;
+      el.play().catch(() => {});
+      setNeedsTap(true);
     });
     return () => registerControls(null);
   }, [registerControls]);
 
+  const unmute = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.muted = false;
+    void el.play().catch(() => {});
+    setNeedsTap(false);
+  };
+
   return (
+    <>
+    {needsTap && <TapForSound onTap={unmute} />}
     <video
       ref={ref}
       src={video.src}
@@ -100,14 +132,18 @@ const FilePlayer = ({ video, onEnded, registerControls }: PlayerProps & { video:
       onEnded={onEnded}
       className="h-full w-full bg-black object-contain"
       data-testid="watch-video-file"
+      onVolumeChange={(e) => !e.currentTarget.muted && setNeedsTap(false)}
     />
+    </>
   );
 };
 
 const YouTubePlayer = ({ video, onEnded, registerControls }: PlayerProps & { video: Extract<NewsVideo, { type: "youtube" }> }) => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<YTPlayer | null>(null);
   const onEndedRef = useRef(onEnded);
   onEndedRef.current = onEnded;
+  const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
     let player: YTPlayer | null = null;
@@ -124,7 +160,18 @@ const YouTubePlayer = ({ video, onEnded, registerControls }: PlayerProps & { vid
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
           onReady: (e) => {
+            playerRef.current = e.target;
             e.target.playVideo();
+            // If the browser refused to start it with sound (iPhone), play muted + offer "Tap for sound".
+            window.setTimeout(() => {
+              if (cancelled) return;
+              const state = e.target.getPlayerState();
+              if (state !== 1 && state !== 3 && state !== 0) {
+                e.target.mute();
+                e.target.playVideo();
+                setNeedsTap(true);
+              }
+            }, 2500);
             registerControls({ play: () => e.target.playVideo(), pause: () => e.target.pauseVideo() });
             if (import.meta.env.DEV) (window as unknown as { __watchVideoYT?: YTPlayer }).__watchVideoYT = e.target;
           },
@@ -142,7 +189,18 @@ const YouTubePlayer = ({ video, onEnded, registerControls }: PlayerProps & { vid
     };
   }, [video.videoId, registerControls]);
 
-  return <div ref={mountRef} className="h-full w-full bg-black [&>iframe]:h-full [&>iframe]:w-full" />;
+  const unmute = () => {
+    playerRef.current?.unMute();
+    playerRef.current?.playVideo();
+    setNeedsTap(false);
+  };
+
+  return (
+    <>
+      {needsTap && <TapForSound onTap={unmute} />}
+      <div ref={mountRef} className="h-full w-full bg-black [&>iframe]:h-full [&>iframe]:w-full" />
+    </>
+  );
 };
 
 const InstagramEmbed = ({ video }: { video: Extract<NewsVideo, { type: "instagram" }> }) => (
@@ -325,7 +383,7 @@ const WatchVideos = ({ videos = newsVideos }: { videos?: NewsVideo[] }) => {
                 const sizeClass =
                   video.orientation === "landscape"
                     ? "w-[min(88vw,800px)] aspect-video"
-                    : "h-[min(70vh,560px)] aspect-[9/16]";
+                    : "h-[min(68svh,560px)] aspect-[9/16]";
                 return (
                   <div
                     key={video.id}
@@ -351,7 +409,7 @@ const WatchVideos = ({ videos = newsVideos }: { videos?: NewsVideo[] }) => {
                       </div>
                       <div
                         className={`mt-3 flex items-start gap-2 transition-opacity ${isActive ? "opacity-100" : "opacity-0"}`}
-                        style={{ maxWidth: video.orientation === "landscape" ? "min(88vw,800px)" : "calc(min(70vh,560px) * 9 / 16)" }}
+                        style={{ maxWidth: video.orientation === "landscape" ? "min(88vw,800px)" : "calc(min(68svh,560px) * 9 / 16)" }}
                       >
                         <SourceBadge video={video} />
                         <p className="line-clamp-2 text-sm font-medium text-white/90">{video.title}</p>
