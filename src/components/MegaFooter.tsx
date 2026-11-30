@@ -10,51 +10,135 @@ import {
   Twitter,
   Youtube,
   Linkedin,
-  ExternalLink
+  ExternalLink,
+  Leaf
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import svyasaLogo from "@/assets/svyasa-footer-logo.png";
 import { GLOBAL_CITY_CAMPUS, PRASHANTI_KUTIRAM } from "@/config/campusLocations";
 
-const gccPrograms = [
-  { label: "BCA", href: "/programs/bca" },
-  { label: "BBA", href: "/programs/bba" },
-  { label: "B.Com", href: "/programs/bcom" },
-  { label: "B.Tech", href: "/programs/btech" },
-  { label: "B.Sc. Computer Science", href: "/courses/bsc-computer-science" },
-  { label: "B.Sc. Psychology (Clinical)", href: "/courses/bsc-clinical-psychology" },
-  { label: "Bachelor of Occupational Therapy (BOT)", href: "/courses/bachelor-of-occupational-therapy" },
-  { label: "MBA", href: "/programs/mba" },
-  { label: "MCA", href: "/programs/mca" },
-  { label: "M.Sc. Computer Science", href: "/programs/msc" },
-  { label: "M.Sc. Psychology (Clinical)", href: "/courses/msc-clinical-psychology" },
-  { label: "Ph.D Computer Science and Applications", href: "/courses/phd-computer-science" },
-  { label: "Ph.D Computer Science and Engineering", href: "/courses/phd-computer-science-engineering" },
-  { label: "Ph.D Commerce and Management", href: "/courses/phd-commerce-management" },
-  { label: "Ph.D Applied Sciences", href: "/courses/phd-applied-sciences" },
-  { label: "Ph.D Allied Sciences", href: "/courses/phd-allied-sciences" },
-  { label: "Ph.D English", href: "/courses/phd-english" },
+type ProgramLink = { label: string; href: string };
+type ProgramGroup = { group: string; title: string; items: ProgramLink[] };
+
+const prashantiPrograms: ProgramGroup[] = [
+  {
+    group: "UG",
+    title: "Undergraduate",
+    items: [
+      { label: "B.Sc. Yoga Therapy", href: "/courses/bsc-yoga-therapy" },
+      { label: "B.Sc. Yoga & Vedic Wellness", href: "/courses/bsc-yoga-vedic-therapy" },
+      { label: "BNYS", href: "/courses/bnys" },
+      { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
+    ],
+  },
+  {
+    group: "PG",
+    title: "Postgraduate",
+    items: [
+      { label: "M.Sc. Yoga Therapy", href: "/courses/msc-yoga-therapy" },
+      { label: "M.Sc. Yoga & Vedic Wellness", href: "/courses/msc-yoga-vedic-therapy" },
+      { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
+      { label: "M.A. Yoga Darshanam", href: "/courses/master-of-arts-yoga-darshanam" },
+      { label: "MPT", href: "/courses/master-of-physiotherapy" },
+      { label: "PG Dip. Yoga Therapy", href: "/courses/pg-diploma-yoga-therapy" },
+    ],
+  },
+  {
+    group: "Ph.D",
+    title: "Doctoral",
+    items: [{ label: "Ph.D Yoga", href: "/courses/phd-yoga" }],
+  },
+  {
+    group: "Short-Term",
+    title: "Short-Term Courses",
+    items: [
+      { label: "YIC", href: "/courses/yoga-instructor-course" },
+      { label: "SMET", href: "/courses/self-management-excessive-tension" },
+      { label: "Ayurveda Lifestyle", href: "/courses/ayurveda-lifestyle-management" },
+    ],
+  },
+  {
+    group: "Distance",
+    title: "Distance Learning",
+    items: [
+      { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-distance" },
+      { label: "M.Sc. Yoga", href: "/courses/msc-yoga-distance" },
+      { label: "YIC", href: "/courses/yic-distance" },
+      { label: "DYT", href: "/courses/dyt-distance" },
+    ],
+  },
 ];
 
-const prashanthiPrograms = [
-  { label: "B.Sc. Yoga Therapy", href: "/courses/bsc-yoga-therapy" },
-  { label: "B.Sc. Yoga & Vedic Wellness", href: "/courses/bsc-yoga-vedic-therapy" },
-  { label: "BNYS", href: "/courses/bnys" },
-  { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
-  { label: "M.Sc. Yoga Therapy", href: "/courses/msc-yoga-therapy" },
-  { label: "M.Sc. Yoga & Vedic Wellness", href: "/courses/msc-yoga-vedic-therapy" },
-  { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
-  { label: "M.A. Yoga Darshanam", href: "/courses/master-of-arts-yoga-darshanam" },
-  { label: "Ph.D Yoga", href: "/courses/phd-yoga" },
-  { label: "Aerial Yoga", href: "/courses/aerial-yoga-teacher-training" },
-  { label: "YIC", href: "/courses/yoga-instructor-course" },
-  { label: "Ayurveda Lifestyle Management", href: "/courses/ayurveda-lifestyle-management" },
-  { label: "SMET", href: "/courses/self-management-excessive-tension" },
-  { label: "B.Sc. Yoga (Distance)", href: "/courses/bsc-yoga-distance" },
-  { label: "M.Sc. Yoga (Distance)", href: "/courses/msc-yoga-distance" },
-  { label: "YIC (Distance)", href: "/courses/yic-distance" },
-  { label: "DYT (Distance)", href: "/courses/dyt-distance" },
+const gccPrograms: ProgramGroup[] = [
+  {
+    group: "UG",
+    title: "Undergraduate",
+    items: [
+      { label: "B.Tech", href: "/programs/btech" },
+      { label: "BCA", href: "/programs/bca" },
+      { label: "BBA", href: "/programs/bba" },
+      { label: "B.Com", href: "/programs/bcom" },
+      { label: "B.Sc. CS", href: "/courses/bsc-computer-science" },
+      { label: "B.Sc. Psychology", href: "/courses/bsc-clinical-psychology" },
+      { label: "BOT", href: "/courses/bachelor-of-occupational-therapy" },
+    ],
+  },
+  {
+    group: "PG",
+    title: "Postgraduate",
+    items: [
+      { label: "MBA", href: "/programs/mba" },
+      { label: "MCA", href: "/programs/mca" },
+      { label: "M.Sc. CS", href: "/programs/msc" },
+      { label: "M.Sc. Psychology", href: "/courses/msc-clinical-psychology" },
+    ],
+  },
+  {
+    group: "Ph.D",
+    title: "Doctoral",
+    items: [
+      { label: "CS & Applications", href: "/courses/phd-computer-science" },
+      { label: "CSE", href: "/courses/phd-computer-science-engineering" },
+      { label: "Commerce & Mgmt", href: "/courses/phd-commerce-management" },
+      { label: "Applied Sciences", href: "/courses/phd-applied-sciences" },
+      { label: "Allied Sciences", href: "/courses/phd-allied-sciences" },
+      { label: "English", href: "/courses/phd-english" },
+    ],
+  },
 ];
+
+const AROGYADHAMA_URL = "https://www.svyasaarogyadhama.com";
+
+/** Campus programme list, grouped UG / PG / Ph.D / Short-Term with short tags. */
+const ProgramGroups = ({ groups, isInView, baseDelay }: { groups: ProgramGroup[]; isInView: boolean; baseDelay: number }) => (
+  <div className="space-y-4">
+    {groups.map((g, gi) => (
+      <motion.div
+        key={g.group}
+        initial={{ opacity: 0, x: -10 }}
+        animate={isInView ? { opacity: 1, x: 0 } : {}}
+        transition={{ delay: baseDelay + gi * 0.06 }}
+      >
+        <span
+          title={g.title}
+          className="inline-block mb-1.5 px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[11px] font-bold tracking-wider uppercase"
+        >
+          {g.group}
+        </span>
+        <ul className="flex flex-wrap gap-x-1 gap-y-1 text-sm text-secondary-foreground/75">
+          {g.items.map((item, i) => (
+            <li key={item.href + item.label} className="flex items-center">
+              <Link to={item.href} className="hover:text-gold transition-colors">
+                {item.label}
+              </Link>
+              {i < g.items.length - 1 && <span className="ml-1 text-secondary-foreground/30">·</span>}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    ))}
+  </div>
+);
 
 const socialLinks = [
   { icon: Facebook, label: "Facebook", color: "hover:bg-blue-600", href: "https://www.facebook.com/svyasauniversity" },
@@ -89,6 +173,36 @@ const MegaFooter = () => {
         transition={{ duration: 0.6 }}
         className="container mx-auto px-4"
       >
+        {/* Arogyadhama call-out */}
+        <motion.a
+          href={AROGYADHAMA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          whileHover={{ y: -3 }}
+          className="group relative mb-12 flex flex-col md:flex-row items-start md:items-center gap-5 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/20 via-primary/15 to-secondary-foreground/5 p-6 md:p-7 shadow-lg"
+          aria-label="Visit the Arogyadhama website (opens in a new tab)"
+        >
+          {/* shine sweep */}
+          <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 skew-x-[-20deg] bg-white/10 transition-transform duration-1000 group-hover:translate-x-[420%]" />
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold text-secondary shadow-md">
+            <Leaf className="h-7 w-7" />
+          </div>
+          <div className="flex-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Holistic Health Centre · Prashanti Kutiram</p>
+            <h3 className="font-heading text-xl md:text-2xl font-semibold mt-1">Arogyadhama — Healing through Yoga &amp; Integrative Medicine</h3>
+            <p className="text-sm text-secondary-foreground/70 mt-1">
+              Residential yoga therapy programmes for wellness and chronic conditions, backed by decades of S-VYASA research.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-secondary shadow-md transition-colors group-hover:bg-primary group-hover:text-white">
+            Visit our Arogyadhama website
+            <ExternalLink className="h-4 w-4" />
+          </span>
+        </motion.a>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Column 1: About & Contact */}
           <motion.div
@@ -104,8 +218,38 @@ const MegaFooter = () => {
               />
             </div>
 
-            {/* Global City Campus */}
+            {/* Prashanti Kutiram Campus */}
             <div className="mb-6">
+              <h4 className="text-gold font-semibold text-sm mb-3">Prashanti Kutiram Campus</h4>
+              <div className="space-y-2 text-sm text-secondary-foreground/80">
+                <div className="flex items-start gap-2">
+                  <Phone className="w-4 h-4 mt-0.5 shrink-0" />
+                  <div>
+                    <a href="tel:+918762996815" className="hover:text-gold transition-colors">+91-87629 96815</a>
+                    <span className="mx-1">|</span>
+                    <a href="tel:+917022024777" className="hover:text-gold transition-colors">+91-7022024777</a>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <a href="mailto:admissions@svyasa.org" className="hover:text-gold transition-colors">admissions@svyasa.org</a>
+                </div>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span>Vivekananda Road, Jigani, Anekal, Bengaluru – 560105</span>
+                </div>
+                <a 
+                  href={PRASHANTI_KUTIRAM.directionsUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-gold text-xs hover:underline"
+                >
+                  <ExternalLink className="w-3 h-3" /> Location Map
+                </a>
+              </div>
+            </div>
+            {/* Global City Campus */}
+            <div>
               <h4 className="text-gold font-semibold text-sm mb-3">Global City Campus</h4>
               <div className="space-y-2 text-sm text-secondary-foreground/80">
                 <div className="flex items-start gap-2">
@@ -139,90 +283,28 @@ const MegaFooter = () => {
               </div>
             </div>
 
-            {/* Prashanti Campus */}
-            <div>
-              <h4 className="text-gold font-semibold text-sm mb-3">Prashanti Kutiram Campus</h4>
-              <div className="space-y-2 text-sm text-secondary-foreground/80">
-                <div className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 mt-0.5 shrink-0" />
-                  <div>
-                    <a href="tel:+918762996815" className="hover:text-gold transition-colors">+91-87629 96815</a>
-                    <span className="mx-1">|</span>
-                    <a href="tel:+917022024777" className="hover:text-gold transition-colors">+91-7022024777</a>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <a href="mailto:admissions@svyasa.org" className="hover:text-gold transition-colors">admissions@svyasa.org</a>
-                </div>
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>Vivekananda Road, Jigani, Anekal, Bengaluru – 560105</span>
-                </div>
-                <a 
-                  href={PRASHANTI_KUTIRAM.directionsUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gold text-xs hover:underline"
-                >
-                  <ExternalLink className="w-3 h-3" /> Location Map
-                </a>
-              </div>
-            </div>
           </motion.div>
 
-          {/* Column 2: Global City Programs */}
+          {/* Column 2: Prashanti Programs */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="font-heading text-lg font-semibold mb-4">Global City Campus</h3>
-            <p className="text-xs text-gold mb-3">Programmes Offered</p>
-            <ul className="space-y-1.5">
-              {gccPrograms.map((program, index) => (
-                <motion.li
-                  key={program.label}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.3 + index * 0.02 }}
-                >
-                  <Link to={program.href} className="text-sm text-secondary-foreground/70 hover:text-gold transition-colors">
-                    {program.label}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
+            <h3 className="font-heading text-lg font-semibold mb-1">Prashanti Campus</h3>
+            <p className="text-xs text-gold mb-4">Programmes Offered</p>
+            <ProgramGroups groups={prashantiPrograms} isInView={isInView} baseDelay={0.3} />
           </motion.div>
 
-          {/* Column 3: Prashanti Programs */}
+          {/* Column 3: Global City Programs */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3 }}
           >
-            <h3 className="font-heading text-lg font-semibold mb-4">Prashanti Campus</h3>
-            <p className="text-xs text-gold mb-3">Programmes Offered</p>
-            <ul className="space-y-1.5">
-              {prashanthiPrograms.map((program, index) => (
-                <motion.li
-                  key={program.label}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.4 + index * 0.02 }}
-                >
-                  {program.href.startsWith("http") ? (
-                    <a href={program.href} target="_blank" rel="noopener noreferrer" className="text-sm text-secondary-foreground/70 hover:text-gold transition-colors">
-                      {program.label}
-                    </a>
-                  ) : (
-                    <Link to={program.href} className="text-sm text-secondary-foreground/70 hover:text-gold transition-colors">
-                      {program.label}
-                    </Link>
-                  )}
-                </motion.li>
-              ))}
-            </ul>
+            <h3 className="font-heading text-lg font-semibold mb-1">Global City Campus</h3>
+            <p className="text-xs text-gold mb-4">Programmes Offered</p>
+            <ProgramGroups groups={gccPrograms} isInView={isInView} baseDelay={0.4} />
           </motion.div>
 
           {/* Column 4: Quick Links */}
@@ -259,6 +341,20 @@ const MegaFooter = () => {
                   </Link>
                 </motion.li>
               ))}
+              <motion.li
+                initial={{ opacity: 0, x: -10 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ delay: 0.8 }}
+              >
+                <a
+                  href={AROGYADHAMA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-gold hover:underline"
+                >
+                  Arogyadhama <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </motion.li>
             </ul>
           </motion.div>
         </div>

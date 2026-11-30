@@ -45,17 +45,6 @@ const CAMPUSES: Record<
     email: string;
   }
 > = {
-  "global-city-campus": {
-    key: "gcc",
-    formType: "apply-gcc",
-    name: "S-VYASA Global City Campus",
-    short: "Global City Campus",
-    tagline: "Technology, Management & Innovation in the heart of Bengaluru",
-    image: gccCampusImage,
-    address: "Sattva Global City, Mysore Road, Rajarajeshwari Nagar, Bengaluru, Karnataka – 560059",
-    phones: ["+91-9070907066", "+91-9070907099"],
-    email: "info@svyasa.edu.in",
-  },
   "prashanti-campus": {
     key: "prashanti",
     formType: "apply-prashanti",
@@ -66,6 +55,17 @@ const CAMPUSES: Record<
     address: "Prashanti Kutiram, Vivekananda Road, Kalluballu Post, Jigani, Anekal, Bengaluru – 560105",
     phones: ["+91-8762996815", "+91-7022024777"],
     email: "admissions@svyasa.org",
+  },
+  "global-city-campus": {
+    key: "gcc",
+    formType: "apply-gcc",
+    name: "S-VYASA Global City Campus",
+    short: "Global City Campus",
+    tagline: "Technology, Management & Innovation in the heart of Bengaluru",
+    image: gccCampusImage,
+    address: "Sattva Global City, Mysore Road, Rajarajeshwari Nagar, Bengaluru, Karnataka – 560059",
+    phones: ["+91-9070907066", "+91-9070907099"],
+    email: "info@svyasa.edu.in",
   },
 };
 

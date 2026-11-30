@@ -37,7 +37,7 @@ const TrainingHome = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const course = trainingCourses.find((c) => c.id === formData.course)?.title ?? formData.course;
-    const ok = await submit(e, { ...formData, course }, "Enquiry submitted! We'll get back within 24 hours.");
+    const ok = await submit(e, { ...formData, course }, "Enquiry submitted! We'll get back to you soon.");
     if (ok) setFormData({ name: "", email: "", phone: "", course: "", message: "" });
   };
 
@@ -285,8 +285,7 @@ const TrainingHome = () => {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4 max-w-xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8">
-            <h2 className="font-heading text-3xl font-bold text-foreground mb-2">Quick Enquiry</h2>
-            <p className="text-muted-foreground text-sm">We'll get back within 24 hours</p>
+            <h2 className="font-heading text-3xl font-bold text-foreground">Quick Enquiry</h2>
           </motion.div>
 
           <form onSubmit={handleSubmit} className="space-y-4">

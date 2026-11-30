@@ -3,7 +3,7 @@ import { useState } from "react";
 import { GLOBAL_CITY_CAMPUS, PRASHANTI_KUTIRAM } from "@/config/campusLocations";
 
 const InteractiveMaps = () => {
-  const [activeTab, setActiveTab] = useState<"global" | "prashanti">("global");
+  const [activeTab, setActiveTab] = useState<"global" | "prashanti">("prashanti");
 
   const maps = {
     global: {
@@ -63,7 +63,7 @@ const InteractiveMaps = () => {
           className="flex justify-center mb-8"
         >
           <div className="inline-flex bg-white rounded-full p-1 shadow-md">
-            {(["global", "prashanti"] as const).map((tab) => (
+            {(["prashanti", "global"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}

@@ -110,15 +110,15 @@ const FloatingActions = () => {
                     <h4 className="font-semibold text-foreground mb-3">Call Us</h4>
                     <div className="space-y-2 text-sm">
                       <div>
-                        <p className="text-muted-foreground text-xs">Global City Campus</p>
-                        <a href="tel:+919070907066" className="text-primary hover:underline">
-                          +91 9070907066
-                        </a>
-                      </div>
-                      <div>
                         <p className="text-muted-foreground text-xs">Prashanti Campus</p>
                         <a href="tel:+918762996815" className="text-primary hover:underline">
                           +91 8762996815
+                        </a>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Global City Campus</p>
+                        <a href="tel:+919070907066" className="text-primary hover:underline">
+                          +91 9070907066
                         </a>
                       </div>
                     </div>

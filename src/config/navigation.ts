@@ -456,8 +456,8 @@ export const navItems: NavItem[] = [
   },
   { label: "Guests", href: "/guests" },
   { label: "Admission", href: "/admissions" },
-  { label: "Global City Campus", href: "/global-city-campus" },
   { label: "Prashanthi Campus", href: "/prashanthi-campus" },
+  { label: "Global City Campus", href: "/global-city-campus" },
   { label: "Life@S-Vyasa", href: "/life-at-svyasa" },
   { label: "International Affairs", href: "/directorate-of-international-affairs" },
   { label: "News & Events", href: "/news-events" },
@@ -479,8 +479,8 @@ export const allRoutes: NavLink[] = [
   
   // Admissions & Campus
   { label: "Admissions", href: "/admissions" },
-  { label: "Global City Campus", href: "/global-city-campus" },
   { label: "Prashanthi Campus", href: "/prashanthi-campus" },
+  { label: "Global City Campus", href: "/global-city-campus" },
   { label: "Life at S-VYASA", href: "/life-at-svyasa" },
   { label: "Contact Us", href: "/contact-us" },
   

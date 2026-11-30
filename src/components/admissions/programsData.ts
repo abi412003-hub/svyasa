@@ -695,8 +695,8 @@ export const programs: Program[] = [
 
 export const filterOptions = {
   campus: [
-    { id: "global", label: "Global Campus" },
     { id: "prashanti", label: "Prashanthi Kuteeram Campus" },
+    { id: "global", label: "Global Campus" },
   ],
   level: [
     { id: "undergraduate", label: "Undergraduate" },

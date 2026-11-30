@@ -169,7 +169,7 @@ export const NotificationsModal = ({ isOpen, onClose }: ModalProps) => {
 
 // Fee Structure Modal
 export const FeeStructureModal = ({ isOpen, onClose }: ModalProps) => {
-  const [activeTab, setActiveTab] = useState<"global" | "prashanti">("global");
+  const [activeTab, setActiveTab] = useState<"global" | "prashanti">("prashanti");
 
   const fees = {
     global: [
@@ -234,7 +234,7 @@ export const FeeStructureModal = ({ isOpen, onClose }: ModalProps) => {
 
             {/* Tabs */}
             <div className="flex border-b border-border">
-              {(["global", "prashanti"] as const).map((tab) => (
+              {(["prashanti", "global"] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}

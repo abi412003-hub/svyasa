@@ -120,8 +120,8 @@ const ContactForm = () => {
       label: "Campus Interest",
       options: [
         { value: "", label: "Select Campus" },
-        { value: "global", label: "Global City Campus" },
         { value: "prashanti", label: "Prashanti Campus" },
+        { value: "global", label: "Global City Campus" },
         { value: "both", label: "Both Campuses" },
       ],
     },

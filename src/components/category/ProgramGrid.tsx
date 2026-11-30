@@ -146,7 +146,7 @@ const ProgramGrid = ({ courses, category }: ProgramGridProps) => {
             {/* Campus Filter (if mixed) */}
             {hasMixedCampus && (
               <div className="flex gap-2">
-                {["All", "Global City", "Prashanti"].map((campus) => (
+                {["All", "Prashanti", "Global City"].map((campus) => (
                   <button
                     key={campus}
                     onClick={() => setSelectedCampus(campus)}

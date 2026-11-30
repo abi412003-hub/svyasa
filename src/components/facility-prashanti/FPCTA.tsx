@@ -77,13 +77,13 @@ const FPCTA = () => {
 
   const buttons = [
     {
-      label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      label: "Apply now for Prashanti Campus",
+      href: "/apply/prashanti-campus#apply-form",
       external: false,
     },
     {
-      label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      label: "Apply now for S-VYASA Global City Campus",
+      href: "/apply/global-city-campus#apply-form",
       external: false,
     },
     {

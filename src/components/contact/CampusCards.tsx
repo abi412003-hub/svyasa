@@ -7,16 +7,6 @@ import { GLOBAL_CITY_CAMPUS, PRASHANTI_KUTIRAM } from "@/config/campusLocations"
 const CampusCards = () => {
   const campuses = [
     {
-      name: "Global City Campus",
-      image: gccCampusImage,
-      address: "Sattva Global City, Mysore Road, Rajarajeshwari nagar, Bengaluru, Karnataka - 560059, INDIA",
-      mobile: ["+91-9070907066", "+91-9070907099"],
-      landline: "080-22639998",
-      email: "info@svyasa.edu.in",
-      mapUrl: GLOBAL_CITY_CAMPUS.directionsUrl,
-      direction: "left" as const,
-    },
-    {
       name: "Prashanti Kutiram Campus",
       image: prashantiAerialImage,
       light: true,
@@ -25,6 +15,16 @@ const CampusCards = () => {
       landline: "080-2263 9968",
       emails: ["info@svyasa.edu.in", "admissions@svyasa.org"],
       mapUrl: PRASHANTI_KUTIRAM.directionsUrl,
+      direction: "left" as const,
+    },
+    {
+      name: "Global City Campus",
+      image: gccCampusImage,
+      address: "Sattva Global City, Mysore Road, Rajarajeshwari nagar, Bengaluru, Karnataka - 560059, INDIA",
+      mobile: ["+91-9070907066", "+91-9070907099"],
+      landline: "080-22639998",
+      email: "info@svyasa.edu.in",
+      mapUrl: GLOBAL_CITY_CAMPUS.directionsUrl,
       direction: "right" as const,
     },
   ];

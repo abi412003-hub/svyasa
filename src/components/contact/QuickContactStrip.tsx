@@ -16,7 +16,6 @@ const QuickContactStrip = () => {
       title: "Email Us",
       value: "info@svyasa.edu.in",
       href: "mailto:info@svyasa.edu.in",
-      subtitle: "We respond within 24 hours",
       color: "primary",
     },
     {
@@ -82,7 +81,7 @@ const QuickContactStrip = () => {
                   <p className="text-white/90 text-lg font-semibold group-hover:text-primary transition-colors">
                     {item.value}
                   </p>
-                  <p className="text-white/60 text-sm">{item.subtitle}</p>
+                  {item.subtitle && <p className="text-white/60 text-sm">{item.subtitle}</p>}
                 </div>
               </div>
             </motion.a>

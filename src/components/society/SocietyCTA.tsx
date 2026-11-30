@@ -190,19 +190,19 @@ const SocietyCTA = () => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <CTAButton
-              href="/apply/global-city-campus#apply-form"
+              href="/apply/prashanti-campus#apply-form"
               delay={0.3}
               variant="primary"
             >
-              Apply for Global City Campus
+              Apply for Prashanti Campus
             </CTAButton>
 
             <CTAButton
-              href="/apply/prashanti-campus#apply-form"
+              href="/apply/global-city-campus#apply-form"
               delay={0.4}
               variant="secondary"
             >
-              Apply for Prashanti Campus
+              Apply for Global City Campus
             </CTAButton>
 
             <CTAButton
