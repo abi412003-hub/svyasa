@@ -543,3 +543,41 @@ body { top: 0 !important; position: static !important; }
 #google_translate_element { display: none !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 font { background: transparent !important; box-shadow: none !important; }
+
+/* Home 360° tour card: hangs from its pin and gently swings */
+@keyframes tour-swing {
+  from { transform: rotate(2.6deg); }
+  to { transform: rotate(-2.6deg); }
+}
+@keyframes tour-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes tour-shine {
+  0%, 70% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+.tour-swing {
+  transform-origin: 50% -56px;
+  animation: tour-swing 2.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.tour-swing:hover, .tour-swing:focus-within { animation-play-state: paused; }
+.tour-orbit { animation: tour-orbit 14s linear infinite; }
+.tour-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: tour-shine 6s ease-in-out infinite;
+}
+@media (max-width: 640px) {
+  @keyframes tour-swing-sm {
+    from { transform: rotate(1.6deg); }
+    to { transform: rotate(-1.6deg); }
+  }
+  .tour-swing { animation-name: tour-swing-sm; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-swing, .tour-orbit, .tour-shine::after { animation: none; }
+}

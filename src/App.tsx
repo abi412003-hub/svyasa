@@ -23,7 +23,6 @@ const FacilityPrashantiCampus = lazy(() => import("./pages/FacilityPrashantiCamp
 const Admissions = lazy(() => import("./pages/Admissions"));
 const ProgrammeFinder = lazy(() => import("./pages/ProgrammeFinder"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
-const VirtualTour = lazy(() => import("./pages/VirtualTour"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ApplyNow = lazy(() => import("./pages/ApplyNow"));
 const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
@@ -129,9 +128,9 @@ const App = () => (
           <Route path="/admissions" element={<Admissions />} />
           <Route path="/programme-finder" element={<ProgrammeFinder />} />
           <Route path="/sitemap" element={<Sitemap />} />
-          <Route path="/virtual-tour" element={<VirtualTour />} />
-          <Route path="/360-tour" element={<Navigate to="/virtual-tour" replace />} />
-          <Route path="/campus-tour" element={<Navigate to="/virtual-tour" replace />} />
+          <Route path="/virtual-tour" element={<Navigate to="/#virtual-tour" replace />} />
+          <Route path="/360-tour" element={<Navigate to="/#virtual-tour" replace />} />
+          <Route path="/campus-tour" element={<Navigate to="/#virtual-tour" replace />} />
           <Route path="/program-finder" element={<Navigate to="/programme-finder" replace />} />
           <Route path="/find-your-programme" element={<Navigate to="/programme-finder" replace />} />
           <Route path="/global-city-campus" element={<GlobalCityCampus />} />
