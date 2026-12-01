@@ -29,77 +29,54 @@
   <script src="pano2vr_player.js"></script>
   <script src="skin.js"></script>
   <script>
-    var ABOUT =
-      '<img class="imgItem" src="images/ClientLogo.png">\n' +
-      "S-VYASA (Swami Vivekananda Yoga Anusandhana Samsthana) is a Deemed to be University, NAAC A+, " +
-      "and the first full-fledged higher-education institution for Yoga in India — uniting ancient wisdom " +
-      "with modern science through UG, PG and Ph.D. programmes, research and holistic health care.\n\n" +
-      '<p class="linkBtn"><a href="/" target="_top">Visit S-VYASA</a></p>';
-
-    function parseHash() {
-      var h = location.hash.substring(1);
-      if (!h) return { node: "", view: "" };
-      var parts = h.split(",");
-      var view = "";
-      if (parts.length >= 4) view = { pan: parts[1], tilt: parts[2], fov: parts[3], projection: parts[4] };
-      return { node: parts[0], view: view };
+    // The tour exactly as published; the only change is that its welcome card is not shown.
+    function parseParams(paramsString, params) {
+      paramsString = paramsString.substring(1);
+      var firstSeparatorPos = paramsString.indexOf(",");
+      if (firstSeparatorPos != -1) {
+        params.startNode = paramsString.slice(0, firstSeparatorPos);
+        var viewingParams = paramsString.slice(firstSeparatorPos + 1).split(",");
+        if (viewingParams.length >= 3) {
+          var startView = { pan: viewingParams[0], tilt: viewingParams[1], fov: viewingParams[2] };
+          if (viewingParams.length >= 4) startView.projection = viewingParams[3];
+          params.startView = startView;
+        }
+      } else {
+        params.startNode = paramsString;
+        params.startView = "";
+      }
     }
+    var params = {};
+    parseParams(document.location.hash, params);
+    window.onhashchange = function () {
+      parseParams(window.location.hash, params);
+      pano.openNext("{" + params.startNode + "}", params.startView);
+    };
 
-    var start = parseHash();
     var pano = new pano2vrPlayer("container", { webGLFlags: { preserveDrawingBuffer: true } });
-    pano.startNode = start.node;
-    pano.startView = start.view;
-    window.addEventListener("hashchange", function () {
-      var p = parseHash();
-      if (p.node) pano.openNext("{" + p.node + "}", p.view);
-    });
-
+    pano.startNode = params.startNode;
+    pano.startView = params.startView;
     var skin = new pano2vrSkin(pano);
 
-    // Our site shows its own start card, so the tour's built-in welcome card is never shown.
-    function hideWelcome() {
-      var w = skin && skin._welcom_container;
-      if (!w) return;
-      w.style.display = "none";
-      w.style.visibility = "hidden";
-      w.style.opacity = "0";
-    }
-    hideWelcome();
+    // Hide only the welcome card (logo panel + START button).
+    if (skin._splashscreen) skin._splashscreen.style.display = "none";
 
-    // What the welcome card's START button did, minus forcing full screen.
-    var begun = false;
-    function begin() {
-      if (begun) return;
-      if (pano.getIsLoading()) return void setTimeout(begin, 120);
-      begun = true;
-      hideWelcome();
-      pano.setVariableValue("IconVisible", true);
-      pano.setVariableValue("PreLaunch", true);
-      var icons = skin._cntmastericons;
-      if (icons) {
-        icons.style.opacity = "1";
-        icons.style.visibility = icons.ggVisible ? "inherit" : "hidden";
-      }
-      if (pano.getCurrentNode() == pano.getVariableValue("StartNode")) pano.moveToDefaultViewEx(2, 0);
-      try { pano.playSound("Audio_01", "0"); } catch (e) {}
+    // Then start the tour the same way its START button does (our site already has a start card).
+    var started = false;
+    function startTour() {
+      if (started) return;
+      if (pano.getIsLoading() || !skin._welcom_container) return void setTimeout(startTour, 150);
+      started = true;
+      setTimeout(function () {
+        var enterFullscreen = pano.enterFullscreen;
+        pano.enterFullscreen = function () {}; // the site's viewer is already full-window
+        try { skin._welcom_container.onclick(); } finally { pano.enterFullscreen = enterFullscreen; }
+      }, 1200);
     }
-
-    pano.addListener("configloaded", function () {
-      try { pano.setVariableValue("info_body", ABOUT); } catch (e) {}
-      begin();
-    });
+    pano.addListener("configloaded", startTour);
 
     window.addEventListener("load", function () {
-      fetch("pano.xml", { cache: "no-cache" })
-        .then(function (r) { return r.text(); })
-        .then(function (xml) {
-          // Drop third-party credits from the right-click menu and keep every link on this site.
-          xml = xml
-            .replace(/<menulink\b[^>]*\/>/gi, "")
-            .replace(/https?:\/\/[^"'<>\s]*?\/360\/SVYASA\//gi, location.origin + "/tour360/");
-          pano.readConfigString(xml);
-        })
-        .catch(function (e) { console.error("tour config", e); });
+      pano.readConfigUrlAsync("pano.xml");
     });
   </script>
   <script src="utility.js"></script>
