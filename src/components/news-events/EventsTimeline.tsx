@@ -9,7 +9,7 @@ import type { GalleryPhoto } from "@/components/gallery/galleryData";
 import { jubileeEvents, jubileePhotos } from "@/data/jubileeEvents";
 import HighlightsReel from "@/components/news-events/HighlightsReel";
 import PMVisitShowcase from "@/components/news-events/PMVisitShowcase";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 
 interface EventItemUI {
   id: string;
@@ -59,6 +59,7 @@ const useMediaQuery = (query: string) => {
 
 const EventsTimeline = ({ onShowNews }: { onShowNews?: () => void }) => {
   const t = useT();
+  const tx = useTx();
   const { data: items, loading } = useSupabaseEvents();
   const [lightbox, setLightbox] = useState<{ photos: GalleryPhoto[]; index: number } | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -121,9 +122,9 @@ const EventsTimeline = ({ onShowNews }: { onShowNews?: () => void }) => {
       >
         <div className="flex flex-wrap items-end justify-between gap-2 mb-4">
           <div>
-            <p className="text-xs uppercase tracking-widest text-primary font-semibold">{t("events.jubileeEyebrow")}</p>
+            <p className="text-xs uppercase tracking-widest text-primary font-semibold">{tx("events.jubileeEyebrow")}</p>
             <h2 id="jubilee-highlights" className="text-2xl md:text-3xl font-heading text-navy">
-              {t("events.jubileeTitle")}
+              {tx("events.jubileeTitle")}
             </h2>
           </div>
           <p className="text-sm text-muted-foreground">{highlightPhotos.length} photos · November 2026</p>

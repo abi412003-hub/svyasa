@@ -3,7 +3,7 @@ import { BookOpen, Images, PlayCircle, Sparkles } from "lucide-react";
 import { eventPhotos } from "@/data/eventPhotos";
 import type { GalleryPhoto } from "@/components/gallery/galleryData";
 import HighlightsReel from "@/components/news-events/HighlightsReel";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 
 type Props = {
   /** Opens the shared lightbox with these photos at `index`. */
@@ -19,9 +19,10 @@ type Props = {
  */
 const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
   const t = useT();
+  const tx = useTx();
   const photos: GalleryPhoto[] = useMemo(
-    () => eventPhotos.map((p, i) => ({ id: `pm-visit-${i}`, src: p.src, alt: p.caption, category: p.caption })),
-    [],
+    () => eventPhotos.map((p, i) => ({ id: `pm-visit-${i}`, src: p.src, alt: t(p.caption), category: t(p.caption) })),
+    [t],
   );
   const featuredIndex = 1; // PM releasing the literature series
   const featured = photos[featuredIndex];
@@ -31,7 +32,8 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
   return (
     <section
       aria-labelledby="pm-visit-title"
-      className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-dark via-navy to-[#3a1d2e] p-5 text-white shadow-xl md:p-6"
+      translate="no"
+      className="notranslate relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-dark via-navy to-[#3a1d2e] p-5 text-white shadow-xl md:p-6"
     >
       {/* Soft saffron and gold light */}
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
@@ -45,13 +47,13 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            {t("pm.eyebrow")}
+            {tx("pm.eyebrow")}
           </p>
           <h2 id="pm-visit-title" className="font-heading text-2xl font-bold leading-tight md:text-4xl">
-            {t("pm.title")}
+            {tx("pm.title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">{t("pm.lead")}</p>
-          <p className="mt-3 text-sm leading-relaxed text-white/70 md:text-[15px]">{t("pm.body")}</p>
+          <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">{tx("pm.lead")}</p>
+          <p className="mt-3 text-sm leading-relaxed text-white/70 md:text-[15px]">{tx("pm.body")}</p>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {(["pm.chip1", "pm.chip2", "pm.chip3"] as const).map((k) => (
@@ -60,7 +62,7 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 ring-1 ring-white/15"
               >
                 <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden />
-                {t(k)}
+                {tx(k)}
               </li>
             ))}
           </ul>
@@ -73,7 +75,7 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow-saffron transition-transform hover:scale-[1.03]"
               >
                 <BookOpen className="h-4 w-4" aria-hidden />
-                {t("pm.story")}
+                {tx("pm.story")}
               </button>
             )}
             <button
@@ -82,7 +84,7 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
               className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               <PlayCircle className="h-4 w-4" aria-hidden />
-              {t("pm.watch")}
+              {tx("pm.watch")}
             </button>
           </div>
         </div>
@@ -106,13 +108,13 @@ const PMVisitShowcase = ({ onOpen, onShowNews }: Props) => {
           </span>
           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-xs backdrop-blur-sm">
             <Images className="h-3.5 w-3.5" aria-hidden />
-            {photos.length} {t("pm.photos")}
+            {photos.length} {tx("pm.photos")}
           </span>
         </button>
       </div>
 
       <div className="relative mt-6">
-        <p className="mb-1 text-xs text-white/60">{t("pm.hint")}</p>
+        <p className="mb-1 text-xs text-white/60">{tx("pm.hint")}</p>
         <HighlightsReel
           photos={photos}
           onOpen={(i) => onOpen(photos, i)}

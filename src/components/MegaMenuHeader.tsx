@@ -7,12 +7,13 @@ import svyasaLogo from "@/assets/svyasa-logo.svg";
 import { navItems, utilityLinks, NavItem, NavColumn, CourseGroup, NavLink, Division, DivisionSchool } from "@/config/navigation";
 import SearchOverlay from "./SearchOverlay";
 import { useHoverIntent } from "@/hooks/useHoverIntent";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 
 // Utility Bar Component
 const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
   const t = useT();
+  const tx = useTx();
   return (
   <motion.div
     initial={false}
@@ -23,7 +24,7 @@ const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
     <div className="container mx-auto px-4">
       <div className="flex justify-center items-center gap-6 text-xs">
         <span className="text-gold font-semibold uppercase tracking-widest text-[10px] pr-3 border-r border-secondary-foreground/20">
-          {t("header.quickLinks")}
+          {tx("header.quickLinks")}
         </span>
         {utilityLinks.map((link, index) => (
           <div key={link.label}>
@@ -31,7 +32,7 @@ const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
               to={link.href}
               className="relative text-secondary-foreground/80 hover:text-gold transition-colors group"
             >
-              {t(link.label)}
+              {tx(link.label)}
               <span className="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
             </Link>
           </div>
@@ -528,6 +529,7 @@ const MegaMenuDropdown = ({
 // Mobile Menu Component
 const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const t = useT();
+  const tx = useTx();
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
 
   return (
@@ -560,7 +562,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                   onClick={onClose}
                   className="block py-3 text-white text-lg border-b border-white/10"
                 >
-                  {t("Home")}
+                  {tx("Home")}
                 </Link>
               </motion.div>
               {navItems.map((item, index) => (
@@ -576,7 +578,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                       onClick={onClose}
                       className="my-3 block rounded-xl bg-primary py-3 text-center text-lg font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron"
                     >
-                      {t(item.label)}
+                      {tx(item.label)}
                     </Link>
                   ) : item.href ? (
                     <Link
@@ -584,7 +586,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                       onClick={onClose}
                       className="block py-3 text-white text-lg border-b border-white/10"
                     >
-                      {t(item.label)}
+                      {tx(item.label)}
                     </Link>
                   ) : (
                     <div>
@@ -592,7 +594,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                         onClick={() => setExpandedItem(expandedItem === item.label ? null : item.label)}
                         className="w-full flex items-center justify-between py-3 text-white text-lg border-b border-white/10"
                       >
-                        <span>{t(item.label)}</span>
+                        <span>{tx(item.label)}</span>
                         <motion.span
                           animate={{ rotate: expandedItem === item.label ? 180 : 0 }}
                           transition={{ duration: 0.2 }}
@@ -732,7 +734,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
             <div className="mt-8 space-y-3">
               <Button asChild variant="outline" className="w-full bg-transparent border-white text-white hover:bg-white/10">
                 <Link to="/contact-us" onClick={onClose}>
-                  {t("CONTACT US")}
+                  {tx("CONTACT US")}
                 </Link>
               </Button>
             </div>
@@ -750,6 +752,7 @@ const MegaMenuHeader = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const hover = useHoverIntent(activeDropdown, setActiveDropdown);
   const t = useT();
+  const tx = useTx();
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
 
@@ -822,7 +825,7 @@ const MegaMenuHeader = () => {
                 to="/"
                 className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
               >
-                {t("Home")}
+                {tx("Home")}
               </Link>
               {navItems.slice(0, 7).map((item, index) => (
                 <div
@@ -835,14 +838,14 @@ const MegaMenuHeader = () => {
                       to={item.href}
                       className="ml-1 mr-1 inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
                     >
-                      {t(item.label)}
+                      {tx(item.label)}
                     </Link>
                   ) : item.href ? (
                     <Link
                       to={item.href}
                       className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
-                      {t(item.label)}
+                      {tx(item.label)}
                     </Link>
                   ) : (
                     <button
@@ -852,7 +855,7 @@ const MegaMenuHeader = () => {
                       onClick={() => hover.toggle(item.label)}
                       className="nav-trigger px-2 py-2 flex items-center gap-0.5 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
-                      <span>{t(item.label)}</span>
+                      <span>{tx(item.label)}</span>
                       <ChevronDown
                         size={14}
                         className={`transition-transform duration-200 ${
@@ -888,7 +891,7 @@ const MegaMenuHeader = () => {
                   variant="outline"
                   className="border-secondary text-secondary rounded-full px-6"
                 >
-                  <Link to="/contact-us">{t("CONTACT US")}</Link>
+                  <Link to="/contact-us">{tx("CONTACT US")}</Link>
                 </Button>
               </div>
 

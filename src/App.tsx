@@ -21,6 +21,7 @@ const PrashantiCampus = lazy(() => import("./pages/PrashantiCampus"));
 const GlobalCityCampus = lazy(() => import("./pages/GlobalCityCampus"));
 const FacilityPrashantiCampus = lazy(() => import("./pages/FacilityPrashantiCampus"));
 const Admissions = lazy(() => import("./pages/Admissions"));
+const ProgrammeFinder = lazy(() => import("./pages/ProgrammeFinder"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ApplyNow = lazy(() => import("./pages/ApplyNow"));
 const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
@@ -128,6 +129,9 @@ const App = () => (
           
           {/* Admissions & Campus */}
           <Route path="/admissions" element={<Admissions />} />
+          <Route path="/programme-finder" element={<ProgrammeFinder />} />
+          <Route path="/program-finder" element={<Navigate to="/programme-finder" replace />} />
+          <Route path="/find-your-programme" element={<Navigate to="/programme-finder" replace />} />
           <Route path="/global-city-campus" element={<GlobalCityCampus />} />
           <Route path="/prashanti-campus" element={<PrashantiCampus />} />
           <Route path="/prashanthi-campus" element={<PrashantiCampus />} />

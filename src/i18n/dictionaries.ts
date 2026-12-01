@@ -124,6 +124,18 @@ const kn: Dict = {
   "events.jubileeTitle": "ಪ್ರಶಾಂತಿ ಕುಟೀರಂನ ಸುವರ್ಣ ಮಹೋತ್ಸವ",
 
   "lang.title": "ಭಾಷೆ",
+
+  // Hero and PM-visit photo captions (src/data/eventPhotos.ts)
+  "Golden Jubilee of Prashanti Kutiram · 13 November 2026": "ಪ್ರಶಾಂತಿ ಕುಟೀರಂನ ಸುವರ್ಣ ಮಹೋತ್ಸವ · 13 ನವೆಂಬರ್ 2026",
+  "Release of the H. V. Sheshadri Literature Series": "ಎಚ್. ವಿ. ಶೇಷಾದ್ರಿ ಸಾಹಿತ್ಯ ಮಾಲಿಕೆಯ ಬಿಡುಗಡೆ",
+  "Hon'ble Prime Minister Shri Narendra Modi releases “Mother Awaits” and “Yugavatara”": "ಮಾನ್ಯ ಪ್ರಧಾನ ಮಂತ್ರಿ ಶ್ರೀ ನರೇಂದ್ರ ಮೋದಿ ಅವರಿಂದ “ಮದರ್ ಅವೇಟ್ಸ್” ಮತ್ತು “ಯುಗಾವತಾರ” ಕೃತಿಗಳ ಬಿಡುಗಡೆ",
+  "Dignitaries on the dais at Prashanti Kutiram": "ಪ್ರಶಾಂತಿ ಕುಟೀರಂನ ವೇದಿಕೆಯಲ್ಲಿ ಗಣ್ಯರು",
+  "Felicitation with the traditional peta and shawl": "ಸಾಂಪ್ರದಾಯಿಕ ಪೇಟ ಮತ್ತು ಶಾಲಿನೊಂದಿಗೆ ಸನ್ಮಾನ",
+  "A gesture of gratitude at Prashanti Kutiram": "ಪ್ರಶಾಂತಿ ಕುಟೀರಂನಲ್ಲಿ ಕೃತಜ್ಞತೆಯ ನಮನ",
+  "Swami Vivekananda memento presented on the Golden Jubilee": "ಸುವರ್ಣ ಮಹೋತ್ಸವದಂದು ಸ್ವಾಮಿ ವಿವೇಕಾನಂದರ ಸ್ಮರಣಿಕೆ ಪ್ರದಾನ",
+  "Warm greetings with the S-VYASA leadership": "ಎಸ್-ವ್ಯಾಸ ನಾಯಕತ್ವದೊಂದಿಗೆ ಆತ್ಮೀಯ ಶುಭಾಶಯ ವಿನಿಮಯ",
+  "S-VYASA memento presented to the Hon'ble Prime Minister": "ಮಾನ್ಯ ಪ್ರಧಾನ ಮಂತ್ರಿಗಳಿಗೆ ಎಸ್-ವ್ಯಾಸ ಸ್ಮರಣಿಕೆ ಪ್ರದಾನ",
+  "Floral tribute on the birth centenary of Mananeeya H. V. Sheshadri Ji": "ಮಾನನೀಯ ಎಚ್. ವಿ. ಶೇಷಾದ್ರಿ ಜೀ ಅವರ ಜನ್ಮ ಶತಮಾನೋತ್ಸವದಂದು ಪುಷ್ಪನಮನ",
 };
 
 const hi: Dict = {
@@ -193,6 +205,18 @@ const hi: Dict = {
   "events.jubileeTitle": "प्रशांति कुटीरम की स्वर्ण जयंती",
 
   "lang.title": "भाषा",
+
+  // Hero and PM-visit photo captions (src/data/eventPhotos.ts)
+  "Golden Jubilee of Prashanti Kutiram · 13 November 2026": "प्रशांति कुटीरम की स्वर्ण जयंती · 13 नवंबर 2026",
+  "Release of the H. V. Sheshadri Literature Series": "एच. वी. शेषाद्रि साहित्य श्रृंखला का विमोचन",
+  "Hon'ble Prime Minister Shri Narendra Modi releases “Mother Awaits” and “Yugavatara”": "माननीय प्रधानमंत्री श्री नरेंद्र मोदी द्वारा “मदर अवेट्स” और “युगावतार” का विमोचन",
+  "Dignitaries on the dais at Prashanti Kutiram": "प्रशांति कुटीरम के मंच पर गणमान्य अतिथि",
+  "Felicitation with the traditional peta and shawl": "पारंपरिक पेटा और शॉल से सम्मान",
+  "A gesture of gratitude at Prashanti Kutiram": "प्रशांति कुटीरम में कृतज्ञता का भाव",
+  "Swami Vivekananda memento presented on the Golden Jubilee": "स्वर्ण जयंती पर स्वामी विवेकानंद स्मृति-चिह्न भेंट",
+  "Warm greetings with the S-VYASA leadership": "एस-व्यास नेतृत्व के साथ आत्मीय अभिवादन",
+  "S-VYASA memento presented to the Hon'ble Prime Minister": "माननीय प्रधानमंत्री को एस-व्यास स्मृति-चिह्न भेंट",
+  "Floral tribute on the birth centenary of Mananeeya H. V. Sheshadri Ji": "माननीय एच. वी. शेषाद्रि जी की जन्म शताब्दी पर पुष्पांजलि",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, kn, hi };

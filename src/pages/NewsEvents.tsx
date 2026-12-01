@@ -8,13 +8,14 @@ import NewsGrid from "@/components/news-events/NewsGrid";
 import EventsTimeline from "@/components/news-events/EventsTimeline";
 import NewsEventsCTA from "@/components/news-events/NewsEventsCTA";
 import WatchVideos from "@/components/news-events/WatchVideos";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 
 type TabType = "news" | "events";
 
 const NewsEvents = () => {
   const location = useLocation();
   const t = useT();
+  const tx = useTx();
   const [activeTab, setActiveTab] = useState<TabType>("news");
   const [isSticky, setIsSticky] = useState(false);
 
@@ -83,7 +84,7 @@ const NewsEvents = () => {
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     />
                   )}
-                  <span className="relative z-10">{t(`news.tab.${tab}`)}</span>
+                  <span className="relative z-10">{tx(`news.tab.${tab}`)}</span>
                 </button>
               ))}
             </div>

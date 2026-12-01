@@ -81,3 +81,20 @@ export const useLanguage = () => useContext(LanguageContext);
 
 /** `t("hero.apply")` for keyed strings, or `t("About Us")` for menu labels kept in English in the data. */
 export const useT = () => useContext(LanguageContext).t;
+
+/**
+ * Same as useT, but for text placed in the page: in Kannada/Hindi the hand-written
+ * translation is shielded from the automatic engine so it is never re-translated.
+ */
+export const useTx = () => {
+  const { lang, t } = useContext(LanguageContext);
+  return useCallback(
+    (k: string): ReactNode =>
+      lang === "en" ? t(k) : (
+        <span translate="no" className="notranslate">
+          {t(k)}
+        </span>
+      ),
+    [lang, t],
+  );
+};

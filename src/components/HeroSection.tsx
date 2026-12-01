@@ -5,12 +5,13 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { eventPhotos, EVENT_PHOTO_EYEBROW } from "@/data/eventPhotos";
 import { usePhotoSlideshow } from "@/hooks/usePhotoSlideshow";
 import { PhotoSlideshow } from "@/components/hero/PhotoSlideshow";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 
 const TAGLINE_KEYS = ["hero.tagline1", "hero.tagline2", "hero.tagline3"] as const;
 
 const HeroSection = ({ active = true }: { active?: boolean }) => {
   const t = useT();
+  const tx = useTx();
   // Golden Jubilee photos, scrolling through on a loop.
   // After the last photo, the campus video plays in the same frame, then the loop starts again.
   const { photoIndex, next, onExtraSlide: showVideo } = usePhotoSlideshow(eventPhotos, active, { extraSlide: true });
@@ -66,12 +67,13 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
 
       {/* Content, kept at the bottom of the frame, below the faces */}
       <div className="relative h-full container mx-auto px-4 flex items-end pb-24 md:pb-10 lg:pb-12">
-        <div className="w-full max-w-4xl">
+        {/* Every line here is hand-translated, so the automatic engine leaves it alone */}
+        <div className="w-full max-w-4xl notranslate" translate="no">
           {/* University identity */}
           <h1 className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-white md:mb-3">
             <span className="font-heading text-2xl font-bold tracking-wide sm:text-3xl md:text-4xl">S-VYASA</span>
             <span className="text-xs font-medium uppercase tracking-[0.22em] text-gold-light sm:text-sm">
-              {t("hero.identity")}
+              {tx("hero.identity")}
             </span>
           </h1>
 
@@ -79,7 +81,7 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
           <p className="font-heading text-[1.65rem] font-bold leading-[1.15] text-white text-shadow-lg sm:text-4xl lg:text-5xl xl:text-[3.4rem]">
             {TAGLINE_KEYS.map((key, i) => (
               <span key={key} className="inline-block animate-fade-up-tagline mr-3 last:mr-0" style={{ animationDelay: `${i * 120}ms` }}>
-                {t(key)}
+                {tx(key)}
                 <span className="text-primary">.</span>
               </span>
             ))}
@@ -97,10 +99,10 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
                 className="border-l-2 border-gold pl-3 md:pl-4"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold-light md:text-[11px]">
-                  {showVideo ? t("hero.videoEyebrow") : EVENT_PHOTO_EYEBROW}
+                  {tx(showVideo ? "hero.videoEyebrow" : EVENT_PHOTO_EYEBROW)}
                 </p>
                 <p className="text-sm leading-snug text-white/90 md:text-base line-clamp-2">
-                  {showVideo ? t("hero.videoCaption") : photo.caption}
+                  {tx(showVideo ? "hero.videoCaption" : photo.caption)}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -112,7 +114,7 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
               to="/admissions"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow-saffron transition-transform hover:scale-[1.03] hover:bg-primary/90 md:px-7 md:text-base"
             >
-              {t("hero.apply")}
+              {tx("hero.apply")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <Link
@@ -120,13 +122,13 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
               className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 md:px-7 md:text-base"
             >
               <Sparkles className="h-4 w-4 text-gold-light" aria-hidden />
-              {t("hero.finder")}
+              {tx("hero.finder")}
             </Link>
             <span className="hidden rounded-full border border-gold/40 bg-gold/20 px-3 py-1 text-xs font-medium text-gold-light backdrop-blur-sm sm:inline-block md:text-sm">
-              {t("hero.naac")}
+              {tx("hero.naac")}
             </span>
             <span className="hidden rounded-full border border-gold/40 bg-gold/20 px-3 py-1 text-xs font-medium text-gold-light backdrop-blur-sm sm:inline-block md:text-sm">
-              {t("hero.ugc")}
+              {tx("hero.ugc")}
             </span>
           </div>
         </div>

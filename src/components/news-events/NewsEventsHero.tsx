@@ -1,6 +1,6 @@
 import banner from "@/assets/news-events-banner.webp";
 import bannerSmall from "@/assets/news-events-banner-960.webp";
-import { useT } from "@/i18n/LanguageProvider";
+import { useT, useTx } from "@/i18n/LanguageProvider";
 
 /**
  * Full-width News & Events banner. The photo is fitted across the width (like the original
@@ -8,6 +8,7 @@ import { useT } from "@/i18n/LanguageProvider";
  */
 const NewsEventsHero = () => {
   const t = useT();
+  const tx = useTx();
   return (
     <section className="relative w-full overflow-hidden bg-[#3b3fc4]">
       <img
@@ -29,7 +30,7 @@ const NewsEventsHero = () => {
             className="font-sans text-[clamp(1.75rem,4.6vw,5.4rem)] font-bold uppercase leading-none tracking-[0.01em] text-white"
             style={{ fontFamily: "'Roboto', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Poppins', system-ui, sans-serif", textShadow: "0 2px 18px rgba(20,20,80,0.35)" }}
           >
-            {t("news.title")}
+            {tx("news.title")}
           </h1>
         </div>
       </div>
