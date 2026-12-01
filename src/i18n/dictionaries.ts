@@ -102,6 +102,7 @@ const kn: Dict = {
   "Mandatory Disclosure": "ಕಡ್ಡಾಯ ಪ್ರಕಟಣೆ",
   IIC: "IIC",
   "Training Programs": "ತರಬೇತಿ ಕಾರ್ಯಕ್ರಮಗಳು",
+  "360° Tour": "360° ಪ್ರವಾಸ",
 
   "news.title": "ಸುದ್ದಿ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು",
   "news.tab.news": "ಸುದ್ದಿ",
@@ -183,6 +184,7 @@ const hi: Dict = {
   "Mandatory Disclosure": "अनिवार्य प्रकटीकरण",
   IIC: "IIC",
   "Training Programs": "प्रशिक्षण कार्यक्रम",
+  "360° Tour": "360° टूर",
 
   "news.title": "समाचार और कार्यक्रम",
   "news.tab.news": "समाचार",

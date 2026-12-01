@@ -22,7 +22,7 @@ const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
     className="bg-secondary text-secondary-foreground py-2 hidden lg:block"
   >
     <div className="container mx-auto px-4">
-      <div className="flex justify-center items-center gap-6 text-xs">
+      <div className="flex justify-center items-center gap-x-3 xl:gap-x-6 text-[11px] xl:text-xs whitespace-nowrap">
         <span className="text-gold font-semibold uppercase tracking-widest text-[10px] pr-3 border-r border-secondary-foreground/20">
           {tx("header.quickLinks")}
         </span>

@@ -12,6 +12,7 @@ const ProgramsSection = lazy(() => import("@/components/ProgramsSection"));
 const WhySection = lazy(() => import("@/components/WhySection"));
 const ResearchSection = lazy(() => import("@/components/ResearchSection"));
 const CampusSection = lazy(() => import("@/components/CampusSection"));
+const TourBand = lazy(() => import("@/components/virtual-tour/TourBand"));
 const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
 const AffiliationsSection = lazy(() => import("@/components/AffiliationsSection"));
 const CTASection = lazy(() => import("@/components/CTASection"));
@@ -34,6 +35,7 @@ const Index = () => {
           <WhySection />
           <ResearchSection />
           <CampusSection />
+          <TourBand />
           <PresidentsNote />
           <ChancellorsNote />
           <ViceChancellorsNote />
