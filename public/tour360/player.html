@@ -61,6 +61,66 @@
     // Hide only the welcome card (logo panel + START button).
     if (skin._splashscreen) skin._splashscreen.style.display = "none";
 
+    // ---- S-VYASA customisations -------------------------------------------------------------
+    var SITE = "https://svyasa-new.online";
+    var LINKS = {
+      _openwebsite: SITE + "/",
+      _openinstagram: "https://www.instagram.com/svyasa.university",
+      _openfacebook: "https://www.facebook.com/svyasayoga",
+      _openyoutube: "https://www.youtube.com/@svyasablr",
+    };
+    Object.keys(LINKS).forEach(function (k) {
+      if (skin[k]) skin[k].onclick = function () { window.open(LINKS[k], "_blank", "noopener"); };
+    });
+
+    // Current S-VYASA logo on a white card shaped for the wide logo (the skin's box is square).
+    (function () {
+      var logo = skin._logo, img = skin._clientlogo__img, holder = skin._clientlogo, bg = skin._rectlogobg;
+      if (!logo || !img || !holder) return;
+      img.src = "/tour-assets/svyasa-logo.svg";
+      img.ggNormalSrc = img.src;
+      img.style.objectFit = "contain";
+      if (bg) {
+        bg.style.background = "#ffffff";
+        bg.style.border = "0";
+        bg.style.borderRadius = "10px";
+        bg.style.boxShadow = "0 6px 20px rgba(0,0,0,0.35)";
+      }
+      function size() {
+        var small = pano.getViewerSize().width < 450;
+        logo.style.width = (small ? 176 : 228) + "px";
+        logo.style.height = (small ? 48 : 62) + "px";
+        holder.style.width = (small ? 160 : 208) + "px";
+        holder.style.height = (small ? 34 : 44) + "px";
+        if (skin.updateSize) skin.updateSize(logo);
+        if (holder.ggUpdatePosition) holder.ggUpdatePosition();
+      }
+      logo.logicBlock_size = size;
+      holder.logicBlock_size = function () {};
+      size();
+      pano.addListener("sizechanged", size);
+    })();
+
+    // Gallery and video open in the site's own viewer around the tour (event photos, PM Modi videos).
+    function openOnSite(what) {
+      try { pano.stopAutorotate(); } catch (e) {}
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      if (window.parent !== window) {
+        window.parent.postMessage({ source: "svyasa-tour", open: what }, "*");
+      } else {
+        window.open(SITE + "/news-events", "_blank", "noopener");
+      }
+    }
+    if (skin._svggallery) skin._svggallery.onclick = function () { openOnSite("gallery"); };
+    if (skin._svgvideo) skin._svgvideo.onclick = function () { openOnSite("video"); };
+    pano.addListener("varchanged_gallery_show_hide", function () {
+      if (pano.getVariableValue("gallery_show_hide") === true) {
+        pano.setVariableValue("gallery_show_hide", false);
+        pano.setVariableValue("ScreenBg", false);
+        openOnSite("gallery");
+      }
+    });
+
     // Then start the tour the same way its START button does (our site already has a start card).
     var started = false;
     function startTour() {

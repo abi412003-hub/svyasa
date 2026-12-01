@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Compass, Hand, Glasses, Map as MapIcon, Play, Loader2, ExternalLink } from "lucide-react";
 import svyasaLogo from "@/assets/svyasa-logo.svg";
 import { googleEmbedUrl, googleMapEmbedUrl, type VirtualTour } from "@/data/virtualTours";
 import { useT, useTx } from "@/i18n/LanguageProvider";
 import Icon360 from "./Icon360";
+import type { TourMediaKind } from "./TourMedia";
+
+// Gallery and videos opened from the icons inside the tour (loaded only when used).
+const TourMedia = lazy(() => import("./TourMedia"));
 
 export type ViewerMode = "tour" | "google" | "map";
 
@@ -20,19 +24,40 @@ const TourViewer = ({ tour, initialMode = "tour", onClose }: Props) => {
   const [mode, setMode] = useState<ViewerMode>(initialMode);
   const [started, setStarted] = useState(initialMode !== "tour");
   const [loaded, setLoaded] = useState(false);
+  const [media, setMedia] = useState<TourMediaKind | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
+
+  // The tour player asks for the gallery or the videos with a message (it may be on another origin).
+  useEffect(() => {
+    if (!tour) return;
+    const onMessage = (e: MessageEvent) => {
+      if (!frameRef.current || e.source !== frameRef.current.contentWindow) return;
+      const d = e.data as { source?: string; open?: string } | null;
+      if (d?.source === "svyasa-tour" && (d.open === "gallery" || d.open === "video")) setMedia(d.open);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [tour]);
 
   useEffect(() => {
     setMode(initialMode);
     setStarted(initialMode !== "tour");
     setLoaded(false);
+    setMedia(null);
   }, [tour, initialMode]);
 
   useEffect(() => {
     if (!tour) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (mediaRef.current) setMedia(null);
+      else onClose();
+    };
     window.addEventListener("keydown", onKey);
     closeRef.current?.focus();
     return () => {
@@ -46,6 +71,7 @@ const TourViewer = ({ tour, initialMode = "tour", onClose }: Props) => {
   const switchMode = (m: ViewerMode) => {
     setMode(m);
     setLoaded(false);
+    setMedia(null);
     if (m !== "tour") setStarted(true);
   };
 
@@ -153,6 +179,7 @@ const TourViewer = ({ tour, initialMode = "tour", onClose }: Props) => {
               </div>
             )}
             <iframe
+              ref={frameRef}
               key={src}
               src={src}
               title={`${t(`vt.mode.${mode}`)} – ${tour.place}`}
@@ -173,6 +200,11 @@ const TourViewer = ({ tour, initialMode = "tour", onClose }: Props) => {
               </a>
             )}
           </>
+        )}
+        {media && (
+          <Suspense fallback={null}>
+            <TourMedia kind={media} onClose={() => setMedia(null)} />
+          </Suspense>
         )}
       </div>
     </div>,

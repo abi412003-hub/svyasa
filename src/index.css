@@ -581,3 +581,9 @@ font { background: transparent !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .tour-swing, .tour-orbit, .tour-shine::after { animation: none; }
 }
+
+/* 360° tour gallery: time until the next photo */
+@keyframes tour-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
