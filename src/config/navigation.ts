@@ -51,7 +51,6 @@ export interface NavItem {
 
 // Top utility bar links
 export const utilityLinks: NavLink[] = [
-  { label: "360° Tour", href: "/#virtual-tour" },
   { label: "Events", href: "/news-events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Careers", href: "/careers" },
@@ -63,6 +62,7 @@ export const utilityLinks: NavLink[] = [
   { label: "Mandatory Disclosure", href: "/mandatory-disclosure" },
   { label: "IIC", href: "/iic" },
   { label: "Training Programs", href: "/training", external: false },
+  { label: "360° Tour", href: "/#virtual-tour" },
 ];
 
 // Main navigation items
