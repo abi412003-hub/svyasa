@@ -64,7 +64,7 @@ const ChancellorsNote = () => {
                   <div className="w-full h-full rounded-2xl bg-cream" />
                 </motion.div>
 
-                <img
+                <img loading="lazy" decoding="async"
                   src={chancellorImage}
                   alt="Dr. H.R. Dayananda Swamy — Chancellor, S-VYASA University"
                   className="relative z-10 w-64 h-80 md:w-72 md:h-96 object-cover object-top rounded-2xl shadow-large"

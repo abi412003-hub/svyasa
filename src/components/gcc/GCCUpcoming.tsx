@@ -66,7 +66,7 @@ const GCCUpcoming = () => {
             >
               {/* Thumbnail */}
               <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                <img
+                <img loading="lazy" decoding="async"
                   src={event.image}
                   alt={event.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

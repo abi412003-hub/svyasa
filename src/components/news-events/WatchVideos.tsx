@@ -264,7 +264,7 @@ const SlidePreview = ({ video, isActive, onPlay }: { video: NewsVideo; isActive:
       aria-label={`Play ${video.title}`}
     >
       {poster ? (
-        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src={poster} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-[#833ab4] via-[#fd1d1d] to-[#fcb045] opacity-90" />
       )}

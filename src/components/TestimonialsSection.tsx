@@ -165,7 +165,7 @@ const TestimonialsSection = () => {
                     className="flex-shrink-0"
                   >
                     <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden ring-4 ring-primary/20 shadow-md">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={current.image}
                         alt={current.name}
                         className="w-full h-full object-cover"

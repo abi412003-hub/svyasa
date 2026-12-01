@@ -215,7 +215,7 @@ const NewsCard = forwardRef<HTMLDivElement, { item: NewsItemUI; index: number }>
     <div className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-default">
       <div className="relative aspect-square overflow-hidden bg-muted">
         {item.thumbnailUrl ? (
-          <img src={item.thumbnailUrl} alt={item.imageAlt} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <img loading="lazy" decoding="async" src={item.thumbnailUrl} alt={item.imageAlt} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
             <ImageOff className="w-8 h-8 opacity-20" />

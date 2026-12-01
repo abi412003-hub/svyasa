@@ -107,7 +107,7 @@ const FounderSpotlight = () => {
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
               />
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-background">
-                <img
+                <img loading="lazy" decoding="async"
                   src={founderPortrait}
                   alt="Dr. H.R. Nagendra"
                   className="w-full h-full object-cover"

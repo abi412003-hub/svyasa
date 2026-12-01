@@ -90,7 +90,7 @@ const ViceChancellorsNote = () => {
                   <div className="w-full h-full rounded-2xl bg-background" />
                 </motion.div>
 
-                <img
+                <img loading="lazy" decoding="async"
                   src={vcImage}
                   alt="Dr. N.K. Manjunath Sharma — Vice Chancellor, S-VYASA University"
                   className="relative z-10 w-64 h-80 md:w-72 md:h-96 object-cover object-top rounded-2xl shadow-large"

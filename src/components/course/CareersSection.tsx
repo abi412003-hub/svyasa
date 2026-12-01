@@ -3,7 +3,8 @@ import { motion, AnimatePresence, useReducedMotion, useInView } from "framer-mot
 import { ChevronRight, TrendingUp, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import * as LucideIcons from "lucide-react";
+import { getLucideIcon } from "@/utils/lucideByName";
+import { Briefcase as BriefcaseFallback } from "lucide-react";
 import { Course } from "@/data/courses";
 
 interface CareersSectionProps {
@@ -11,11 +12,7 @@ interface CareersSectionProps {
 }
 
 const getIconComponent = (iconName: string) => {
-  const formattedName = iconName
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  return (LucideIcons as any)[formattedName] || LucideIcons.Briefcase;
+  return getLucideIcon(iconName, BriefcaseFallback);
 };
 
 const getDemandStyles = (demand: string) => {

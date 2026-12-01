@@ -93,7 +93,7 @@ const AIUHighlights = () => {
                     whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
                     className="w-16 h-16 mx-auto mb-4"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={event.icon}
                       alt={event.title}
                       className="w-full h-full object-contain"

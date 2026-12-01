@@ -11,7 +11,7 @@ const TrainingFooter = () => (
           {/* Left */}
           <div>
             <Link to="/" aria-label="S-VYASA home" className="inline-block">
-              <img src={svyasaLogo} alt="S-VYASA" className="h-10 brightness-0 invert mb-3" />
+              <img loading="lazy" decoding="async" src={svyasaLogo} alt="S-VYASA" className="h-10 brightness-0 invert mb-3" />
             </Link>
             <p className="text-white/60 text-sm mb-4">Short-Term & Professional Training Programs</p>
             <nav className="space-y-1.5">

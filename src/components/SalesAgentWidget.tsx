@@ -7,10 +7,12 @@ const AGENT_ID = "agent_6601khwa75qfe8rvmec6t7pavc1a";
 
 interface SalesAgentWidgetProps {
   mobile?: boolean;
+  /** Open the conversation panel straight away (used when the widget is loaded on demand). */
+  defaultOpen?: boolean;
 }
 
-const SalesAgentWidget = ({ mobile = false }: SalesAgentWidgetProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWidgetProps) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isConnecting, setIsConnecting] = useState(false);
 
   const conversation = useConversation({

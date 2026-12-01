@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Cpu, Briefcase, Flower2, HeartPulse, FlaskConical } from "lucide-react";
 import { Course } from "@/data/courses";
-import * as LucideIcons from "lucide-react";
+import { getLucideIcon } from "@/utils/lucideByName";
 
 interface ProgramCardProps {
   course: Course;
@@ -44,11 +44,7 @@ const getDomainIconBg = (theme: Course["domainTheme"]) => {
 
 // Helper to get Lucide icon component by name
 const getIconComponent = (iconName: string) => {
-  const formattedName = iconName
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  return (LucideIcons as any)[formattedName] || LucideIcons.Star;
+  return getLucideIcon(iconName);
 };
 
 const ProgramCard = ({ course, index }: ProgramCardProps) => {

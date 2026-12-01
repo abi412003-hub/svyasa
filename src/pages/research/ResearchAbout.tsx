@@ -61,7 +61,7 @@ function HeroSection() {
     <section
       className="relative flex flex-col items-center justify-center h-[70vh] sm:h-[50vh] overflow-hidden"
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={researchHeroBg}
         alt="Anvesana Research Labs"
         className="absolute inset-0 w-full h-full object-cover object-center animate-[ken-burns_20s_ease-out_forwards]"
@@ -183,7 +183,7 @@ function IntroSection() {
               />
             </div>
             <div className="mt-5 rounded-xl overflow-hidden shadow-[0_10px_30px_-10px_hsla(210_52%_23%/0.15)]">
-              <img
+              <img loading="lazy" decoding="async"
                 src={researchHeroBg}
                 alt="Anvesana Research Labs Building"
                 className="w-full h-auto object-cover rounded-xl"
@@ -276,7 +276,7 @@ function HomeostasisSection() {
             </motion.div>
 
             <motion.div variants={slideRight} className="flex-[2] w-full">
-              <img
+              <img loading="lazy" decoding="async"
                 src={researchHomeoImg}
                 alt="Research laboratory microscope"
                 className="w-full rounded-xl shadow-[0_20px_50px_-15px_hsla(210_52%_23%/0.2)] object-cover"
@@ -691,7 +691,7 @@ function LogoMarquee({ partners, reverse = false, speed = 35 }: { partners: { na
             className="flex items-center gap-4 bg-white border border-border rounded-2xl px-8 py-5 hover:border-[hsl(var(--teal))]/50 hover:shadow-lg transition-all duration-200 shrink-0"
           >
             {p.logo ? (
-              <img src={p.logo} alt={p.name} className="h-20 w-auto max-w-[140px] object-contain" />
+              <img loading="lazy" decoding="async" src={p.logo} alt={p.name} className="h-20 w-auto max-w-[140px] object-contain" />
             ) : (
               <div className="w-20 h-20 rounded-full bg-[hsl(var(--cream))] flex items-center justify-center shrink-0">
                 <Globe size={28} className="text-[hsl(var(--teal))]" />

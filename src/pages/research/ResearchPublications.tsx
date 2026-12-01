@@ -112,7 +112,7 @@ export default function ResearchPublications() {
         className="relative flex flex-col items-center justify-center h-[45vh] sm:h-[38vh] overflow-hidden bg-[hsl(var(--navy))]"
       >
         {/* S-VYASA research lab photo, behind a navy-to-teal wash so the heading stays readable */}
-        <img
+        <img loading="lazy" decoding="async"
           src={researchLabHero}
           alt=""
           aria-hidden="true"

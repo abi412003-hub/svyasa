@@ -64,7 +64,7 @@ const AffiliationsSection = () => {
               className="shrink-0 w-40 h-20 flex items-center justify-center transition-all duration-300 cursor-pointer"
             >
               <div className="w-full h-full bg-card rounded-lg shadow-soft flex items-center justify-center p-4">
-                <img
+                <img loading="lazy" decoding="async"
                   src={item.logo}
                   alt={item.name}
                   className={`max-w-[120px] ${item.maxH} object-contain`}

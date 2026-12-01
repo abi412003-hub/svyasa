@@ -171,7 +171,7 @@ export default function DivisionYogaSpirituality() {
             </div>
           </aside>
 
-          <main className="flex-1 min-w-0">
+          <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
             <h2 className="font-['Playfair_Display',serif] text-2xl md:text-3xl text-[hsl(var(--navy))] font-bold mb-10">
               Division of Yoga and Spirituality
             </h2>

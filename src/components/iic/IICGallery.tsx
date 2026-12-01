@@ -50,7 +50,7 @@ const IICGallery = () => {
               } ${i === 3 ? "md:col-start-1" : ""}`}
             >
               <div className="aspect-[4/3]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

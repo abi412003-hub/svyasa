@@ -95,7 +95,7 @@ const GCCNews = () => {
                 <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group-hover:-translate-y-2">
                   {/* Image */}
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={event.image}
                       alt={event.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

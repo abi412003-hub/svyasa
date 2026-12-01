@@ -1,90 +1,93 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ScrollToAnchor } from "@/hooks/useScrollToAnchor";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Society from "./pages/Society";
-import Administration from "./pages/Administration";
-import Accreditation from "./pages/Accreditation";
-import Publications from "./pages/Publications";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import StudentWelfareCommittee from "./pages/StudentWelfareCommittee";
-import PrashantiCampus from "./pages/PrashantiCampus";
-import GlobalCityCampus from "./pages/GlobalCityCampus";
-import FacilityPrashantiCampus from "./pages/FacilityPrashantiCampus";
-import Admissions from "./pages/Admissions";
-import ContactUs from "./pages/ContactUs";
-import ApplyNow from "./pages/ApplyNow";
-import LifeAtSvyasa from "./pages/LifeAtSvyasa";
-import NewsEvents from "./pages/NewsEvents";
-import Gallery from "./pages/Gallery";
-import Careers from "./pages/Careers";
-import Exams from "./pages/Exams";
-import Library from "./pages/Library";
-import DirectorateInternationalAffairs from "./pages/DirectorateInternationalAffairs";
-import IQAC from "./pages/IQAC";
-import MandatoryDisclosure from "./pages/MandatoryDisclosure";
-import AIU from "./pages/AIU";
-import IIC from "./pages/IIC";
-import ComingSoon from "./pages/ComingSoon";
-import NotFound from "./pages/NotFound";
-import CategoryLanding from "./pages/CategoryLanding";
-import CourseDetail from "./pages/CourseDetail";
-import Organogram from "./pages/Organogram";
-import SVyasaUniversity from "./pages/SVyasaUniversity";
-import TrainingLayout from "./components/training/TrainingLayout";
-import TrainingHome from "./pages/training/TrainingHome";
-import TrainingAbout from "./pages/training/TrainingAbout";
-import TrainingCourses from "./pages/training/TrainingCourses";
-import TrainingCategory from "./pages/training/TrainingCategory";
 import ExternalRedirect from "./components/ExternalRedirect";
 import { CODE_SITE } from "./config/links";
-import TrainingAdmissions from "./pages/training/TrainingAdmissions";
-import TrainingInstitutions from "./pages/training/TrainingInstitutions";
-import TrainingFaculty from "./pages/training/TrainingFaculty";
-import TrainingFAQs from "./pages/training/TrainingFAQs";
-import TrainingContact from "./pages/training/TrainingContact";
-import ImageManager from "./pages/ImageManager";
-import ResearchAbout from "./pages/research/ResearchAbout";
-import CARIM from "./pages/research/CARIM";
-import ResearchComingSoon from "./pages/research/ResearchComingSoon";
-import OngoingProjects from "./pages/research/OngoingProjects";
-import ResearchFacility from "./pages/research/ResearchFacility";
-import ResearchFaculty from "./pages/research/ResearchFaculty";
-import CompletedProjects from "./pages/research/CompletedProjects";
-import ResearchPublications from "./pages/research/ResearchPublications";
-import LabEvents from "./pages/research/LabEvents";
-import AdoptProject from "./pages/research/AdoptProject";
-import DivisionYogaLifeSciences from "./pages/research/DivisionYogaLifeSciences";
-import DivisionYogaPhysicalSciences from "./pages/research/DivisionYogaPhysicalSciences";
-import DivisionYogaManagement from "./pages/research/DivisionYogaManagement";
-import DivisionYogaHumanities from "./pages/research/DivisionYogaHumanities";
-import DivisionYogaSpirituality from "./pages/research/DivisionYogaSpirituality";
-import EdtechPartners from "./pages/EdtechPartners";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminLayout from "./components/admin/AdminLayout";
-import AdminCourseList from "./pages/admin/AdminCourseList";
-import AdminCourseEditor from "./pages/admin/AdminCourseEditor";
-import AdminCategoryList from "./pages/admin/AdminCategoryList";
-import AdminCategoryEditor from "./pages/admin/AdminCategoryEditor";
-import ContentfulCMS from "./pages/admin/ContentfulCMS";
-import AdminFacultyList from "./pages/admin/AdminFacultyList";
-import AdminFacultyEditor from "./pages/admin/AdminFacultyEditor";
-import DivisionPage from "./pages/DivisionPage";
-import SchoolPage from "./pages/SchoolPage";
-import Guests from "./pages/Guests";
-import Faculty from "./pages/Faculty";
-import NewsAdminLayout from "./components/news-admin/NewsAdminLayout";
-import NewsAdminDashboard from "./pages/news-admin/Dashboard";
-import NewsList from "./pages/news-admin/NewsList";
-import NewsForm from "./pages/news-admin/NewsForm";
-import EventsList from "./pages/news-admin/EventsList";
-import EventForm from "./pages/news-admin/EventForm";
-import BulkImport from "./pages/news-admin/BulkImport";
-import ExportPage from "./pages/news-admin/ExportPage";
+
+const About = lazy(() => import("./pages/About"));
+const Society = lazy(() => import("./pages/Society"));
+const Administration = lazy(() => import("./pages/Administration"));
+const Accreditation = lazy(() => import("./pages/Accreditation"));
+const Publications = lazy(() => import("./pages/Publications"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const StudentWelfareCommittee = lazy(() => import("./pages/StudentWelfareCommittee"));
+const PrashantiCampus = lazy(() => import("./pages/PrashantiCampus"));
+const GlobalCityCampus = lazy(() => import("./pages/GlobalCityCampus"));
+const FacilityPrashantiCampus = lazy(() => import("./pages/FacilityPrashantiCampus"));
+const Admissions = lazy(() => import("./pages/Admissions"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const ApplyNow = lazy(() => import("./pages/ApplyNow"));
+const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
+const NewsEvents = lazy(() => import("./pages/NewsEvents"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Careers = lazy(() => import("./pages/Careers"));
+const Exams = lazy(() => import("./pages/Exams"));
+const Library = lazy(() => import("./pages/Library"));
+const DirectorateInternationalAffairs = lazy(() => import("./pages/DirectorateInternationalAffairs"));
+const IQAC = lazy(() => import("./pages/IQAC"));
+const MandatoryDisclosure = lazy(() => import("./pages/MandatoryDisclosure"));
+const AIU = lazy(() => import("./pages/AIU"));
+const IIC = lazy(() => import("./pages/IIC"));
+const ComingSoon = lazy(() => import("./pages/ComingSoon"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
+const CourseDetail = lazy(() => import("./pages/CourseDetail"));
+const Organogram = lazy(() => import("./pages/Organogram"));
+const SVyasaUniversity = lazy(() => import("./pages/SVyasaUniversity"));
+const TrainingLayout = lazy(() => import("./components/training/TrainingLayout"));
+const TrainingHome = lazy(() => import("./pages/training/TrainingHome"));
+const TrainingAbout = lazy(() => import("./pages/training/TrainingAbout"));
+const TrainingCourses = lazy(() => import("./pages/training/TrainingCourses"));
+const TrainingCategory = lazy(() => import("./pages/training/TrainingCategory"));
+const TrainingAdmissions = lazy(() => import("./pages/training/TrainingAdmissions"));
+const TrainingInstitutions = lazy(() => import("./pages/training/TrainingInstitutions"));
+const TrainingFaculty = lazy(() => import("./pages/training/TrainingFaculty"));
+const TrainingFAQs = lazy(() => import("./pages/training/TrainingFAQs"));
+const TrainingContact = lazy(() => import("./pages/training/TrainingContact"));
+const ImageManager = lazy(() => import("./pages/ImageManager"));
+const ResearchAbout = lazy(() => import("./pages/research/ResearchAbout"));
+const CARIM = lazy(() => import("./pages/research/CARIM"));
+const ResearchComingSoon = lazy(() => import("./pages/research/ResearchComingSoon"));
+const OngoingProjects = lazy(() => import("./pages/research/OngoingProjects"));
+const ResearchFacility = lazy(() => import("./pages/research/ResearchFacility"));
+const ResearchFaculty = lazy(() => import("./pages/research/ResearchFaculty"));
+const CompletedProjects = lazy(() => import("./pages/research/CompletedProjects"));
+const ResearchPublications = lazy(() => import("./pages/research/ResearchPublications"));
+const LabEvents = lazy(() => import("./pages/research/LabEvents"));
+const AdoptProject = lazy(() => import("./pages/research/AdoptProject"));
+const DivisionYogaLifeSciences = lazy(() => import("./pages/research/DivisionYogaLifeSciences"));
+const DivisionYogaPhysicalSciences = lazy(() => import("./pages/research/DivisionYogaPhysicalSciences"));
+const DivisionYogaManagement = lazy(() => import("./pages/research/DivisionYogaManagement"));
+const DivisionYogaHumanities = lazy(() => import("./pages/research/DivisionYogaHumanities"));
+const DivisionYogaSpirituality = lazy(() => import("./pages/research/DivisionYogaSpirituality"));
+const EdtechPartners = lazy(() => import("./pages/EdtechPartners"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const AdminCourseList = lazy(() => import("./pages/admin/AdminCourseList"));
+const AdminCourseEditor = lazy(() => import("./pages/admin/AdminCourseEditor"));
+const AdminCategoryList = lazy(() => import("./pages/admin/AdminCategoryList"));
+const AdminCategoryEditor = lazy(() => import("./pages/admin/AdminCategoryEditor"));
+const ContentfulCMS = lazy(() => import("./pages/admin/ContentfulCMS"));
+const AdminFacultyList = lazy(() => import("./pages/admin/AdminFacultyList"));
+const AdminFacultyEditor = lazy(() => import("./pages/admin/AdminFacultyEditor"));
+const DivisionPage = lazy(() => import("./pages/DivisionPage"));
+const SchoolPage = lazy(() => import("./pages/SchoolPage"));
+const Guests = lazy(() => import("./pages/Guests"));
+const Faculty = lazy(() => import("./pages/Faculty"));
+const NewsAdminLayout = lazy(() => import("./components/news-admin/NewsAdminLayout"));
+const NewsAdminDashboard = lazy(() => import("./pages/news-admin/Dashboard"));
+const NewsList = lazy(() => import("./pages/news-admin/NewsList"));
+const NewsForm = lazy(() => import("./pages/news-admin/NewsForm"));
+const EventsList = lazy(() => import("./pages/news-admin/EventsList"));
+const EventForm = lazy(() => import("./pages/news-admin/EventForm"));
+const BulkImport = lazy(() => import("./pages/news-admin/BulkImport"));
+const ExportPage = lazy(() => import("./pages/news-admin/ExportPage"));
 
 // Alias for brevity in routes
 const ResearchCS = ({ title }: { title: string }) => <ResearchComingSoon title={title} />;
@@ -92,12 +95,14 @@ const ResearchCS = ({ title }: { title: string }) => <ResearchComingSoon title={
 const queryClient = new QueryClient();
 
 const App = () => (
+  <LanguageProvider>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToAnchor />
+        <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
         <Routes>
           {/* Core Pages */}
           <Route path="/" element={<Index />} />
@@ -323,9 +328,11 @@ const App = () => (
           {/* Catch-all 404 */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </LanguageProvider>
 );
 
 export default App;

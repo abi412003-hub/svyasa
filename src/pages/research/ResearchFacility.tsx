@@ -216,7 +216,7 @@ function FacultyCard({ member }: { member: FacultyMember }) {
       className="flex flex-col items-center text-center group w-40 md:w-48 shrink-0 focus-visible:outline-none"
     >
       <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-border group-hover:border-[hsl(var(--saffron))] group-focus-visible:border-[hsl(var(--saffron))] transition-colors duration-200 shadow-md mb-3">
-        <img
+        <img loading="lazy" decoding="async"
           src={member.photo}
           alt={member.name}
           className="w-full h-full object-cover object-[center_20%]"
@@ -288,7 +288,7 @@ function LabSection({ lab, index }: { lab: LabData; index: number }) {
             className="flex-[2]"
           >
             {lab.image ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={lab.image}
                 alt={lab.name}
                 className="w-full aspect-[4/3] rounded-2xl object-cover shadow-md"

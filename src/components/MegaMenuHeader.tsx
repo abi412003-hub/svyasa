@@ -7,11 +7,15 @@ import svyasaLogo from "@/assets/svyasa-logo.svg";
 import { navItems, utilityLinks, NavItem, NavColumn, CourseGroup, NavLink, Division, DivisionSchool } from "@/config/navigation";
 import SearchOverlay from "./SearchOverlay";
 import { useHoverIntent } from "@/hooks/useHoverIntent";
+import { useT } from "@/i18n/LanguageProvider";
+import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 
 // Utility Bar Component
-const UtilityBar = ({ isVisible }: { isVisible: boolean }) => (
+const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
+  const t = useT();
+  return (
   <motion.div
-    initial={{ y: -100 }}
+    initial={false}
     animate={{ y: isVisible ? 0 : -100 }}
     transition={{ duration: 0.3 }}
     className="bg-secondary text-secondary-foreground py-2 hidden lg:block"
@@ -19,28 +23,24 @@ const UtilityBar = ({ isVisible }: { isVisible: boolean }) => (
     <div className="container mx-auto px-4">
       <div className="flex justify-center items-center gap-6 text-xs">
         <span className="text-gold font-semibold uppercase tracking-widest text-[10px] pr-3 border-r border-secondary-foreground/20">
-          Quick Links
+          {t("header.quickLinks")}
         </span>
         {utilityLinks.map((link, index) => (
-          <motion.div
-            key={link.label}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05 }}
-          >
+          <div key={link.label}>
             <Link
               to={link.href}
               className="relative text-secondary-foreground/80 hover:text-gold transition-colors group"
             >
-              {link.label}
+              {t(link.label)}
               <span className="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
             </Link>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
   </motion.div>
-);
+  );
+};
 
 // Course Group Item - specializations inline, simple hover
 const CourseGroupItem = ({ 
@@ -527,6 +527,7 @@ const MegaMenuDropdown = ({
 
 // Mobile Menu Component
 const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  const t = useT();
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
 
   return (
@@ -559,7 +560,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                   onClick={onClose}
                   className="block py-3 text-white text-lg border-b border-white/10"
                 >
-                  Home
+                  {t("Home")}
                 </Link>
               </motion.div>
               {navItems.map((item, index) => (
@@ -569,13 +570,21 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  {item.href ? (
+                  {item.href === "/admissions" ? (
+                    <Link
+                      to={item.href}
+                      onClick={onClose}
+                      className="my-3 block rounded-xl bg-primary py-3 text-center text-lg font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron"
+                    >
+                      {t(item.label)}
+                    </Link>
+                  ) : item.href ? (
                     <Link
                       to={item.href}
                       onClick={onClose}
                       className="block py-3 text-white text-lg border-b border-white/10"
                     >
-                      {item.label}
+                      {t(item.label)}
                     </Link>
                   ) : (
                     <div>
@@ -583,7 +592,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                         onClick={() => setExpandedItem(expandedItem === item.label ? null : item.label)}
                         className="w-full flex items-center justify-between py-3 text-white text-lg border-b border-white/10"
                       >
-                        <span>{item.label}</span>
+                        <span>{t(item.label)}</span>
                         <motion.span
                           animate={{ rotate: expandedItem === item.label ? 180 : 0 }}
                           transition={{ duration: 0.2 }}
@@ -721,14 +730,9 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 
             {/* Mobile CTA buttons */}
             <div className="mt-8 space-y-3">
-              <Button asChild className="w-full bg-primary text-primary-foreground">
-                <Link to="/apply/global-city-campus#apply-form" onClick={onClose}>
-                  ADMISSIONS
-                </Link>
-              </Button>
               <Button asChild variant="outline" className="w-full bg-transparent border-white text-white hover:bg-white/10">
                 <Link to="/contact-us" onClick={onClose}>
-                  CONTACT US
+                  {t("CONTACT US")}
                 </Link>
               </Button>
             </div>
@@ -745,7 +749,25 @@ const MegaMenuHeader = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const hover = useHoverIntent(activeDropdown, setActiveDropdown);
+  const t = useT();
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Publish the header height (utility bar + main bar) so heroes can fill exactly the rest of the screen.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => {
+      if (window.scrollY > 100) return; // header shrinks when scrolled; keep the resting height
+      const utility = el.previousElementSibling as HTMLElement | null;
+      const h = el.offsetHeight + (utility && utility.offsetParent !== null ? utility.offsetHeight : 0);
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -766,9 +788,7 @@ const MegaMenuHeader = () => {
       <UtilityBar isVisible={!isScrolled} />
 
       <motion.header
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
+        ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-card/95 backdrop-blur-lg shadow-medium py-2"
@@ -784,18 +804,13 @@ const MegaMenuHeader = () => {
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
-                <motion.img
+                <img
                   src={svyasaLogo}
-                  alt="S-VYASA University"
-                  className={`transition-all duration-300 ${isScrolled ? "h-10" : "h-12"}`}
-                  animate={{
-                    filter: [
-                      "drop-shadow(0 0 0 rgba(232, 117, 26, 0))",
-                      "drop-shadow(0 0 8px rgba(232, 117, 26, 0.3))",
-                      "drop-shadow(0 0 0 rgba(232, 117, 26, 0))",
-                    ],
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
+                  alt="S-VYASA Deemed to be University – home"
+                  width={227}
+                  height={48}
+                  {...({ fetchpriority: "high" } as Record<string, string>)}
+                  className={`w-auto transition-all duration-300 ${isScrolled ? "h-10" : "h-12"}`}
                 />
               </motion.div>
             </Link>
@@ -807,7 +822,7 @@ const MegaMenuHeader = () => {
                 to="/"
                 className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
               >
-                Home
+                {t("Home")}
               </Link>
               {navItems.slice(0, 7).map((item, index) => (
                 <div
@@ -815,12 +830,19 @@ const MegaMenuHeader = () => {
                   className="relative"
                   {...hover.triggerProps(item.label)}
                 >
-                  {item.href ? (
+                  {item.href && item.href === "/admissions" ? (
+                    <Link
+                      to={item.href}
+                      className="ml-1 mr-1 inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
+                    >
+                      {t(item.label)}
+                    </Link>
+                  ) : item.href ? (
                     <Link
                       to={item.href}
                       className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
-                      {item.label}
+                      {t(item.label)}
                     </Link>
                   ) : (
                     <button
@@ -830,7 +852,7 @@ const MegaMenuHeader = () => {
                       onClick={() => hover.toggle(item.label)}
                       className="nav-trigger px-2 py-2 flex items-center gap-0.5 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                       <ChevronDown
                         size={14}
                         className={`transition-transform duration-200 ${
@@ -850,6 +872,7 @@ const MegaMenuHeader = () => {
               {/* Search button */}
               <motion.button
                 onClick={() => setIsSearchOpen(true)}
+                aria-label={t("header.search")}
                 className="p-2 text-foreground hover:text-primary transition-colors hidden md:block"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
@@ -862,23 +885,20 @@ const MegaMenuHeader = () => {
                 <Button
                   asChild
                   size="sm"
-                  className="bg-primary text-primary-foreground rounded-full px-6 pulse-glow"
-                >
-                  <Link to="/apply/global-city-campus#apply-form">ADMISSIONS</Link>
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
                   variant="outline"
                   className="border-secondary text-secondary rounded-full px-6"
                 >
-                  <Link to="/contact-us">CONTACT US</Link>
+                  <Link to="/contact-us">{t("CONTACT US")}</Link>
                 </Button>
               </div>
+
+              <LanguageSwitcher />
 
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={t(isMobileMenuOpen ? "header.close" : "header.menu")}
+                aria-expanded={isMobileMenuOpen}
                 className="xl:hidden p-2 text-foreground"
               >
                 <Menu size={24} />

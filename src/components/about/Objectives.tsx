@@ -91,7 +91,7 @@ const Objectives = () => {
           className="absolute inset-0"
           style={{ y: 0 }}
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={campus1}
             alt=""
             className="w-full h-full object-cover"

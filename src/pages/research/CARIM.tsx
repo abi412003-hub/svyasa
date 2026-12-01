@@ -166,7 +166,7 @@ const CARIM = () => {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-[hsl(var(--navy))]">
-        <img src={heroBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={heroBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
         <div
           className="absolute inset-0"
           style={{
@@ -287,7 +287,7 @@ const CARIM = () => {
                 variants={fadeUp}
                 className="flex items-center gap-5 rounded-2xl border border-border bg-[hsl(var(--cream))] p-5"
               >
-                <img src={f.img} alt={f.name} className="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow" />
+                <img loading="lazy" decoding="async" src={f.img} alt={f.name} className="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow" />
                 <div>
                   <p className="font-heading text-xl font-bold text-[hsl(var(--navy))]">{f.name}</p>
                   <p className="text-sm text-[hsl(var(--muted-foreground))]">Founder, Anvesana Research</p>
@@ -302,7 +302,7 @@ const CARIM = () => {
       <section className="py-16 md:py-24 bg-[hsl(var(--navy))] relative overflow-hidden">
         <Reveal className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-2xl">
-            <img src={homeostasisImg} alt="Researchers at the Anvesana laboratory" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={homeostasisImg} alt="Researchers at the Anvesana laboratory" className="w-full h-full object-cover" />
           </motion.div>
           <div>
             <SectionHeading eyebrow="Homeostasis & Beyond" title="Cellular Insights into Yoga" light />

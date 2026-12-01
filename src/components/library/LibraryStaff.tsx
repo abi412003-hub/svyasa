@@ -73,7 +73,7 @@ const LibraryStaff = () => {
                 transition={{ delay: 0.5 + i * 0.2, duration: 0.6 }}
                 className="absolute inset-2 rounded-full overflow-hidden bg-cream"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={photoFor(i)}
                   alt={staff.name}
                   className="w-full h-full object-cover"
@@ -135,7 +135,7 @@ const LibraryStaff = () => {
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.4 }}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={img}
               alt={`Library view ${i + 1}`}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

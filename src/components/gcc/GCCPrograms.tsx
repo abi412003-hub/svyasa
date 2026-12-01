@@ -176,7 +176,7 @@ const GCCPrograms = () => {
               whileInView={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
                 alt="Students collaborating"
                 className="rounded-2xl shadow-2xl"

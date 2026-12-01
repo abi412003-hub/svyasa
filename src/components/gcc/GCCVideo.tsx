@@ -24,7 +24,7 @@ const GCCVideo = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer" onClick={() => setIsVideoOpen(true)}>
-              <img
+              <img loading="lazy" decoding="async"
                 src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80"
                 alt="S-VYASA University"
                 className="w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-105"

@@ -684,7 +684,7 @@ const ApplyNow = () => {
 
               <div className="bg-white rounded-2xl shadow-lg border border-border overflow-hidden">
                 <div className="relative h-32">
-                  <img src={info.image} alt={info.name} className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={info.image} alt={info.name} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/75 to-transparent" />
                   <p className="absolute bottom-3 left-4 right-4 text-white font-heading text-lg">{info.name}</p>
                 </div>

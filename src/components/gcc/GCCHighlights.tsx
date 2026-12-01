@@ -36,7 +36,7 @@ const GCCHighlights = () => {
         transition={{ duration: 1 }}
         viewport={{ once: true }}
       >
-        <img
+        <img loading="lazy" decoding="async"
           src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
           alt="Campus"
           className="w-full h-full object-cover"

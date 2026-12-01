@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useReducedMotion, useInView } from "framer-motion";
-import * as LucideIcons from "lucide-react";
+import { getLucideIcon } from "@/utils/lucideByName";
 import { Category } from "@/data/courses";
 
 interface WhyStudySectionProps {
@@ -9,11 +9,7 @@ interface WhyStudySectionProps {
 
 // Helper to get Lucide icon component by name
 const getIconComponent = (iconName: string) => {
-  const formattedName = iconName
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  return (LucideIcons as any)[formattedName] || LucideIcons.Star;
+  return getLucideIcon(iconName);
 };
 
 // Animated counter hook

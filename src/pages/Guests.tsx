@@ -198,7 +198,7 @@ const Hero = () => {
     <section ref={ref} className="relative min-h-[55vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
       {/* Ken Burns background image */}
       <motion.div className="absolute inset-0" style={{ y, scale }}>
-        <img
+        <img loading="lazy" decoding="async"
           src={guestsHero}
           alt="Distinguished Guests at S-VYASA"
           className="w-full h-full object-cover object-[center_30%]"

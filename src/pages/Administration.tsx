@@ -916,7 +916,7 @@ function ECMemberCard({ member, onClick }: { member: ECMember; onClick: () => vo
     >
       <div className="relative h-64 overflow-hidden shrink-0">
         {/* Blurred background — same image, covers the full area */}
-        <img
+        <img loading="lazy" decoding="async"
           src={!member.photo || imgErr ? fallback : member.photo}
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl brightness-75"
@@ -988,7 +988,7 @@ function ECCategoriesSection({ onSelect }: { onSelect: (m: ECMember) => void }) 
     const imgSrc = !member.photo || imgErr ? fallback : member.photo;
     const imageBlock = (
       <div className={`relative sm:w-96 lg:w-[420px] shrink-0 h-96 sm:h-auto overflow-hidden min-h-[400px] ${imageRight ? "sm:order-2" : ""}`}>
-        <img src={imgSrc} aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl brightness-75" />
+        <img loading="lazy" decoding="async" src={imgSrc} aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl brightness-75" />
         <img
           src={imgSrc}
           alt={member.name}
@@ -1235,7 +1235,7 @@ export default function Administration() {
         className="relative flex flex-col items-center justify-center min-h-[70vh] overflow-hidden"
       >
         {/* Background photo */}
-        <img
+        <img loading="lazy" decoding="async"
           src={ecMembersGroupPhoto}
           alt="S-VYASA Executive Council Members"
           className="absolute inset-0 w-full h-full object-cover object-[center_45%]"

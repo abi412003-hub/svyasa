@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-import PanchaKoshaLoader from "@/components/PanchaKoshaLoader";
 import MegaMenuHeader from "@/components/MegaMenuHeader";
 import MegaFooter from "@/components/MegaFooter";
 import FloatingActions from "@/components/FloatingActions";
@@ -20,14 +18,6 @@ import Achievements from "@/components/about/Achievements";
 import AboutCTA from "@/components/about/AboutCTA";
 
 const SVyasaUniversity = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isContentReady, setIsContentReady] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsContentReady(true), 500);
-    return () => clearTimeout(timer);
-  }, []);
-
   const breadcrumbItems = [
     { label: "About Us", href: "/about" },
     { label: "S-VYASA University" },
@@ -35,16 +25,13 @@ const SVyasaUniversity = () => {
 
   return (
     <>
-      {isLoading && (
-        <PanchaKoshaLoader onComplete={() => setIsLoading(false)} isContentReady={isContentReady} />
-      )}
-      <div className={`min-h-screen transition-opacity duration-500 ${isLoading ? "opacity-0" : "opacity-100"}`}>
+      <div className="min-h-screen">
         <ScrollProgress />
         <MegaMenuHeader />
         <Breadcrumb items={breadcrumbItems} />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {/* Same section order as svyasa.edu.in/s-vyasa-university.php */}
-          <UniversityHero active={!isLoading} />
+          <UniversityHero />
           <AboutIntro />
           <FounderSpotlight />
           <WhyVyasa />

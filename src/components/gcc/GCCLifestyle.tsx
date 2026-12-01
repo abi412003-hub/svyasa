@@ -84,7 +84,7 @@ const GCCLifestyle = () => {
                 transition={{ duration: 0.6 }}
               >
                 <div className="rounded-2xl overflow-hidden shadow-xl">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80"
                     alt="Campus life"
                     className="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-105"
@@ -102,7 +102,7 @@ const GCCLifestyle = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <div className="rounded-2xl overflow-hidden shadow-xl">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80"
                     alt="Students collaborating"
                     className="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-105"

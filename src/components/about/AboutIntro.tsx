@@ -53,7 +53,7 @@ const AboutIntro = () => {
               transition={{ duration: 8, repeat: Infinity }}
               className="relative rounded-2xl overflow-hidden shadow-large"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={campus2}
                 alt="S-VYASA Campus"
                 className="w-full h-[400px] lg:h-[500px] object-cover"

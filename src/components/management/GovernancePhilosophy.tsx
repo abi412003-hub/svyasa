@@ -42,7 +42,7 @@ const GovernancePhilosophy = () => {
     <section ref={containerRef} className="relative py-32 overflow-hidden">
       {/* Parallax background */}
       <motion.div className="absolute inset-0" style={{ y: backgroundY }}>
-        <img
+        <img loading="lazy" decoding="async"
           src={campusImage}
           alt="S-VYASA Campus"
           className="w-full h-[130%] object-cover"

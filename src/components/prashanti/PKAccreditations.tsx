@@ -33,7 +33,7 @@ const PKAccreditations = () => {
                 className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center p-4 rounded-xl bg-white shadow-sm"
                 whileHover={{ scale: 1.1 }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={acc.logo}
                   alt={acc.name}
                   className="max-w-full max-h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500"

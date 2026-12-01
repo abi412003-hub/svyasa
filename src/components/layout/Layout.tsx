@@ -13,7 +13,7 @@ const Layout = ({ children }: LayoutProps) => {
     <div className="min-h-screen bg-background flex flex-col overflow-x-hidden">
       <ScrollProgress />
       <MegaMenuHeader />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
       <MegaFooter />
       <FloatingActions />
     </div>

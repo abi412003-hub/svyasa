@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import * as LucideIcons from "lucide-react";
+import { getLucideIcon } from "@/utils/lucideByName";
 import { Course } from "@/data/courses";
 
 interface HighlightsCarouselProps {
@@ -9,11 +9,7 @@ interface HighlightsCarouselProps {
 }
 
 const getIconComponent = (iconName: string) => {
-  const formattedName = iconName
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-  return (LucideIcons as any)[formattedName] || LucideIcons.Star;
+  return getLucideIcon(iconName);
 };
 
 const cardGradients = [

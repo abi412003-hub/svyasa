@@ -1,13 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MessageCircle, ArrowUp, X, ChevronUp, ChevronDown } from "lucide-react";
-import SalesAgentWidget from "@/components/SalesAgentWidget";
+// Voice agent SDK is heavy: load it only when the actions panel is opened.
+const SalesAgentWidget = lazy(() => import("@/components/SalesAgentWidget"));
 import { Link } from "react-router-dom";
 
 const FloatingActions = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [agentRequested, setAgentRequested] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,7 +60,7 @@ const FloatingActions = () => {
             </AnimatePresence>
 
             {/* AI Sales Agent */}
-            <SalesAgentWidget />
+            <Suspense fallback={null}><SalesAgentWidget /></Suspense>
 
             {/* WhatsApp */}
             <motion.a
@@ -153,7 +155,7 @@ const FloatingActions = () => {
     <motion.div
       initial={{ y: 100 }}
       animate={{ y: 0 }}
-      transition={{ delay: 1, type: "spring", stiffness: 200 }}
+      transition={{ type: "spring", stiffness: 260, damping: 26 }}
       className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-large z-40"
     >
       <div className="flex items-center justify-around py-3 px-2 gap-1">
@@ -179,7 +181,18 @@ const FloatingActions = () => {
         >
           WhatsApp
         </motion.a>
-        <SalesAgentWidget mobile />
+        {agentRequested ? (
+          <Suspense fallback={null}><SalesAgentWidget mobile defaultOpen /></Suspense>
+        ) : (
+          // Lightweight stand-in: the voice SDK downloads only when someone taps it.
+          <button
+            type="button"
+            onClick={() => setAgentRequested(true)}
+            className="flex-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1"
+          >
+            <span className="font-semibold whitespace-nowrap text-xs">Ask Prashanthi</span>
+          </button>
+        )}
       </div>
     </motion.div>
   );

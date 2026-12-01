@@ -74,7 +74,7 @@ const IQACWhySection = () => {
                   whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
                   className="w-16 h-16 mx-auto mb-4"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={feature.icon}
                     alt={feature.title}
                     className="w-full h-full object-contain"

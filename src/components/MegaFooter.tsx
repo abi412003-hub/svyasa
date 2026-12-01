@@ -212,7 +212,7 @@ const MegaFooter = () => {
             transition={{ delay: 0.1 }}
           >
             <div className="mb-6">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={svyasaLogo} 
                 alt="S-VYASA University" 
                 className="h-20 w-auto object-contain"

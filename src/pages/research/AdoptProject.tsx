@@ -191,7 +191,7 @@ export default function AdoptProject() {
               variants={fadeUp}
               className="relative rounded-2xl overflow-hidden border border-border shadow-lg aspect-[4/3]"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={adoptPlaceholder}
                 alt="S-VYASA students in research lab"
                 className="absolute inset-0 w-full h-full object-cover"

@@ -49,7 +49,7 @@ const AIUSponsors = () => {
                 whileHover={{ scale: 1.1 }}
                 className="flex-shrink-0 group cursor-pointer"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={sponsor.logo}
                   alt={sponsor.name}
                   className="h-14 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:drop-shadow-lg"

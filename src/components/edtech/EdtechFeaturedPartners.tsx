@@ -143,7 +143,7 @@ const EdtechFeaturedPartners = () => {
               <div className="p-6">
                 {/* Logo — large and prominent */}
                 <div className="w-full h-24 bg-white rounded-xl flex items-center justify-center mb-5 overflow-hidden p-3 border border-border/50">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={p.logo}
                     alt={`${p.name} logo`}
                     className="max-h-full max-w-full object-contain"

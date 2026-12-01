@@ -276,7 +276,7 @@ const GalleryCard = ({
           }`}
         >
           {isInView && (
-            <img
+            <img loading="lazy" decoding="async"
               src={photo.src}
               alt={photo.alt}
               onLoad={() => setIsLoaded(true)}

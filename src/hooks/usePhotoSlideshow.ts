@@ -18,13 +18,14 @@ export function usePhotoSlideshow(
   const slideCount = photoCount + (extraSlide ? 1 : 0);
   const onExtraSlide = extraSlide && photoIndex === photoCount;
 
-  // Preload the photos so every slide is ready when its turn comes.
+  // Preload only the next photo, so the first one gets the whole connection on page load.
   useEffect(() => {
-    photos.forEach(({ src }) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, [photos]);
+    const upcoming = photos[(photoIndex + 1) % photoCount];
+    if (!upcoming) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = upcoming.src;
+  }, [photos, photoIndex, photoCount]);
 
   const next = useCallback(() => setPhotoIndex((i) => (i + 1) % slideCount), [slideCount]);
 

@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-import PanchaKoshaLoader from "@/components/PanchaKoshaLoader";
 import MegaMenuHeader from "@/components/MegaMenuHeader";
 import MegaFooter from "@/components/MegaFooter";
 import FloatingActions from "@/components/FloatingActions";
@@ -16,40 +14,18 @@ import Achievements from "@/components/about/Achievements";
 import AboutCTA from "@/components/about/AboutCTA";
 
 const About = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isContentReady, setIsContentReady] = useState(false);
-
-  useEffect(() => {
-    // Mark content as ready once initial render completes
-    const timer = setTimeout(() => {
-      setIsContentReady(true);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleLoaderComplete = () => {
-    setIsLoading(false);
-  };
-
   const breadcrumbItems = [
     { label: "About Us" },
   ];
 
   return (
     <>
-      {isLoading && (
-        <PanchaKoshaLoader 
-          onComplete={handleLoaderComplete} 
-          isContentReady={isContentReady}
-        />
-      )}
       
-      <div className={`min-h-screen transition-opacity duration-500 ${isLoading ? "opacity-0" : "opacity-100"}`}>
+      <div className="min-h-screen">
         <ScrollProgress />
         <MegaMenuHeader />
         <Breadcrumb items={breadcrumbItems} />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <AboutHero />
           <AboutIntro />
           <FounderSpotlight />

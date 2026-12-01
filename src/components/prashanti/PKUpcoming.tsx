@@ -70,7 +70,7 @@ const PKUpcoming = () => {
 
               {/* Thumbnail */}
               <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden">
-                <img
+                <img loading="lazy" decoding="async"
                   src={event.image}
                   alt={event.title}
                   className="w-full h-full object-cover"

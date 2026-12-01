@@ -204,7 +204,7 @@ const ImageGrid = ({ images, extra }: { images: ImageItem[]; extra: ImageItem[] 
               className="relative max-w-4xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={selectedImage.src}
                 alt={selectedImage.label}
                 className="w-full rounded-xl"

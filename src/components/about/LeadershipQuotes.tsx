@@ -405,7 +405,7 @@ const LeadershipQuotes = () => {
                       transition={{ type: "spring", stiffness: 200 }}
                       className="relative w-40 h-40 rounded-full overflow-hidden ring-4 ring-background"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={leaders[currentIndex].image}
                         alt={leaders[currentIndex].name}
                         className="w-full h-full object-cover"

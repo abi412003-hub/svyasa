@@ -169,7 +169,7 @@ const PKNews = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={selectedImage.image}
                   alt={selectedImage.title}
                   className="w-full h-auto"

@@ -23,6 +23,7 @@ export const PhotoSlideshow = ({ photos, index }: { photos: EventPhoto[]; index:
           key={`backdrop-${index}`}
           src={current.src}
           alt=""
+          aria-hidden
           className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl brightness-[0.45] saturate-125"
           style={{ objectPosition: current.focus }}
           initial={{ opacity: 0 }}
@@ -48,6 +49,8 @@ export const PhotoSlideshow = ({ photos, index }: { photos: EventPhoto[]; index:
             <img
               src={current.src}
               alt={current.caption}
+              {...({ fetchpriority: index === 0 ? "high" : "auto" } as Record<string, string>)}
+              decoding={index === 0 ? "sync" : "async"}
               className={[
                 "block object-contain",
                 "w-full h-auto max-h-full",

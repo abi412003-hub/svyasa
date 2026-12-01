@@ -27,14 +27,14 @@ const DIABadge = () => {
             {/* Logos */}
             <div className="flex items-center justify-center gap-6 mb-6">
               {/* UNAI Logo */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={unaiLogo}
                 alt="United Nations Academic Impact logo"
                 className="w-20 h-20 object-contain rounded-full"
               />
               <div className="text-2xl text-gold">+</div>
               {/* S-VYASA Logo */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={svyasaEmblem}
                 alt="S-VYASA emblem"
                 className="w-16 h-16 object-contain"
