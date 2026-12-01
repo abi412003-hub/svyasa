@@ -157,7 +157,7 @@ const TourViewer = ({ tour, initialMode = "tour", onClose }: Props) => {
               src={src}
               title={`${t(`vt.mode.${mode}`)} – ${tour.place}`}
               onLoad={() => setLoaded(true)}
-              allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer; magnetometer"
+              allow="autoplay; fullscreen; xr-spatial-tracking; gyroscope; accelerometer; magnetometer"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
               className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}

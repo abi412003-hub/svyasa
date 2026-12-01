@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>S-VYASA 360° Virtual Tour</title>
+  <script>
+    // Which campus to show: ?t=Jigani | CityBranch | Delhi. The tour files are served
+    // from /tour360/<campus>/ (proxied, see vercel.json), so this page shares their origin.
+    (function () {
+      var tours = { Jigani: 1, CityBranch: 1, Delhi: 1 };
+      var t = new URLSearchParams(location.search).get("t");
+      if (!tours[t]) t = "Jigani";
+      window.__tour = t;
+      document.write('<base href="/tour360/' + t + '/">');
+    })();
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #0b1320; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+    #container { width: 100%; height: 100%; overflow: hidden; }
+    ::-webkit-scrollbar { background-color: rgba(0, 0, 0, 0.5); width: 0.75em; }
+    ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.5); }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="container"></div>
+  <script src="pano2vr_player.js"></script>
+  <script src="skin.js"></script>
+  <script>
+    var ABOUT =
+      '<img class="imgItem" src="images/ClientLogo.png">\n' +
+      "S-VYASA (Swami Vivekananda Yoga Anusandhana Samsthana) is a Deemed to be University, NAAC A+, " +
+      "and the first full-fledged higher-education institution for Yoga in India — uniting ancient wisdom " +
+      "with modern science through UG, PG and Ph.D. programmes, research and holistic health care.\n\n" +
+      '<p class="linkBtn"><a href="/" target="_top">Visit S-VYASA</a></p>';
+
+    function parseHash() {
+      var h = location.hash.substring(1);
+      if (!h) return { node: "", view: "" };
+      var parts = h.split(",");
+      var view = "";
+      if (parts.length >= 4) view = { pan: parts[1], tilt: parts[2], fov: parts[3], projection: parts[4] };
+      return { node: parts[0], view: view };
+    }
+
+    var start = parseHash();
+    var pano = new pano2vrPlayer("container", { webGLFlags: { preserveDrawingBuffer: true } });
+    pano.startNode = start.node;
+    pano.startView = start.view;
+    window.addEventListener("hashchange", function () {
+      var p = parseHash();
+      if (p.node) pano.openNext("{" + p.node + "}", p.view);
+    });
+
+    var skin = new pano2vrSkin(pano);
+
+    // Our site shows its own start card, so the tour's built-in welcome card is never shown.
+    function hideWelcome() {
+      var w = skin && skin._welcom_container;
+      if (!w) return;
+      w.style.display = "none";
+      w.style.visibility = "hidden";
+      w.style.opacity = "0";
+    }
+    hideWelcome();
+
+    // What the welcome card's START button did, minus forcing full screen.
+    var begun = false;
+    function begin() {
+      if (begun) return;
+      if (pano.getIsLoading()) return void setTimeout(begin, 120);
+      begun = true;
+      hideWelcome();
+      pano.setVariableValue("IconVisible", true);
+      pano.setVariableValue("PreLaunch", true);
+      var icons = skin._cntmastericons;
+      if (icons) {
+        icons.style.opacity = "1";
+        icons.style.visibility = icons.ggVisible ? "inherit" : "hidden";
+      }
+      if (pano.getCurrentNode() == pano.getVariableValue("StartNode")) pano.moveToDefaultViewEx(2, 0);
+      try { pano.playSound("Audio_01", "0"); } catch (e) {}
+    }
+
+    pano.addListener("configloaded", function () {
+      try { pano.setVariableValue("info_body", ABOUT); } catch (e) {}
+      begin();
+    });
+
+    window.addEventListener("load", function () {
+      fetch("pano.xml", { cache: "no-cache" })
+        .then(function (r) { return r.text(); })
+        .then(function (xml) {
+          // Drop third-party credits from the right-click menu and keep every link on this site.
+          xml = xml
+            .replace(/<menulink\b[^>]*\/>/gi, "")
+            .replace(/https?:\/\/[^"'<>\s]*?\/360\/SVYASA\//gi, location.origin + "/tour360/");
+          pano.readConfigString(xml);
+        })
+        .catch(function (e) { console.error("tour config", e); });
+    });
+  </script>
+  <script src="utility.js"></script>
+  <script src="webxr/three.min.js"></script>
+  <script src="webxr/webxr-polyfill.min.js"></script>
+</body>
+</html>

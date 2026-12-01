@@ -32,6 +32,16 @@ const devApi = (env: Record<string, string>): Plugin => ({
   },
 });
 
+/** Same as the /tour360 rewrite in vercel.json: 360° tour files served from our own origin. */
+const tourProxy = {
+  "/tour360": {
+    target: "https://www.turiya.co",
+    changeOrigin: true,
+    rewrite: (p: string) => p.replace(/^\/tour360/, "/360/SVYASA"),
+    bypass: (req: { url?: string }) => (req.url?.startsWith("/tour360/player.html") ? req.url : undefined),
+  },
+};
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -40,6 +50,10 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    proxy: tourProxy,
+  },
+  preview: {
+    proxy: tourProxy,
   },
   plugins: [
     react(),
