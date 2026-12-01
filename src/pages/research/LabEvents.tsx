@@ -253,7 +253,7 @@ export default function LabEvents() {
               </div>
               <div className="shrink-0">
                 <a
-                  href="/img/research/Lab-Events-new.zip"
+                  href="https://www.svyasa.edu.in/img/research/Lab-Events-new.zip"
                   download
                   className="inline-flex items-center gap-2.5 bg-[hsl(var(--saffron))] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[hsl(var(--saffron-dark))] transition-colors shadow-lg text-sm whitespace-nowrap"
                 >

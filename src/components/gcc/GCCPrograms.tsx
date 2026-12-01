@@ -24,17 +24,17 @@ const programs = {
     { name: "Master of Business Administration (MBA)", link: "/admissions?p=MBA" },
   ],
   phd: [
-    { name: "Ph.D — Computer Science", link: "/programs/phd-computer-science" },
-    { name: "Ph.D — Computer Science and Engineering", link: "/programs/phd-cse" },
-    { name: "Ph.D — Management and Commerce", link: "/programs/phd-management" },
-    { name: "Ph.D — Applied Sciences", link: "/programs/phd-applied-sciences" },
-    { name: "Ph.D — Allied Sciences", link: "/programs/phd-allied-sciences" },
+    { name: "Ph.D — Computer Science", link: "/courses/phd-computer-science" },
+    { name: "Ph.D — Computer Science and Engineering", link: "/courses/phd-computer-science-engineering" },
+    { name: "Ph.D — Management and Commerce", link: "/courses/phd-commerce-management" },
+    { name: "Ph.D — Applied Sciences", link: "/courses/phd-applied-sciences" },
+    { name: "Ph.D — Allied Sciences", link: "/courses/phd-allied-sciences" },
   ],
   allied: [
-    { name: "Bachelor of Occupational Therapy", link: "/programs/bot" },
-    { name: "Ph.D — Allied Sciences", link: "/programs/phd-allied-sciences" },
-    { name: "B.Sc. Clinical Psychology", link: "/programs/bsc-clinical-psychology" },
-    { name: "M.Sc. Clinical Psychology", link: "/programs/msc-clinical-psychology" },
+    { name: "Bachelor of Occupational Therapy", link: "/courses/bachelor-of-occupational-therapy" },
+    { name: "Ph.D — Allied Sciences", link: "/courses/phd-allied-sciences" },
+    { name: "B.Sc. Clinical Psychology", link: "/courses/bsc-clinical-psychology" },
+    { name: "M.Sc. Clinical Psychology", link: "/courses/msc-clinical-psychology" },
   ],
 };
 

@@ -278,7 +278,9 @@ export const FeeStructureModal = ({ isOpen, onClose }: ModalProps) => {
               </AnimatePresence>
 
               <motion.a
-                href="#"
+                href="/documents/mandatory-disclosure/compliance-2025-26/S-VYASA_Fee_Structure_2025-26.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}

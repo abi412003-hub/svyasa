@@ -110,13 +110,25 @@ const LifeSection = ({ data, index, imagePosition }: LifeSectionProps) => {
               viewport={{ once: true }}
               transition={{ delay: 0.5 + i * 0.1, type: "spring", bounce: 0.4 }}
             >
-              <Link
-                to={link.href}
-                className="inline-flex items-center gap-2 text-primary font-medium group hover:text-primary/80 transition-colors"
-              >
-                {link.label}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              {/.pdf(#|$)/i.test(link.href) ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-primary font-medium group hover:text-primary/80 transition-colors"
+                >
+                  {link.label}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              ) : (
+                <Link
+                  to={link.href}
+                  className="inline-flex items-center gap-2 text-primary font-medium group hover:text-primary/80 transition-colors"
+                >
+                  {link.label}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>

@@ -175,13 +175,11 @@ export default function AdoptProject() {
               {/* CTA */}
               <motion.div variants={fadeUp} className="pt-4">
                 <a
-                  href="/documents/ARP-brochure.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:research@svyasa.edu.in?subject=Adopt%20a%20Research%20Project%20%E2%80%94%20brochure%20request"
                   className="inline-flex items-center gap-2 bg-[hsl(var(--saffron))] text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-[hsl(var(--saffron-dark))] transition-colors shadow-sm"
                 >
                   <FileText size={18} />
-                  View Details / Download Brochure
+                  Request the Project Brochure
                 </a>
               </motion.div>
             </motion.div>

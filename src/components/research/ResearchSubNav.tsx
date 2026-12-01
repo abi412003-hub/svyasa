@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Adopt a Project", to: "/research/adopt-project" },
   { label: "Publications", to: "/research/publications" },
   { label: "Lab Events", to: "/research/lab-events" },
-  { label: "CPEB Proposal", to: "/research/cpeb" },
 ];
 
 export default function ResearchSubNav() {

@@ -22,6 +22,7 @@ const GlobalCityCampus = lazy(() => import("./pages/GlobalCityCampus"));
 const FacilityPrashantiCampus = lazy(() => import("./pages/FacilityPrashantiCampus"));
 const Admissions = lazy(() => import("./pages/Admissions"));
 const ProgrammeFinder = lazy(() => import("./pages/ProgrammeFinder"));
+const Sitemap = lazy(() => import("./pages/Sitemap"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ApplyNow = lazy(() => import("./pages/ApplyNow"));
 const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
@@ -35,7 +36,6 @@ const IQAC = lazy(() => import("./pages/IQAC"));
 const MandatoryDisclosure = lazy(() => import("./pages/MandatoryDisclosure"));
 const AIU = lazy(() => import("./pages/AIU"));
 const IIC = lazy(() => import("./pages/IIC"));
-const ComingSoon = lazy(() => import("./pages/ComingSoon"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
 const CourseDetail = lazy(() => import("./pages/CourseDetail"));
@@ -54,7 +54,6 @@ const TrainingContact = lazy(() => import("./pages/training/TrainingContact"));
 const ImageManager = lazy(() => import("./pages/ImageManager"));
 const ResearchAbout = lazy(() => import("./pages/research/ResearchAbout"));
 const CARIM = lazy(() => import("./pages/research/CARIM"));
-const ResearchComingSoon = lazy(() => import("./pages/research/ResearchComingSoon"));
 const OngoingProjects = lazy(() => import("./pages/research/OngoingProjects"));
 const ResearchFacility = lazy(() => import("./pages/research/ResearchFacility"));
 const ResearchFaculty = lazy(() => import("./pages/research/ResearchFaculty"));
@@ -90,8 +89,6 @@ const EventForm = lazy(() => import("./pages/news-admin/EventForm"));
 const BulkImport = lazy(() => import("./pages/news-admin/BulkImport"));
 const ExportPage = lazy(() => import("./pages/news-admin/ExportPage"));
 
-// Alias for brevity in routes
-const ResearchCS = ({ title }: { title: string }) => <ResearchComingSoon title={title} />;
 
 const queryClient = new QueryClient();
 
@@ -130,6 +127,7 @@ const App = () => (
           {/* Admissions & Campus */}
           <Route path="/admissions" element={<Admissions />} />
           <Route path="/programme-finder" element={<ProgrammeFinder />} />
+          <Route path="/sitemap" element={<Sitemap />} />
           <Route path="/program-finder" element={<Navigate to="/programme-finder" replace />} />
           <Route path="/find-your-programme" element={<Navigate to="/programme-finder" replace />} />
           <Route path="/global-city-campus" element={<GlobalCityCampus />} />
@@ -168,7 +166,7 @@ const App = () => (
           <Route path="/btech-computer-science-engineering-cyber-security" element={<Navigate to="/courses/btech-computer-science-engineering-cyber-security" replace />} />
           <Route path="/bsc" element={<Navigate to="/programs/bsc" replace />} />
           <Route path="/bsc-computer-science" element={<Navigate to="/courses/bsc-computer-science" replace />} />
-          <Route path="/bsc-artificial-intelligence-machine-learning-robotics" element={<Navigate to="/courses/bsc-artificial-intelligence-machine-learning-robotics" replace />} />
+          <Route path="/bsc-artificial-intelligence-machine-learning-robotics" element={<Navigate to="/programs/bsc" replace />} />
           <Route path="/bsc-clinical-psychology" element={<Navigate to="/courses/bsc-clinical-psychology" replace />} />
           <Route path="/bachelor-of-physiotherapy" element={<Navigate to="/courses/bachelor-of-physiotherapy" replace />} />
           <Route path="/bachelor-of-occupational-therapy" element={<Navigate to="/courses/bachelor-of-occupational-therapy" replace />} />
@@ -179,8 +177,8 @@ const App = () => (
           <Route path="/mca-cybersecurity-ethical-hacking-cyber-forensics" element={<Navigate to="/courses/mca-cybersecurity-ethical-hacking-cyber-forensics" replace />} />
           <Route path="/mca-artificial-intelligence-machine-learning-data-science" element={<Navigate to="/courses/mca-artificial-intelligence-machine-learning-data-science" replace />} />
           <Route path="/mca-data-science" element={<Navigate to="/courses/mca-data-science" replace />} />
-          <Route path="/mca-data-science-big-data-analytics" element={<Navigate to="/courses/mca-data-science-big-data-analytics" replace />} />
-          <Route path="/mca-data-science-internet-of-things" element={<Navigate to="/courses/mca-data-science-internet-of-things" replace />} />
+          <Route path="/mca-data-science-big-data-analytics" element={<Navigate to="/courses/mca-data-science" replace />} />
+          <Route path="/mca-data-science-internet-of-things" element={<Navigate to="/programs/mca" replace />} />
           <Route path="/mba" element={<Navigate to="/programs/mba" replace />} />
           <Route path="/mba-dual-specialisation" element={<Navigate to="/courses/mba-dual-specialisation" replace />} />
           <Route path="/mba-marketing-finance-business-analytics" element={<Navigate to="/courses/mba-marketing-finance-business-analytics" replace />} />
@@ -192,7 +190,7 @@ const App = () => (
           <Route path="/msc" element={<Navigate to="/programs/msc" replace />} />
           <Route path="/msc-cybersecurity-ethical-hacking-cyber-forensics" element={<Navigate to="/courses/msc-cybersecurity-ethical-hacking-cyber-forensics" replace />} />
           <Route path="/msc-data-science" element={<Navigate to="/courses/msc-data-science" replace />} />
-          <Route path="/msc-data-science-big-data-analytics" element={<Navigate to="/courses/msc-data-science-big-data-analytics" replace />} />
+          <Route path="/msc-data-science-big-data-analytics" element={<Navigate to="/courses/msc-data-science" replace />} />
           <Route path="/msc-clinical-psychology" element={<Navigate to="/courses/msc-clinical-psychology" replace />} />
           <Route path="/msc-neuropsychology" element={<Navigate to="/courses/msc-neuropsychology" replace />} />
           <Route path="/msc-counselling-psychology" element={<Navigate to="/courses/msc-counselling-psychology" replace />} />
@@ -227,11 +225,11 @@ const App = () => (
           <Route path="/self-management-of-excessive-tension" element={<Navigate to="/courses/self-management-excessive-tension" replace />} />
           <Route path="/division-of-yoga-and-humanities" element={<Navigate to="/courses/division-yoga-humanities" replace />} />
           <Route path="/aerial-yoga-teacher-training-course" element={<Navigate to="/courses/aerial-yoga-teacher-training" replace />} />
-          <Route path="/personality-development-camp" element={<ComingSoon />} />
-          <Route path="/personality-development-camp-for-children" element={<ComingSoon />} />
-          <Route path="/himalaya-yoga-olympiad" element={<ComingSoon />} />
+          <Route path="/personality-development-camp" element={<ExternalRedirect to="https://www.svyasa.edu.in/personality-development-camp.php" label="Personality Development Camp" />} />
+          <Route path="/personality-development-camp-for-children" element={<ExternalRedirect to="https://www.svyasa.edu.in/personality-development-camp-for-children.php" label="Personality Development Camp for Children" />} />
+          <Route path="/himalaya-yoga-olympiad" element={<ExternalRedirect to="https://www.svyasa.edu.in/himalaya-yoga-olympiad.php" label="Himalaya Yoga Olympiad" />} />
           <Route path="/master-of-arts-in-yoga" element={<Navigate to="/courses/master-of-arts-yoga-darshanam" replace />} />
-          <Route path="/spec" element={<ComingSoon />} />
+          <Route path="/spec" element={<Navigate to="/programs/yoga-programmes" replace />} />
           
           {/* Ph.D Programs redirects */}
           <Route path="/phd-programs" element={<Navigate to="/programs/phd-programmes" replace />} />
@@ -243,7 +241,7 @@ const App = () => (
           <Route path="/doctor-of-philosophy-in-english" element={<Navigate to="/courses/phd-english" replace />} />
           
           {/* Allied Healthcare */}
-          <Route path="/allied-sciences" element={<Navigate to="/programs/allied-healthcare" replace />} />
+          <Route path="/allied-sciences" element={<Navigate to="/programs/allied-sciences" replace />} />
           
           {/* Department redirects */}
           <Route path="/department-of-commerce-and-management" element={<Navigate to="/divisions/yoga-management-studies/schools/school-of-commerce-and-management" replace />} />
@@ -266,7 +264,7 @@ const App = () => (
           <Route path="/research/adopt-project" element={<AdoptProject />} />
           <Route path="/research/publications" element={<ResearchPublications />} />
           <Route path="/research/lab-events" element={<LabEvents />} />
-          <Route path="/research/cpeb" element={<ResearchCS title="CPEB Project Proposal" />} />
+          <Route path="/research/cpeb" element={<Navigate to="/research" replace />} />
           <Route path="/research/division-yoga-life-sciences" element={<DivisionYogaLifeSciences />} />
           <Route path="/research/division-yoga-physical-sciences" element={<DivisionYogaPhysicalSciences />} />
           <Route path="/research/division-yoga-management" element={<DivisionYogaManagement />} />
@@ -275,7 +273,7 @@ const App = () => (
           
           {/* Important Links */}
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/career" element={<ComingSoon />} />
+          <Route path="/career" element={<Navigate to="/careers" replace />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/library" element={<Library />} />
           <Route path="/exams" element={<Exams />} />

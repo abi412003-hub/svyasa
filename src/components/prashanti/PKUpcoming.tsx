@@ -97,8 +97,8 @@ const PKUpcoming = () => {
 
               {/* Read more link */}
               <a
-                href="#"
-                className="text-primary text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                href="/news-events#events"
+                className="text-primary text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 transition-opacity"
               >
                 Read more
                 <ArrowRight className="w-4 h-4" />

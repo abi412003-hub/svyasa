@@ -228,7 +228,7 @@ export function FacultyProfileModal({ member, onClose }: { member: FacultyProfil
             {!hasDetails && (
               <div className="text-center py-16 text-muted-foreground">
                 <User className="mx-auto mb-3 opacity-30" size={40} />
-                <p className="text-sm">Full profile details coming soon.</p>
+                <p className="text-sm">A detailed profile is available from the department office.</p>
               </div>
             )}
           </div>

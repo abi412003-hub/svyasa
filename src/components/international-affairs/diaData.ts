@@ -1,8 +1,8 @@
 export const subNavTabs = [
   { id: "internationalisation", label: "Internationalisation", href: "/directorate-of-international-affairs", active: true },
-  { id: "team", label: "Our Team", href: "/internationalisation-team", active: false },
-  { id: "partnerships", label: "Partnerships & MOUs", href: "/partnership-mous", active: false },
-  { id: "admissions", label: "International Admissions", href: "#", active: false, comingSoon: true },
+  { id: "team", label: "Our Team", href: "/directorate-of-international-affairs#contact", active: false },
+  { id: "partnerships", label: "Partnerships & MOUs", href: "/directorate-of-international-affairs", active: false },
+  { id: "admissions", label: "International Admissions", href: "/admissions", active: false, comingSoon: false },
 ];
 
 export const keyOfferings = [
@@ -24,7 +24,7 @@ export const exploreLinks = [
     id: "team",
     title: "Meet Our Team",
     subtitle: "The professionals driving S-VYASA's global partnerships",
-    href: "/internationalisation-team",
+    href: "/directorate-of-international-affairs",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80",
     comingSoon: false,
   },
@@ -32,7 +32,7 @@ export const exploreLinks = [
     id: "partnerships",
     title: "Partnerships & MOUs",
     subtitle: "Our network of global academic and research collaborations",
-    href: "/partnership-mous",
+    href: "/directorate-of-international-affairs",
     image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80",
     comingSoon: false,
   },
@@ -40,9 +40,9 @@ export const exploreLinks = [
     id: "admissions",
     title: "International Admissions",
     subtitle: "Apply as an international student",
-    href: "#",
+    href: "/admissions",
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&q=80",
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 

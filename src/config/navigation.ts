@@ -387,7 +387,7 @@ export const navItems: NavItem[] = [
             href: "/divisions/yoga-humanities/schools/school-of-performing-arts",
             italic: true,
             courses: [
-              { label: "Programs coming soon", href: "/divisions/yoga-humanities/schools/school-of-performing-arts", italic: true },
+              { label: "About the School of Performing Arts", href: "/divisions/yoga-humanities/schools/school-of-performing-arts", italic: true },
             ],
           },
           {
@@ -434,7 +434,6 @@ export const navItems: NavItem[] = [
       { label: "Adopt a Research Project", href: "/research/adopt-project" },
       { label: "Research Publications", href: "/research/publications" },
       { label: "Lab Events", href: "/research/lab-events" },
-      { label: "CPEB Project Proposal", href: "/research/cpeb" },
     ],
   },
   {
@@ -470,7 +469,7 @@ export const allRoutes: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "S-VYASA Society", href: "/society" },
-  { label: "Management", href: "/management" },
+  { label: "Management", href: "/administration" },
   { label: "S-Vyasa Deemed to be University", href: "/s-vyasa-university" },
   { label: "Accreditation", href: "/accreditation" },
   { label: "Publications", href: "/publications" },
@@ -564,7 +563,6 @@ export const allRoutes: NavLink[] = [
   { label: "PDC Children", href: "/personality-development-camp-for-children" },
   { label: "Himalaya Yoga Olympiad", href: "/himalaya-yoga-olympiad" },
   { label: "M.A. Yoga", href: "/master-of-arts-in-yoga" },
-  { label: "SPEC", href: "/spec" },
   
   // Ph.D Programs
   { label: "Ph.D Programs", href: "/phd-programs" },
@@ -597,7 +595,6 @@ export const allRoutes: NavLink[] = [
   { label: "Adopt Research", href: "/research/adopt-project" },
   { label: "Research Publications", href: "/research/publications" },
   { label: "Lab Events", href: "/research/lab-events" },
-  { label: "CPEB Proposal", href: "/research/cpeb" },
   
   // Important Links
   { label: "Gallery", href: "/gallery" },

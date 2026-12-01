@@ -65,7 +65,7 @@ const GCCLifestyle = () => {
                 className="border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300"
                 asChild
               >
-                <a href="/campus-life">
+                <a href="/life-at-svyasa">
                   Campus Life
                   <ChevronRight className="w-4 h-4 ml-2" />
                 </a>

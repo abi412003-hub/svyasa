@@ -1,12 +1,16 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Bell, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Bell, ArrowRight } from "lucide-react";
 
+// Every announcement opens a real page on this site.
 const announcements = [
-  { title: "Research Grant Awarded for Yoga & Mental Health Study", isNew: false },
-  { title: "Campus Placement Drive - Top Wellness Companies", isNew: false },
-  { title: "New PhD Program in Yoga Neuroscience Launched", isNew: true },
-  { title: "Alumni Meet 2025 - Registration Now Open", isNew: false },
+  { title: "Hon'ble Prime Minister Shri Narendra Modi inaugurates the Golden Jubilee of Prashanti Kutiram", to: "/news-events", isNew: true },
+  { title: "Find your programme in two minutes with the new Programme Finder", to: "/programme-finder", isNew: true },
+  { title: "Admissions open at Global City Campus and Prashanti Kutiram — apply online", to: "/admissions", isNew: false },
+  { title: "Golden Jubilee celebrations, 17–23 November: photo highlights", to: "/news-events#events", isNew: false },
+  { title: "Watch the Prime Minister's address at the Golden Jubilee", to: "/news-events#watch-video", isNew: false },
+  { title: "Fee Structure 2025-26 and mandatory disclosures", to: "/mandatory-disclosure", isNew: false },
 ];
 
 const AnnouncementsTicker = () => {
@@ -22,12 +26,7 @@ const AnnouncementsTicker = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             className="flex items-center gap-3"
           >
-            <motion.div
-              animate={{ rotate: [0, 15, -15, 0] }}
-              transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
-            >
-              <Bell className="w-5 h-5 text-gold" />
-            </motion.div>
+            <Bell className="w-5 h-5 text-gold" aria-hidden />
             <h3 className="font-heading text-lg font-semibold text-secondary-foreground">
               Announcements
             </h3>
@@ -43,28 +42,25 @@ const AnnouncementsTicker = () => {
 
         <motion.div
           animate={{ x: [0, "-50%"] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
           className="flex gap-6 whitespace-nowrap"
         >
           {[...announcements, ...announcements].map((item, index) => (
-            <motion.a
+            <Link
               key={index}
-              href="#"
-              whileHover={{ scale: 1.02 }}
+              to={item.to}
+              tabIndex={index >= announcements.length ? -1 : undefined}
+              aria-hidden={index >= announcements.length || undefined}
               className="inline-flex items-center gap-3 px-6 py-3 bg-secondary-foreground/5 rounded-full border border-secondary-foreground/10 hover:bg-secondary-foreground/10 hover:border-gold/30 transition-all group"
             >
               {item.isNew && (
-                <motion.span
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="px-2 py-0.5 bg-primary text-primary-foreground text-xs font-medium rounded-full"
-                >
+                <span className="px-2 py-0.5 bg-primary text-primary-foreground text-xs font-medium rounded-full">
                   NEW
-                </motion.span>
+                </span>
               )}
               <span className="text-secondary-foreground text-sm">{item.title}</span>
-              <ExternalLink size={14} className="text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
-            </motion.a>
+              <ArrowRight size={14} className="text-gold opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden />
+            </Link>
           ))}
         </motion.div>
       </div>

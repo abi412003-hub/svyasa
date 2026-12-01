@@ -153,7 +153,7 @@ const LibraryStaff = () => {
         className="text-center pt-8"
       >
         <Link
-          to="/library-prashanthi"
+          to="/facility-prashanti-campus"
           className="group inline-flex items-center gap-2 text-lg font-medium text-navy hover:text-primary transition-colors"
         >
           Also visit: Prashanthi Campus Library

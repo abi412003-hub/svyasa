@@ -145,8 +145,11 @@ const TrainingAdmissions = () => (
               Enrol Now
             </Link>
           </Button>
-          <Button variant="outline" className="border-secondary text-secondary rounded-full px-8">
-            <Download className="w-4 h-4 mr-2" /> Download Brochure
+          {/* No training brochure is published yet, so this goes to the training team. */}
+          <Button asChild variant="outline" className="border-secondary text-secondary rounded-full px-8">
+            <Link to="/training/contact">
+              <Download className="w-4 h-4 mr-2" /> Request the Brochure
+            </Link>
           </Button>
         </div>
       </div>

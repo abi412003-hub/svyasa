@@ -33,7 +33,7 @@ const publications = [
     description:
       "Explore 284+ peer-reviewed research papers published by S-VYASA faculty and scholars in international journals across yoga therapy, neuroscience, psychology, and integrative medicine.",
     cta: "View Research Papers",
-    link: "/research-publications",
+    link: "/research/publications",
     external: false,
     delay: 0,
     slideFrom: "left",

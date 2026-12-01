@@ -407,7 +407,7 @@ const MegaFooter = () => {
             >
               <Link to="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
               <Link to="/mandatory-disclosure" className="hover:text-gold transition-colors">Disclosure</Link>
-              <a href="#" className="hover:text-gold transition-colors">Sitemap</a>
+              <Link to="/sitemap" className="hover:text-gold transition-colors">Sitemap</Link>
             </motion.div>
           </div>
         </div>

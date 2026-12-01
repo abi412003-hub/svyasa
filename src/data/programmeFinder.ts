@@ -272,7 +272,7 @@ const build = (p: Program): FinderProgramme => {
     fees = { years: null, total: null, source: "on-request" };
   }
 
-  const detailUrl = slug && !/personality|olympiad/.test(p.href) ? `/courses/${slug}` : "/contact-us";
+  const detailUrl = slug ? `/courses/${slug}` : p.href;
 
   return {
     id: p.id,

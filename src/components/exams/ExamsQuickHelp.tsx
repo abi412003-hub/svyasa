@@ -25,8 +25,8 @@ const ExamsQuickHelp = () => {
     {
       icon: Calendar,
       title: "Academic Calendar",
-      value: "Download Calendar",
-      href: "/academic-calendar.pdf",
+      value: "Request from the Exam Cell",
+      href: "mailto:info@svyasa.edu.in?subject=Academic%20Calendar",
       animation: "flip",
     },
   ];
