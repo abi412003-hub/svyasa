@@ -24,6 +24,15 @@ export type VirtualTour = {
   cover: string;
 };
 
+/**
+ * The 360° player needs the /tour360 proxy in vercel.json. Hosts without it (e.g. the custom
+ * domain on Lovable hosting, where /tour360/* is a 404) load the player from the Vercel deployment.
+ */
+const TOUR_HOST =
+  typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(window.location.hostname)
+    ? ""
+    : "https://svyasa.vercel.app";
+
 export const virtualTours: VirtualTour[] = [
   {
     id: "prashanti-kutiram",
@@ -34,7 +43,7 @@ export const virtualTours: VirtualTour[] = [
     group: "bengaluru",
     lat: 12.7572532039558,
     lng: 77.6264547846104,
-    tourUrl: "/tour360/player.html?t=Jigani",
+    tourUrl: `${TOUR_HOST}/tour360/player.html?t=Jigani`,
     googleUrl: "https://goo.gl/maps/FWKEwpS8RnnGYujp7",
     googlePano: { id: "AF1QipNGktQvTKbEWqRRyLCLX40iCPDOFIdrywi3HqIu", lat: 12.7577123, lng: 77.626609, heading: 214.95, tilt: 85.88 },
     mapUrl: "https://goo.gl/maps/bGJvp8MP7qvZyew78",
@@ -62,7 +71,7 @@ export const virtualTours: VirtualTour[] = [
     group: "bengaluru",
     lat: 12.9553237513624,
     lng: 77.5617547289658,
-    tourUrl: "/tour360/player.html?t=CityBranch",
+    tourUrl: `${TOUR_HOST}/tour360/player.html?t=CityBranch`,
     googleUrl: "https://goo.gl/maps/JN8u2QRrCm4UsXvL7",
     googlePano: { id: "AF1QipONPQYxArqeTdZIq5AfcbksbFm0bJ-5dynDO_gJ", lat: 12.9488063, lng: 77.5632312, heading: 189.26, tilt: 93.91 },
     mapUrl: "https://goo.gl/maps/bSA5JQBJ3qLFj4Pz5",
@@ -79,7 +88,7 @@ export const virtualTours: VirtualTour[] = [
     group: "others",
     lat: 28.5480437805679,
     lng: 77.2047471153909,
-    tourUrl: "/tour360/player.html?t=Delhi",
+    tourUrl: `${TOUR_HOST}/tour360/player.html?t=Delhi`,
     googleUrl: "https://goo.gl/maps/FZJzw5PYxUk41DAT9",
     googlePano: { id: "AF1QipOqX2FbKPOg_vBBy02aYUyi7FY5mEDp13JYZaxL", lat: 28.5478897, lng: 77.2031247, heading: 3.14, tilt: 85.25 },
     mapUrl: "https://goo.gl/maps/c5JFs3HAjX3z284q9",

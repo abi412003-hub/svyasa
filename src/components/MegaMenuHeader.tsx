@@ -827,20 +827,14 @@ const MegaMenuHeader = () => {
               >
                 {tx("Home")}
               </Link>
-              {navItems.slice(0, 7).map((item, index) => (
+              {/* The Admission button sits with the actions on the right, after Search. */}
+              {navItems.slice(0, 6).map((item) => (
                 <div
                   key={item.label}
                   className="relative"
                   {...hover.triggerProps(item.label)}
                 >
-                  {item.href && item.href === "/admissions" ? (
-                    <Link
-                      to={item.href}
-                      className="ml-1 mr-1 inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
-                    >
-                      {tx(item.label)}
-                    </Link>
-                  ) : item.href ? (
+                  {item.href ? (
                     <Link
                       to={item.href}
                       className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
@@ -882,6 +876,14 @@ const MegaMenuHeader = () => {
               >
                 <Search size={20} />
               </motion.button>
+
+              {/* Admission, right after Search (phones have it in the menu) */}
+              <Link
+                to="/admissions"
+                className="hidden sm:inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
+              >
+                {tx("Admission")}
+              </Link>
 
               {/* CTA Buttons */}
               <div className="hidden lg:flex items-center gap-2">
