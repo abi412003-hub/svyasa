@@ -69,7 +69,7 @@ const FloatingActions = () => {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="w-12 h-12 bg-green-500 text-white rounded-full shadow-large flex items-center justify-center hover:bg-green-600 transition-colors"
+              className="w-12 h-12 bg-green-700 text-white rounded-full shadow-large flex items-center justify-center hover:bg-green-800 transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
             </motion.a>
@@ -177,7 +177,7 @@ const FloatingActions = () => {
           target="_blank"
           rel="noopener noreferrer"
           whileTap={{ scale: 0.95 }}
-          className="flex-1 py-2.5 bg-green-500 text-white rounded-lg text-center text-xs font-medium"
+          className="flex-1 py-2.5 bg-green-700 text-white rounded-lg text-center text-xs font-medium"
         >
           WhatsApp
         </motion.a>
@@ -188,9 +188,9 @@ const FloatingActions = () => {
           <button
             type="button"
             onClick={() => setAgentRequested(true)}
-            className="flex-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1"
+            className="flex-1 min-w-0 px-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1"
           >
-            <span className="font-semibold whitespace-nowrap text-xs">Ask Prashanthi</span>
+            <span className="font-semibold text-[11px] leading-tight">Ask Prashanthi</span>
           </button>
         )}
       </div>

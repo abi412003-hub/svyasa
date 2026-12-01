@@ -27,9 +27,9 @@ const AnnouncementsTicker = () => {
             className="flex items-center gap-3"
           >
             <Bell className="w-5 h-5 text-gold" aria-hidden />
-            <h3 className="font-heading text-lg font-semibold text-secondary-foreground">
+            <h2 className="font-heading text-lg font-semibold text-secondary-foreground">
               Announcements
-            </h3>
+            </h2>
           </motion.div>
         </div>
       </div>

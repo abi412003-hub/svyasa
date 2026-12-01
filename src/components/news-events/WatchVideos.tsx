@@ -261,7 +261,7 @@ const SlidePreview = ({ video, isActive, onPlay }: { video: NewsVideo; isActive:
       type="button"
       onClick={onPlay}
       className="group relative block h-full w-full overflow-hidden bg-navy text-left"
-      aria-label={`Play ${video.title}`}
+      aria-label={`${video.title} – play video`}
     >
       {poster ? (
         <img loading="lazy" decoding="async" src={poster} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -446,7 +446,7 @@ const WatchVideos = ({ videos = newsVideos }: { videos?: NewsVideo[] }) => {
               type="button"
               onClick={() => goTo(index)}
               aria-label={`Go to video ${index + 1}`}
-              className={`h-2.5 rounded-full transition-all ${index === selected ? "w-8 bg-primary" : "w-2.5 bg-white/40 hover:bg-white/70"}`}
+              className={`box-content h-2.5 rounded-full bg-clip-content p-[7px] transition-all ${index === selected ? "w-8 bg-primary" : "w-2.5 bg-white/40 hover:bg-white/70"}`}
             />
           ))}
         </div>

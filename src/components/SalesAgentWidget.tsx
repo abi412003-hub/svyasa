@@ -64,7 +64,7 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
         whileTap={{ scale: 0.97 }}
         className={
           mobile
-            ? "flex-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1 relative"
+            ? "flex-1 min-w-0 px-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1 relative"
             : "flex items-center gap-3 px-5 py-3.5 bg-violet-600 text-white rounded-full shadow-2xl hover:bg-violet-700 transition-colors relative"
         }
         title="Talk to Prashanthi"
@@ -77,7 +77,7 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
             )}
           </div>
         )}
-        <span className={`font-semibold whitespace-nowrap ${mobile ? "text-xs" : "text-sm"}`}>
+        <span className={`font-semibold ${mobile ? "text-[11px] leading-tight" : "text-sm whitespace-nowrap"}`}>
           {mobile ? "Ask Prashanthi" : "Talk to Prashanthi"}
         </span>
         {isConnected && !mobile && (

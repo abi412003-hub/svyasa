@@ -180,7 +180,7 @@ const TestimonialsSection = () => {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.25 }}
-                      className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-3"
+                      className="inline-block px-3 py-1 bg-primary/10 text-[hsl(25_84%_30%)] text-xs font-semibold rounded-full mb-3"
                     >
                       {current.field}
                     </motion.span>
@@ -216,6 +216,7 @@ const TestimonialsSection = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={prev}
+              aria-label="Previous alumni story"
               className="w-12 h-12 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center hover:bg-secondary/90 transition-colors"
             >
               <ChevronLeft size={24} />
@@ -227,7 +228,9 @@ const TestimonialsSection = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`h-3 rounded-full transition-all duration-300 ${
+                  aria-label={`Show alumni story ${index + 1}`}
+                  aria-current={index === currentIndex || undefined}
+                  className={`box-content h-3 rounded-full bg-clip-content p-1.5 transition-all duration-300 ${
                     index === currentIndex
                       ? "bg-primary w-8"
                       : "w-3 bg-muted-foreground/30 hover:bg-muted-foreground/50"
@@ -240,6 +243,7 @@ const TestimonialsSection = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               onClick={next}
+              aria-label="Next alumni story"
               className="w-12 h-12 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center hover:bg-secondary/90 transition-colors"
             >
               <ChevronRight size={24} />

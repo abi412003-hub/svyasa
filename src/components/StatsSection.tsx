@@ -82,9 +82,9 @@ const StatsSection = () => {
                 </motion.div>
 
                 {/* Number */}
-                <h3 className="font-heading text-xl sm:text-2xl md:text-4xl font-bold text-primary-foreground mb-1 md:mb-2">
+                <p className="font-heading text-xl sm:text-2xl md:text-4xl font-bold text-primary-foreground mb-1 md:mb-2">
                   <CountUpNumber value={stat.value} suffix={stat.suffix} inView={isInView} />
-                </h3>
+                </p>
 
                 {/* Label */}
                 <p className="text-primary-foreground/80 text-sm font-medium">

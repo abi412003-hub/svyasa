@@ -193,7 +193,7 @@ const MegaFooter = () => {
           </div>
           <div className="flex-1">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Holistic Health Centre · Prashanti Kutiram</p>
-            <h3 className="font-heading text-xl md:text-2xl font-semibold mt-1">Arogyadhama — Healing through Yoga &amp; Integrative Medicine</h3>
+            <h2 className="font-heading text-xl md:text-2xl font-semibold mt-1">Arogyadhama — Healing through Yoga &amp; Integrative Medicine</h2>
             <p className="text-sm text-secondary-foreground/70 mt-1">
               Residential yoga therapy programmes for wellness and chronic conditions, backed by decades of S-VYASA research.
             </p>
@@ -221,7 +221,7 @@ const MegaFooter = () => {
 
             {/* Prashanti Kutiram Campus */}
             <div className="mb-6">
-              <h4 className="text-gold font-semibold text-sm mb-3">Prashanti Kutiram Campus</h4>
+              <h3 className="text-gold font-semibold text-sm mb-3">Prashanti Kutiram Campus</h3>
               <div className="space-y-2 text-sm text-secondary-foreground/80">
                 <div className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 shrink-0" />
@@ -251,7 +251,7 @@ const MegaFooter = () => {
             </div>
             {/* Global City Campus */}
             <div>
-              <h4 className="text-gold font-semibold text-sm mb-3">Global City Campus</h4>
+              <h3 className="text-gold font-semibold text-sm mb-3">Global City Campus</h3>
               <div className="space-y-2 text-sm text-secondary-foreground/80">
                 <div className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 shrink-0" />
@@ -292,7 +292,7 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="font-heading text-lg font-semibold mb-1">Prashanti Campus</h3>
+            <h2 className="font-heading text-lg font-semibold mb-1">Prashanti Campus</h2>
             <p className="text-xs text-gold mb-4">Programmes Offered</p>
             <ProgramGroups groups={prashantiPrograms} isInView={isInView} baseDelay={0.3} />
           </motion.div>
@@ -303,7 +303,7 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3 }}
           >
-            <h3 className="font-heading text-lg font-semibold mb-1">Global City Campus</h3>
+            <h2 className="font-heading text-lg font-semibold mb-1">Global City Campus</h2>
             <p className="text-xs text-gold mb-4">Programmes Offered</p>
             <ProgramGroups groups={gccPrograms} isInView={isInView} baseDelay={0.4} />
           </motion.div>
@@ -314,7 +314,7 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4 }}
           >
-            <h3 className="font-heading text-lg font-semibold mb-4">Quick Links</h3>
+            <h2 className="font-heading text-lg font-semibold mb-4">Quick Links</h2>
             <ul className="space-y-2">
               {[
                 { label: "About Us", href: "/about" },

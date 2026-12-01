@@ -115,6 +115,7 @@ const ScrollArrows = ({ canScrollLeft, canScrollRight, scroll }: { canScrollLeft
     <button
       onClick={() => scroll("left")}
       disabled={!canScrollLeft}
+      aria-label="Scroll programmes left"
       className="w-10 h-10 rounded-full border border-border bg-card flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all disabled:opacity-30 disabled:cursor-not-allowed"
     >
       <ArrowLeft size={18} />
@@ -122,6 +123,7 @@ const ScrollArrows = ({ canScrollLeft, canScrollRight, scroll }: { canScrollLeft
     <button
       onClick={() => scroll("right")}
       disabled={!canScrollRight}
+      aria-label="Scroll programmes right"
       className="w-10 h-10 rounded-full border border-border bg-card flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all disabled:opacity-30 disabled:cursor-not-allowed"
     >
       <ArrowRight size={18} />

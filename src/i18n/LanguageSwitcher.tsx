@@ -41,7 +41,7 @@ const LanguageSwitcher = ({ tone = "light", className = "" }: { tone?: "light" |
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${t("header.language")}: ${current.english}`}
+        aria-label={`${current.short} – ${t("header.language")} (${current.english})`}
         className={`flex h-9 min-w-[2.25rem] items-center justify-center gap-1 rounded-full border px-2 text-xs font-semibold transition-colors ${btnTone}`}
       >
         <Languages className="h-4 w-4" aria-hidden />

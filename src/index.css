@@ -21,7 +21,7 @@
     --popover-foreground: 210 50% 20%;
     
     /* Saffron Primary */
-    --primary: 25 84% 50%;
+    --primary: 25 84% 39%; /* deepened from 50% for WCAG AA contrast with white text */
     --primary-foreground: 0 0% 100%;
     
     /* Navy Secondary */
@@ -40,7 +40,7 @@
     
     --border: 40 20% 90%;
     --input: 40 20% 90%;
-    --ring: 25 84% 50%;
+    --ring: 25 84% 39%;
     
     --radius: 0.75rem;
     
