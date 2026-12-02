@@ -46,6 +46,8 @@ const SearchOverlay = ({ isOpen, onClose }: SearchOverlayProps) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -50 }}
           transition={{ duration: 0.3 }}
+          role="dialog"
+          aria-label="Search"
           className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-lg"
         >
           <div className="container mx-auto px-4 pt-20">

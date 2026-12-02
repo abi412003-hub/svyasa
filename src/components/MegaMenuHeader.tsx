@@ -540,6 +540,8 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
+          role="dialog"
+          aria-label="Menu"
           className="fixed inset-0 bg-secondary z-50 overflow-y-auto"
         >
           <div className="p-4">

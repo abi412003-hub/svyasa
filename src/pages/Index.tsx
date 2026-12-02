@@ -19,6 +19,7 @@ const CTASection = lazy(() => import("@/components/CTASection"));
 const PresidentsNote = lazy(() => import("@/components/PresidentsNote"));
 const ChancellorsNote = lazy(() => import("@/components/ChancellorsNote"));
 const ViceChancellorsNote = lazy(() => import("@/components/ViceChancellorsNote"));
+const HospitalPosterPopup = lazy(() => import("@/components/HospitalPosterPopup"));
 
 /** Scrolls to /#section links (e.g. the 360° tour) once the lazy sections have mounted. */
 const useHashScroll = () => {
@@ -69,6 +70,9 @@ const Index = () => {
         </main>
         <MegaFooter />
         <FloatingActions />
+        <Suspense fallback={null}>
+          <HospitalPosterPopup />
+        </Suspense>
       </div>
     </>
   );
