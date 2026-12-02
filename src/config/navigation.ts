@@ -455,6 +455,7 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Guests", href: "/guests" },
+  { label: "Alumni", href: "/alumni" },
   { label: "Admission", href: "/admissions" },
   { label: "Prashanthi Campus", href: "/prashanthi-campus" },
   { label: "Global City Campus", href: "/global-city-campus" },
@@ -483,6 +484,7 @@ export const allRoutes: NavLink[] = [
   { label: "Prashanthi Campus", href: "/prashanthi-campus" },
   { label: "Global City Campus", href: "/global-city-campus" },
   { label: "Life at S-VYASA", href: "/life-at-svyasa" },
+  { label: "Alumni", href: "/alumni" },
   { label: "Contact Us", href: "/contact-us" },
   
   // Undergraduate Programs

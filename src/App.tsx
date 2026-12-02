@@ -25,6 +25,7 @@ const ProgrammeFinder = lazy(() => import("./pages/ProgrammeFinder"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ApplyNow = lazy(() => import("./pages/ApplyNow"));
+const Alumni = lazy(() => import("./pages/Alumni"));
 const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
 const NewsEvents = lazy(() => import("./pages/NewsEvents"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -288,6 +289,8 @@ const App = () => (
           <Route path="/directorate-of-international-affairs" element={<DirectorateInternationalAffairs />} />
           <Route path="/news-events" element={<NewsEvents />} />
           <Route path="/guests" element={<Guests />} />
+          <Route path="/alumni" element={<Alumni />} />
+          <Route path="/alumni-members" element={<Navigate to="/alumni" replace />} />
           <Route path="/faculty" element={<Faculty />} />
           
           {/* Training Portal */}

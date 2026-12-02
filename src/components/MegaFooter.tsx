@@ -320,6 +320,7 @@ const MegaFooter = () => {
                 { label: "About Us", href: "/about" },
                 { label: "Admissions", href: "/admissions" },
                 { label: "Research", href: "/research" },
+                { label: "Alumni", href: "/alumni" },
                 { label: "Careers", href: "/careers" },
                 { label: "Library", href: "/library" },
                 { label: "IQAC", href: "/iqac" },

@@ -823,12 +823,12 @@ const MegaMenuHeader = () => {
               {/* Home Button */}
               <Link
                 to="/"
-                className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                className="px-1.5 2xl:px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
               >
                 {tx("Home")}
               </Link>
               {/* The Admission button sits with the actions on the right, after Search. */}
-              {navItems.slice(0, 6).map((item) => (
+              {navItems.slice(0, 7).map((item) => (
                 <div
                   key={item.label}
                   className="relative"
@@ -837,7 +837,7 @@ const MegaMenuHeader = () => {
                   {item.href ? (
                     <Link
                       to={item.href}
-                      className="px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                      className="px-1.5 2xl:px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
                       {tx(item.label)}
                     </Link>
@@ -847,7 +847,7 @@ const MegaMenuHeader = () => {
                       aria-expanded={activeDropdown === item.label}
                       aria-haspopup="true"
                       onClick={() => hover.toggle(item.label)}
-                      className="nav-trigger px-2 py-2 flex items-center gap-0.5 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                      className="nav-trigger px-1.5 2xl:px-2 py-2 flex items-center gap-0.5 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
                       <span>{tx(item.label)}</span>
                       <ChevronDown
@@ -891,7 +891,7 @@ const MegaMenuHeader = () => {
                   asChild
                   size="sm"
                   variant="outline"
-                  className="border-secondary text-secondary rounded-full px-6"
+                  className="border-secondary text-secondary rounded-full px-4 2xl:px-6"
                 >
                   <Link to="/contact-us">{tx("CONTACT US")}</Link>
                 </Button>
@@ -913,7 +913,7 @@ const MegaMenuHeader = () => {
         </div>
 
         {/* Mega Menu Dropdowns */}
-        {navItems.slice(0, 6).map((item) => (
+        {navItems.slice(0, 7).map((item) => (
           <MegaMenuDropdown
             key={item.label}
             item={item}
