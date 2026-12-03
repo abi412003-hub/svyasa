@@ -713,6 +713,7 @@ font { background: transparent !important; box-shadow: none !important; }
   border: 1px solid hsl(var(--gold) / 0.8);
   text-align: center;
 }
+.brochure-compact .brochure-foot { min-height: 0; padding: 0.4rem 0.25rem; }
 /* Phones held sideways: artwork on the left, footer on the right */
 @media (max-height: 520px) and (orientation: landscape) {
   .poster-card { width: min(92vw, (100vh - 3rem) * 1066 / 1386 + 17rem); }

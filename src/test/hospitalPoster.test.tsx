@@ -111,9 +111,10 @@ describe("hospital brochure and donations", () => {
 
   it("opens the QR card from the Donate section too", async () => {
     render(<DonateSection />);
-    const buttons = screen.getAllByRole("button", { name: "Donate Now" });
-    expect(buttons).toHaveLength(2); // on the brochure and beside it
-    fireEvent.click(buttons[1]);
+    // The only button is beside the brochure, not on it (getByRole fails if there are two)
+    const button = screen.getByRole("button", { name: "Donate Now" });
+    expect(button.closest(".brochure")).toBeNull();
+    fireEvent.click(button);
     await wait(100);
     expect(qrCard()).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close QR code" }));

@@ -1,15 +1,17 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { FileText, Download, Star } from "lucide-react";
+import { useRef, useState } from "react";
+import { Eye, FileText, Star } from "lucide-react";
 import { naacDocuments, calendarDocuments, IQACDocument } from "./iqacData";
+import PdfPreview from "./PdfPreview";
 
 interface DocumentCardProps {
   doc: IQACDocument;
   index: number;
   isInView: boolean;
+  onPreview: (doc: IQACDocument) => void;
 }
 
-const DocumentCard = ({ doc, index, isInView }: DocumentCardProps) => {
+const DocumentCard = ({ doc, index, isInView, onPreview }: DocumentCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -49,7 +51,7 @@ const DocumentCard = ({ doc, index, isInView }: DocumentCardProps) => {
         </div>
       )}
 
-      <div className="relative flex items-start gap-4">
+      <div className="relative flex items-center gap-4">
         {/* PDF Icon */}
         <motion.div
           initial={{ rotateY: 0 }}
@@ -62,25 +64,17 @@ const DocumentCard = ({ doc, index, isInView }: DocumentCardProps) => {
           <FileText className="w-6 h-6" />
         </motion.div>
 
-        {/* Content */}
-        <div className="flex-1 min-w-0">
-          <h3 className="font-medium text-navy leading-snug mb-3 group-hover:text-primary transition-colors">
-            {doc.title}
-          </h3>
+        <h3 className="min-w-0 flex-1 font-medium leading-snug text-navy transition-colors group-hover:text-primary">{doc.title}</h3>
 
-          <a
-            href={doc.pdfUrl}
-            download
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-              doc.isFeatured
-                ? "text-gold bg-gold/5 hover:bg-gold hover:text-white"
-                : "text-primary bg-primary/5 hover:bg-primary hover:text-white"
-            }`}
-          >
-            <Download className="w-4 h-4 group-hover:animate-bounce" />
-            Download PDF
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={() => onPreview(doc)}
+          aria-label={`Preview ${doc.title}`}
+          title="Preview"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+        >
+          <Eye className="h-5 w-5" aria-hidden />
+        </button>
       </div>
     </motion.div>
   );
@@ -89,6 +83,7 @@ const DocumentCard = ({ doc, index, isInView }: DocumentCardProps) => {
 const IQACDocuments = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [preview, setPreview] = useState<IQACDocument | null>(null);
 
   return (
     <section ref={ref} className="py-16 bg-white">
@@ -121,7 +116,7 @@ const IQACDocuments = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {naacDocuments.map((doc, i) => (
-              <DocumentCard key={doc.id} doc={doc} index={i} isInView={isInView} />
+              <DocumentCard key={doc.id} doc={doc} index={i} isInView={isInView} onPreview={setPreview} />
             ))}
           </div>
         </div>
@@ -144,11 +139,13 @@ const IQACDocuments = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {calendarDocuments.map((doc, i) => (
-              <DocumentCard key={doc.id} doc={doc} index={naacDocuments.length + i} isInView={isInView} />
+              <DocumentCard key={doc.id} doc={doc} index={naacDocuments.length + i} isInView={isInView} onPreview={setPreview} />
             ))}
           </div>
         </div>
       </div>
+
+      {preview && <PdfPreview title={preview.title} url={preview.pdfUrl} onClose={() => setPreview(null)} />}
     </section>
   );
 };

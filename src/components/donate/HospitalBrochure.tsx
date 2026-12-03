@@ -8,22 +8,27 @@ const ALT =
   "Mission: ₹50 crore by 12th January 2027, Swami Vivekananda Jayanti. Donate, heal, serve. " +
   "Tax exempt 80G, 35 I (ii), CSR approval, FCRA charitable society.";
 
-/** The hospital brochure: artwork on top, with a live footer that holds the Donate Now button. */
-const HospitalBrochure = ({ lazy = false }: { lazy?: boolean }) => (
-  <div className="brochure">
+/** The hospital brochure: artwork with a live footer. `compact` is the small one in the Donate section, without the button. */
+const HospitalBrochure = ({ compact = false }: { compact?: boolean }) => (
+  <div className={compact ? "brochure brochure-compact" : "brochure"}>
     <img
       {...BROCHURE_IMAGE}
+      sizes={compact ? "240px" : BROCHURE_IMAGE.sizes}
       alt={ALT}
       width={1066}
       height={1386}
-      loading={lazy ? "lazy" : undefined}
+      loading={compact ? "lazy" : undefined}
       draggable={false}
       className="brochure-art"
     />
     <div className="brochure-foot">
-      <p className="font-heading text-lg font-bold leading-tight text-gold-light sm:text-xl">Your Donation Saves Lives</p>
-      <DonateNow className="my-2 text-base" />
-      <p className="text-[11px] leading-snug text-white/85">Together We Heal&nbsp; | &nbsp;www.svyasa.edu.in</p>
+      <p className={`font-heading font-bold leading-tight text-gold-light ${compact ? "whitespace-nowrap text-[11px] md:text-sm" : "text-lg sm:text-xl"}`}>
+        Your Donation Saves Lives
+      </p>
+      {!compact && <DonateNow className="my-2 text-base" />}
+      <p className={`leading-snug text-white/85 ${compact ? "text-[10px]" : "text-[11px]"}`}>
+        {compact ? "www.svyasa.edu.in" : <>Together We Heal&nbsp; | &nbsp;www.svyasa.edu.in</>}
+      </p>
     </div>
   </div>
 );
