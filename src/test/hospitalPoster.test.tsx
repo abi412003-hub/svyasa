@@ -1,7 +1,13 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HospitalPosterPopup from "@/components/HospitalPosterPopup";
+import DonateSection from "@/components/donate/DonateSection";
 import { POSTER_DELAY_MS } from "@/hooks/usePosterPopup";
+
+vi.mock("@/config/donation", async (original) => ({
+  ...(await original<typeof import("@/config/donation")>()),
+  DONATION_QR: "/donation-qr.png",
+}));
 
 // jsdom never loads images, so stand in for one that loads (or fails) straight away.
 let imageLoads = true;
@@ -12,18 +18,34 @@ class FakeImage {
   decode = () => (imageLoads ? Promise.resolve() : Promise.reject(new Error("broken image")));
 }
 
+const scrollIntoView = vi.fn();
 const wait = (ms: number) =>
   act(async () => {
     await vi.advanceTimersByTimeAsync(ms);
   });
 const poster = () => screen.queryByRole("dialog", { name: /1400-bed hospital/i });
+const qrCard = () => screen.queryByRole("dialog", { name: /scan to donate/i });
+const openPoster = async () => {
+  await wait(POSTER_DELAY_MS + 100);
+  return poster()!;
+};
 
-describe("hospital poster popup", () => {
+describe("hospital brochure and donations", () => {
   beforeEach(() => {
     imageLoads = true;
     sessionStorage.clear();
     vi.useFakeTimers();
     vi.stubGlobal("Image", FakeImage);
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    scrollIntoView.mockClear();
+    Element.prototype.scrollIntoView = scrollIntoView;
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -39,10 +61,9 @@ describe("hospital poster popup", () => {
     expect(screen.getByAltText(/1000 beds for charitable care/i)).toBeInTheDocument();
   });
 
-  it("goes away with the X, stays away for the visit, and returns on the next one", async () => {
+  it("stays away for the visit once closed, and returns on the next one", async () => {
     const first = render(<HospitalPosterPopup />);
-    await wait(POSTER_DELAY_MS + 100);
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(within(await openPoster()).getByRole("button", { name: "Close" }));
     await wait(1000);
     expect(poster()).toBeNull();
     first.unmount();
@@ -54,8 +75,54 @@ describe("hospital poster popup", () => {
 
     sessionStorage.clear(); // a new visit
     render(<HospitalPosterPopup />);
-    await wait(POSTER_DELAY_MS + 100);
+    expect(await openPoster()).toBeInTheDocument();
+  });
+
+  it("leads to the Donate section from the X, but not from Esc", async () => {
+    const page = (
+      <>
+        <DonateSection />
+        <HospitalPosterPopup />
+      </>
+    );
+    const first = render(page);
+    fireEvent.keyDown(await openPoster(), { key: "Escape" });
+    await wait(2000);
+    expect(poster()).toBeNull();
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    first.unmount();
+
+    sessionStorage.clear();
+    render(page);
+    fireEvent.click(within(await openPoster()).getByRole("button", { name: "Close" }));
+    await wait(2000);
+    expect(poster()).toBeNull();
+    expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById("donate"));
+  });
+
+  it("shows the QR code only after Donate Now, and closing it returns to the brochure", async () => {
+    render(<HospitalPosterPopup />);
+    const brochure = await openPoster();
+    expect(screen.queryByAltText(/QR code/i)).toBeNull();
+    fireEvent.click(within(brochure).getByRole("button", { name: "Donate Now" }));
+    await wait(100);
+    expect(within(qrCard()!).getByAltText(/QR code to donate/i)).toHaveAttribute("src", "/donation-qr.png");
+    fireEvent.keyDown(qrCard()!, { key: "Escape" });
+    await wait(500);
+    expect(qrCard()).toBeNull();
     expect(poster()).toBeInTheDocument();
+  });
+
+  it("opens the QR card from the Donate section too", async () => {
+    render(<DonateSection />);
+    const buttons = screen.getAllByRole("button", { name: "Donate Now" });
+    expect(buttons).toHaveLength(2); // on the brochure and beside it
+    fireEvent.click(buttons[1]);
+    await wait(100);
+    expect(qrCard()).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close QR code" }));
+    await wait(500);
+    expect(qrCard()).toBeNull();
   });
 
   it("waits while search, the menu or the 360° tour is open", async () => {

@@ -1,23 +1,10 @@
 import { useRef, type CSSProperties } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import poster from "@/assets/hospital-poster.webp";
-import posterSmall from "@/assets/hospital-poster-720.webp";
+import HospitalBrochure from "@/components/donate/HospitalBrochure";
+import { BROCHURE_IMAGE } from "@/config/donation";
 import { usePosterPopup } from "@/hooks/usePosterPopup";
-
-const IMAGE = {
-  src: poster,
-  srcSet: `${posterSmall} 720w, ${poster} 1066w`,
-  sizes: "(max-width: 640px) 88vw, 600px",
-};
-
-const ALT =
-  "S-VYASA Prashanti Kutiram, Bengaluru: a 1400-bed integrated multispecialty hospital. " +
-  "400 beds for advanced care and 1000 beds for charitable care. " +
-  "Free bed, free food and free medicine for poor villagers and workers. " +
-  "Mission: ₹50 crore by 12th January 2027, Swami Vivekananda Jayanti. Donate, heal, serve. " +
-  "Tax exempt 80G, 35 I (ii), CSR approval, FCRA charitable society. " +
-  "Your donation saves lives. Scan the QR code to contribute. www.svyasa.edu.in";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 const angles = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
 
@@ -54,13 +41,15 @@ const SPARKS = Array.from({ length: SPARK_COUNT }, (_, i) => {
 });
 
 /**
- * Hospital appeal poster: swings into the centre of the home page once per visit.
+ * Hospital appeal brochure: swings into the centre of the home page once per visit.
+ * The X leads on to the Donate section; Esc or a click outside just closes it.
  * All motion is CSS (`.poster-*` in index.css) so it stays smooth while the page is busy;
  * Radix keeps the popup mounted until its closing animation has finished.
  */
 const HospitalPosterPopup = () => {
-  const { open, close } = usePosterPopup(IMAGE);
+  const { open, close } = usePosterPopup(BROCHURE_IMAGE);
   const cardRef = useRef<HTMLDivElement>(null);
+  const goToDonate = useRef(false);
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && close()}>
@@ -79,15 +68,25 @@ const HospitalPosterPopup = () => {
             e.preventDefault();
             cardRef.current?.focus({ preventScroll: true });
           }}
+          // Runs once the brochure has lifted away and the page can scroll again.
+          onCloseAutoFocus={(e) => {
+            if (!goToDonate.current) return;
+            e.preventDefault();
+            goToDonate.current = false;
+            scrollToSection("donate");
+          }}
           className="poster-card fixed inset-0 z-[111] m-auto"
         >
           <Dialog.Title className="sr-only">S-VYASA 1400-bed hospital appeal</Dialog.Title>
-          <div className="poster-frame relative h-full w-full overflow-hidden rounded-xl">
-            <img {...IMAGE} alt={ALT} width={1066} height={1599} draggable={false} className="h-full w-full" />
+          <div className="poster-frame relative overflow-hidden rounded-xl">
+            <HospitalBrochure />
           </div>
           <Dialog.Close
             aria-label="Close"
-            className="poster-close group absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#e8c476] bg-[#fff6e0] text-[#5a0612] shadow-lg sm:-right-5 sm:-top-5 sm:h-12 sm:w-12"
+            onClick={() => {
+              goToDonate.current = true;
+            }}
+            className="poster-close group absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold bg-cream text-navy-dark shadow-lg sm:-right-5 sm:-top-5 sm:h-12 sm:w-12"
           >
             <X className="h-6 w-6 transition-transform group-hover:rotate-90" strokeWidth={2.75} aria-hidden />
           </Dialog.Close>

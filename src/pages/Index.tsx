@@ -7,6 +7,7 @@ import StatsSection from "@/components/StatsSection";
 import AnnouncementsTicker from "@/components/AnnouncementsTicker";
 import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 // Everything below the first screen loads in parallel after the hero, without blocking it.
 const ProgramsSection = lazy(() => import("@/components/ProgramsSection"));
@@ -15,6 +16,7 @@ const ResearchSection = lazy(() => import("@/components/ResearchSection"));
 const CampusSection = lazy(() => import("@/components/CampusSection"));
 const TourSpotlight = lazy(() => import("@/components/virtual-tour/TourSpotlight"));
 const AffiliationsSection = lazy(() => import("@/components/AffiliationsSection"));
+const DonateSection = lazy(() => import("@/components/donate/DonateSection"));
 const CTASection = lazy(() => import("@/components/CTASection"));
 const PresidentsNote = lazy(() => import("@/components/PresidentsNote"));
 const ChancellorsNote = lazy(() => import("@/components/ChancellorsNote"));
@@ -25,22 +27,7 @@ const HospitalPosterPopup = lazy(() => import("@/components/HospitalPosterPopup"
 const useHashScroll = () => {
   const { hash, key } = useLocation();
   useEffect(() => {
-    if (!hash) return;
-    const id = decodeURIComponent(hash.slice(1));
-    const timers: number[] = [];
-    let tries = 0;
-    const go = () => {
-      const el = document.getElementById(id);
-      if (!el) {
-        if (tries++ < 50) timers.push(window.setTimeout(go, 100));
-        return;
-      }
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Sections above may still grow as their images load; settle once more.
-      timers.push(window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 900));
-    };
-    timers.push(window.setTimeout(go, 60));
-    return () => timers.forEach(clearTimeout);
+    if (hash) return scrollToSection(decodeURIComponent(hash.slice(1)));
   }, [hash, key]);
 };
 
@@ -65,6 +52,7 @@ const Index = () => {
           <ChancellorsNote />
           <ViceChancellorsNote />
           <AffiliationsSection />
+          <DonateSection />
           <CTASection />
           </Suspense>
         </main>
