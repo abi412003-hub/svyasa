@@ -1,5 +1,6 @@
 import brochure from "@/assets/hospital-brochure.webp";
 import brochureSmall from "@/assets/hospital-brochure-720.webp";
+import donationQr from "@/assets/donation-qr.webp";
 
 export const BROCHURE_IMAGE = {
   src: brochure,
@@ -7,11 +8,8 @@ export const BROCHURE_IMAGE = {
   sizes: "(max-width: 640px) 88vw, 600px",
 };
 
-/** The official S-VYASA donation QR code shown by every "Donate Now" button (null until supplied). */
-export const DONATION_QR: string | null = null;
-
-export const DONATION_CONTACT = {
-  phone: "+91 8762996815",
-  phoneHref: "tel:+918762996815",
-  email: "info@svyasa.edu.in",
-};
+/**
+ * The QR code shown by every "Donate Now" button, taken from the printed brochure.
+ * QR readers could not decode it (checked 2026-12-03): replace donation-qr.webp with the official code.
+ */
+export const DONATION_QR = donationQr;

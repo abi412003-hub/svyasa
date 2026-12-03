@@ -4,11 +4,6 @@ import HospitalPosterPopup from "@/components/HospitalPosterPopup";
 import DonateSection from "@/components/donate/DonateSection";
 import { POSTER_DELAY_MS } from "@/hooks/usePosterPopup";
 
-vi.mock("@/config/donation", async (original) => ({
-  ...(await original<typeof import("@/config/donation")>()),
-  DONATION_QR: "/donation-qr.png",
-}));
-
 // jsdom never loads images, so stand in for one that loads (or fails) straight away.
 let imageLoads = true;
 class FakeImage {
@@ -106,7 +101,8 @@ describe("hospital brochure and donations", () => {
     expect(screen.queryByAltText(/QR code/i)).toBeNull();
     fireEvent.click(within(brochure).getByRole("button", { name: "Donate Now" }));
     await wait(100);
-    expect(within(qrCard()!).getByAltText(/QR code to donate/i)).toHaveAttribute("src", "/donation-qr.png");
+    expect(within(qrCard()!).getByAltText(/QR code to donate/i)).toHaveAttribute("src", expect.stringContaining("donation-qr"));
+    expect(within(qrCard()!).queryByRole("link")).toBeNull(); // the QR code only, no phone or email
     fireEvent.keyDown(qrCard()!, { key: "Escape" });
     await wait(500);
     expect(qrCard()).toBeNull();
