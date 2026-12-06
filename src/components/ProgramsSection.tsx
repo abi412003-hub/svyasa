@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { categories, courses } from "@/data/courses";
 import { getYogaImage } from "@/utils/yogaImages";
+import { getProgramCardImage } from "@/utils/programCardImages";
 
 const iconMap: Record<string, React.ElementType> = {
   bca: Monitor,
@@ -22,12 +23,6 @@ const iconMap: Record<string, React.ElementType> = {
   "phd-programmes": BookOpen,
   "dsc-dlitt": Crown,
 };
-
-// One image per programme category, matching what the card is about (src/assets/program-cards/<slug>.jpg).
-const programCardImages = import.meta.glob<string>("/src/assets/program-cards/*.jpg", { eager: true, import: "default" });
-const categoryImageMap: Record<string, string> = Object.fromEntries(
-  Object.entries(programCardImages).map(([path, src]) => [path.split("/").pop()!.replace(/\.jpg$/, ""), src]),
-);
 
 /**
  * Program card: the photo fills the whole card and fades into a light
@@ -218,7 +213,7 @@ const ProgramsSection = () => {
               >
                 <Link to={`/programs/${cat.slug}`}>
                   <ProgramCard
-                    image={categoryImageMap[cat.slug]}
+                    image={getProgramCardImage(cat.slug)}
                     title={cat.shortTitle}
                     text={cat.subtitle}
                     badge={`${cat.programSlugs.length} ${cat.programSlugs.length === 1 ? "Program" : "Programs"}`}
@@ -275,7 +270,7 @@ const ProgramsSection = () => {
               >
                 <Link to={`/programs/yoga-programmes`}>
                   <ProgramCard
-                    image={getYogaImage(course.slug) || categoryImageMap["yoga-programmes"]}
+                    image={getYogaImage(course.slug) || getProgramCardImage("yoga-programmes")}
                     title={course.shortTitle}
                     text={course.hookLine}
                     badge={course.duration}

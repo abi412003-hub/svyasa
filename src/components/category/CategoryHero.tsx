@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Category } from "@/data/courses";
 import DomainSVG from "./DomainSVG";
 import { useEffect, useState } from "react";
+import { getProgramCardImage } from "@/utils/programCardImages";
 
 interface CategoryHeroProps {
   category: Category;
@@ -58,6 +59,8 @@ const CategoryHero = ({ category, programCount, onExploreClick }: CategoryHeroPr
   }, []);
 
   const applyLink = getCategoryApplyPath(category);
+  // Same photo as this programme's card on the homepage
+  const heroImage = getProgramCardImage(category.slug) || category.bannerImage;
 
   return (
     <section className="relative h-[60vh] min-h-[500px] overflow-hidden">
@@ -69,8 +72,9 @@ const CategoryHero = ({ category, programCount, onExploreClick }: CategoryHeroPr
         transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}>
         
         <div
+          data-testid="category-hero-bg"
           className="absolute inset-0 bg-cover bg-center scale-110"
-          style={{ backgroundImage: `url(${category.bannerImage})` }} />
+          style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined} />
         
       </motion.div>
 
