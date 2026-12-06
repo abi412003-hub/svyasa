@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Award, BookOpen, FlaskConical, Star, User, Linkedin, GraduationCap } from "lucide-react";
+import { X, Award, BookOpen, FlaskConical, Star, User, Linkedin, GraduationCap, ClipboardList } from "lucide-react";
 
 /** A person shown in a faculty / staff listing and in the shared profile window. */
 export interface FacultyProfile {
@@ -22,6 +22,53 @@ export interface FacultyProfile {
   department?: string;
   /** Tailwind object-position class for the photo (default keeps faces near the top). */
   photoPosition?: string;
+  /** Several qualifications, shown one per line (instead of `qualifications`). */
+  qualificationsList?: string[];
+  /** Profile sections in their own order (e.g. Achievements, Research, Publications), as paragraphs and bullet points. */
+  profileSections?: { title: string; blocks: { kind: "p" | "li"; text: string }[] }[];
+  /** Keep the photo round in the profile window too (for photos cropped as circles). */
+  roundPhoto?: boolean;
+}
+
+const sectionIcons: Record<string, React.ElementType> = {
+  Achievements: Award,
+  "Area of Expertise": Star,
+  Research: FlaskConical,
+  Publications: BookOpen,
+};
+
+/** Paragraphs as text, runs of bullet points as lists, in their original order. */
+function ProfileBlocks({ blocks, numbered }: { blocks: { kind: "p" | "li"; text: string }[]; numbered?: boolean }) {
+  const groups: { kind: "p" | "li"; items: string[] }[] = [];
+  for (const b of blocks) {
+    const last = groups[groups.length - 1];
+    if (b.kind === "li" && last?.kind === "li") last.items.push(b.text);
+    else groups.push({ kind: b.kind, items: [b.text] });
+  }
+  return (
+    <div className="space-y-3">
+      {groups.map((g, i) =>
+        g.kind === "p" ? (
+          <p key={i} className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">{g.items[0]}</p>
+        ) : numbered ? (
+          <ol key={i} className="space-y-3">
+            {g.items.map((t, j) => (
+              <li key={j} className="text-sm text-muted-foreground leading-relaxed bg-white rounded-xl border border-border px-4 py-3">{t}</li>
+            ))}
+          </ol>
+        ) : (
+          <ul key={i} className="space-y-2.5">
+            {g.items.map((t, j) => (
+              <li key={j} className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed">
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        ),
+      )}
+    </div>
+  );
 }
 
 /* ── Helpers ── */
@@ -106,7 +153,8 @@ export function FacultyProfileModal({ member, onClose }: { member: FacultyProfil
   const sectionLabel =
     member.groupLabel ??
     (member.section === "leadership" ? "Academic Leadership" : member.section === "project" ? "Project Staff" : "Faculty & Staff");
-  const hasDetails = member.bio || member.achievements || member.expertise || member.research || member.publications;
+  const hasDetails =
+    member.bio || member.achievements || member.expertise || member.research || member.publications || member.profileSections?.length;
 
   return (
     <AnimatePresence>
@@ -140,7 +188,13 @@ export function FacultyProfileModal({ member, onClose }: { member: FacultyProfil
 
           {/* Photo + identity */}
           <div className="md:w-[38%] shrink-0 bg-white md:border-r border-border p-6 md:p-8 flex flex-col items-center text-center md:overflow-y-auto">
-            <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-full md:h-auto md:aspect-[4/5] rounded-full md:rounded-2xl overflow-hidden border-4 border-cream shadow-lg mb-5">
+            <div
+              className={`overflow-hidden border-4 border-cream shadow-lg mb-5 ${
+                member.roundPhoto
+                  ? "w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full shrink-0"
+                  : "w-36 h-36 sm:w-44 sm:h-44 md:w-full md:h-auto md:aspect-[4/5] rounded-full md:rounded-2xl"
+              }`}
+            >
               <FacultyAvatar
                 photo={member.photo}
                 name={member.name}
@@ -156,7 +210,19 @@ export function FacultyProfileModal({ member, onClose }: { member: FacultyProfil
             <p className="mt-1 text-sm font-semibold text-primary">{member.designation}</p>
             {member.department && <p className="mt-1 text-xs text-muted-foreground">{member.department}</p>}
             <div className="w-12 h-1 rounded-full bg-gold my-4" />
-            {member.qualifications && (
+            {member.qualificationsList && member.qualificationsList.length > 0 && (
+              <div className="w-full text-left">
+                <p className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-navy">
+                  <GraduationCap size={14} className="text-primary" /> Educational Qualifications
+                </p>
+                <ul className="space-y-1.5">
+                  {member.qualificationsList.map((q) => (
+                    <li key={q} className="text-xs text-muted-foreground leading-relaxed rounded-lg bg-cream/70 px-3 py-2">{q}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!member.qualificationsList && member.qualifications && (
               <p className="inline-flex items-start gap-1.5 text-xs text-muted-foreground leading-relaxed">
                 <GraduationCap size={14} className="text-primary shrink-0 mt-0.5" />
                 {member.qualifications}
@@ -224,6 +290,12 @@ export function FacultyProfileModal({ member, onClose }: { member: FacultyProfil
                 </ul>
               </ProfileSection>
             )}
+
+            {member.profileSections?.map((s) => (
+              <ProfileSection key={s.title} icon={sectionIcons[s.title] ?? ClipboardList} title={s.title}>
+                <ProfileBlocks blocks={s.blocks} numbered={s.title === "Publications"} />
+              </ProfileSection>
+            ))}
 
             {!hasDetails && (
               <div className="text-center py-16 text-muted-foreground">

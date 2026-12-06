@@ -1,17 +1,16 @@
-import { motion, useInView, Variants } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import { FacultyAvatar, FacultyProfileModal, type FacultyProfile } from "@/components/faculty/FacultyProfileModal";
-import { useRef, useState, useEffect } from "react";
+import { motion, Variants } from "framer-motion";
+import { ChevronDown, GraduationCap } from "lucide-react";
+import { FacultyProfileModal, type FacultyProfile } from "@/components/faculty/FacultyProfileModal";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import ResearchSubNav from "@/components/research/ResearchSubNav";
-import { supabase } from "@/integrations/supabase/client";
-
-function mapCategoryToSection(cat: string): "leadership" | "staff" | "project" {
-  if (cat === "Academic Leadership Board") return "leadership";
-  if (cat === "Project Staff") return "project";
-  return "staff";
-}
+import { revealViewport, useSideReveal } from "@/components/motion/SideReveal";
+import {
+  researchFaculty,
+  researchFacultySections,
+  type ResearchFacultyMember,
+} from "@/data/researchFaculty";
 
 /* ── Variants ── */
 const fadeUp: Variants = {
@@ -23,60 +22,135 @@ const stagger: Variants = {
   visible: { transition: { staggerChildren: 0.08 } },
 };
 
-/* ── Leadership Card (large) ── */
-function LeadershipCard({ member, onClick }: { member: FacultyProfile; onClick: () => void }) {
+const groupLabels = { leadership: "Academic Leadership Board", staff: "Faculty and Staff", project: "Project Staff" } as const;
+
+/** The shape the shared profile window understands. */
+const toProfile = (m: ResearchFacultyMember): FacultyProfile => ({
+  id: m.id,
+  name: m.name,
+  designation: m.designation,
+  photo: m.photo,
+  roundPhoto: true,
+  section: m.section,
+  groupLabel: groupLabels[m.section],
+  department: "Anvesana Research Labs",
+  bio: m.bio,
+  qualificationsList: m.qualifications,
+  profileSections: m.sections,
+});
+
+const initials = (name: string) =>
+  name
+    .replace(/^(Dr|Mr|Ms|Mrs)\.?\s+/i, "")
+    .split(/\s+/)
+    .filter((w) => w.length > 1)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+/* ── Round portrait: zooms in as its card arrives; initials if the photo can't load ── */
+function Portrait({ member, className }: { member: ResearchFacultyMember; className: string }) {
+  const [failed, setFailed] = useState(false);
+  const { photo } = useSideReveal();
   return (
-    <motion.div
-      variants={fadeUp}
-      whileHover={{ y: -6, boxShadow: "0 20px 40px -10px hsla(210,52%,23%,0.15)" }}
-      className="bg-white border border-border rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 hover:border-[hsl(var(--saffron))]"
-      onClick={onClick}
-    >
-      <div className="pt-10 pb-6 px-6 flex flex-col items-center text-center">
-        <div className="rounded-full overflow-hidden border-4 border-[hsl(var(--cream))] group-hover:border-[hsl(var(--saffron))]/30 transition-colors w-40 h-40 mb-5 shadow-md">
-          <FacultyAvatar photo={member.photo} name={member.name} size="fill" />
-        </div>
-        <h3 className="font-['Playfair_Display',serif] text-xl text-[hsl(var(--navy))] font-bold leading-tight mb-1.5">
-          {member.name}
-        </h3>
-        <p className="text-[hsl(var(--teal))] text-sm font-medium mb-3">{member.designation}</p>
-        {member.qualifications && (
-          <p className="text-[hsl(var(--muted-foreground))] text-xs mb-5 leading-snug">{member.qualifications}</p>
+    <div className={`${className} relative shrink-0 overflow-hidden rounded-full bg-cream`}>
+      <motion.div variants={photo} className="h-full w-full">
+        {failed ? (
+          <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy to-primary font-display text-2xl text-white">
+            {initials(member.name)}
+          </span>
+        ) : (
+          <img
+            src={member.photo}
+            alt={`${member.name}, ${member.designation}`}
+            width={400}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+          />
         )}
-        <button className="text-xs font-semibold text-[hsl(var(--saffron))] border border-[hsl(var(--saffron))]/40 px-4 py-1.5 rounded-full group-hover:bg-[hsl(var(--saffron))] group-hover:text-white transition-all duration-200">
-          View Profile →
-        </button>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ── Leadership Card (large) ── */
+function LeadershipCard({ member, index, onOpen }: { member: ResearchFacultyMember; index: number; onOpen: () => void }) {
+  const { card } = useSideReveal();
+  return (
+    <motion.article
+      data-testid="research-faculty-card"
+      variants={card(index)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={revealViewport}
+      whileHover={{ y: -6 }}
+      className="group relative flex flex-col items-center overflow-hidden rounded-3xl border border-border bg-white px-6 pb-7 pt-8 text-center shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-[hsl(var(--saffron))] hover:shadow-xl"
+    >
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[hsl(var(--navy))] via-[hsl(var(--navy))] to-[hsl(var(--teal))]" aria-hidden>
+        <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-[hsl(var(--saffron))]/30" />
       </div>
-    </motion.div>
+      <div className="relative rounded-full bg-gradient-to-b from-[hsl(var(--saffron))] to-[hsl(var(--saffron))]/40 p-[4px] shadow-[0_16px_36px_-14px_rgba(15,30,60,0.55)] mb-5">
+        <Portrait member={member} className="h-40 w-40 ring-4 ring-white" />
+      </div>
+      <h3 className="font-['Playfair_Display',serif] text-xl text-[hsl(var(--navy))] font-bold leading-tight mb-1.5">{member.name}</h3>
+      <p className="text-[hsl(var(--teal))] text-sm font-medium mb-3">{member.designation}</p>
+      {member.qualifications[0] && (
+        <p className="text-muted-foreground text-xs mb-5 leading-snug line-clamp-2">{member.qualifications.join(" · ")}</p>
+      )}
+      <button
+        type="button"
+        onClick={onOpen}
+        className="mt-auto text-xs font-semibold text-[hsl(var(--saffron))] border border-[hsl(var(--saffron))]/40 px-4 py-1.5 rounded-full group-hover:bg-[hsl(var(--saffron))] group-hover:text-white transition-all duration-200"
+      >
+        View Profile →<span className="sr-only"> of {member.name}</span>
+      </button>
+    </motion.article>
   );
 }
 
 /* ── Staff Card (standard) ── */
-function StaffCard({ member, onClick, minimal = false }: { member: FacultyProfile; onClick: () => void; minimal?: boolean }) {
+function StaffCard({ member, index, onOpen }: { member: ResearchFacultyMember; index: number; onOpen: () => void }) {
+  const { card } = useSideReveal();
   return (
-    <motion.div
-      variants={fadeUp}
+    <motion.article
+      data-testid="research-faculty-card"
+      variants={card(index)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={revealViewport}
       whileHover={{ y: -4 }}
-      className="bg-white border border-border rounded-xl p-6 cursor-pointer group transition-all duration-200 hover:border-[hsl(var(--teal))]/50 hover:shadow-md flex items-center gap-5"
-      onClick={onClick}
+      className="group relative flex items-center gap-5 rounded-2xl border border-border bg-white p-5 transition-[box-shadow,border-color] duration-200 hover:border-[hsl(var(--teal))]/50 hover:shadow-lg"
     >
-      <div className="rounded-full overflow-hidden border-2 border-border group-hover:border-[hsl(var(--teal))]/40 transition-colors shrink-0">
-        <FacultyAvatar photo={member.photo} name={member.name} size={minimal ? "md" : "lg"} />
+      <div className="rounded-full bg-gradient-to-b from-[hsl(var(--saffron))] to-[hsl(var(--teal))]/60 p-[3px] shrink-0">
+        <Portrait member={member} className="h-24 w-24 ring-2 ring-white" />
       </div>
       <div className="flex-1 min-w-0">
-        <h3 className="font-semibold text-[hsl(var(--navy))] text-base leading-tight truncate">{member.name}</h3>
+        <h3 className="font-semibold text-[hsl(var(--navy))] text-base leading-tight">{member.name}</h3>
         <p className="text-[hsl(var(--teal))] text-sm mt-1">{member.designation}</p>
-        {!minimal && member.qualifications && (
-          <p className="text-[hsl(var(--muted-foreground))] text-xs mt-1.5 leading-snug line-clamp-1">{member.qualifications}</p>
+        {member.qualifications[0] && (
+          <p className="mt-1.5 flex items-start gap-1 text-xs text-muted-foreground leading-snug">
+            <GraduationCap size={13} className="mt-px shrink-0" aria-hidden />
+            <span className="line-clamp-2">{member.qualifications.join(" · ")}</span>
+          </p>
         )}
+        <button
+          type="button"
+          onClick={onOpen}
+          className="mt-2.5 text-xs font-semibold text-[hsl(var(--saffron))] hover:underline underline-offset-4 after:absolute after:inset-0 after:content-['']"
+        >
+          View Profile →<span className="sr-only"> of {member.name}</span>
+        </button>
       </div>
-      <span className="text-[hsl(var(--muted-foreground))] group-hover:text-[hsl(var(--teal))] transition-colors text-xl leading-none shrink-0">›</span>
-    </motion.div>
+    </motion.article>
   );
 }
 
 /* ── Section Heading ── */
-function SectionHeading({ label, title, count }: { label: string; title: string; count: number }) {
+function SectionHeading({ id, label, title, count }: { id: string; label: string; title: string; count: number }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-end gap-3 mb-10">
       <div className="flex-1">
@@ -84,7 +158,7 @@ function SectionHeading({ label, title, count }: { label: string; title: string;
           <div className="h-[3px] w-8 bg-[hsl(var(--saffron))]" />
           <span className="text-[hsl(var(--teal))] text-xs font-semibold uppercase tracking-widest">{label}</span>
         </div>
-        <h2 className="font-['Playfair_Display',serif] text-2xl md:text-3xl text-[hsl(var(--navy))] font-bold">{title}</h2>
+        <h2 id={id} className="font-['Playfair_Display',serif] text-2xl md:text-3xl text-[hsl(var(--navy))] font-bold">{title}</h2>
       </div>
       <span className="inline-flex items-center bg-[hsl(var(--cream))] text-[hsl(var(--navy))] text-sm font-semibold px-3 py-1 rounded-full border border-border">
         {count} Members
@@ -96,49 +170,11 @@ function SectionHeading({ label, title, count }: { label: string; title: string;
 /* ── Page ── */
 export default function ResearchFaculty() {
   const [selected, setSelected] = useState<FacultyProfile | null>(null);
-  const [allFaculty, setAllFaculty] = useState<FacultyProfile[]>([]);
-
-  useEffect(() => {
-    async function fetchFaculty() {
-      const { data } = await supabase
-        .from("faculty_profiles")
-        .select("*")
-        .eq("is_published", true)
-        .in("department", ["Anvesana Research Labs", "Department of Life Sciences"])
-        .order("display_order", { ascending: true });
-
-      if (data) {
-        setAllFaculty(
-          data.map((d) => ({
-            id: d.id,
-            name: d.name,
-            designation: d.designation || "",
-            qualifications: d.qualifications || "",
-            photo: d.photo_url || undefined,
-            bio: d.bio || undefined,
-            section: mapCategoryToSection(d.faculty_category || ""),
-            achievements: d.achievements ? d.achievements.split("\n").filter(Boolean) : undefined,
-            expertise: (d.area_of_expertise as string[] | null)?.join(", ") || undefined,
-            research: d.research || undefined,
-            publications: d.publications ? d.publications.split("\n").filter(Boolean) : undefined,
-            linkedin_url: d.linkedin_url || undefined,
-          }))
-        );
-      }
-    }
-    fetchFaculty();
-  }, []);
-
-  const leadership = allFaculty.filter((f) => f.section === "leadership");
-  const staff = allFaculty.filter((f) => f.section === "staff");
-  const project = allFaculty.filter((f) => f.section === "project");
-
-  const sec1Ref = useRef<HTMLDivElement>(null);
-  const sec2Ref = useRef<HTMLDivElement>(null);
-  const sec3Ref = useRef<HTMLDivElement>(null);
-  const sec1In = useInView(sec1Ref, { once: true, margin: "-80px" });
-  const sec2In = useInView(sec2Ref, { once: true, margin: "-80px" });
-  const sec3In = useInView(sec3Ref, { once: true, margin: "-80px" });
+  const bySection = (id: ResearchFacultyMember["section"]) => researchFaculty.filter((f) => f.section === id);
+  const leadership = bySection("leadership");
+  const staff = bySection("staff");
+  const project = bySection("project");
+  const open = (m: ResearchFacultyMember) => setSelected(toProfile(m));
 
   return (
     <Layout>
@@ -196,7 +232,7 @@ export default function ResearchFaculty() {
             { n: leadership.length, label: "Academic Leadership" },
             { n: staff.length, label: "Faculty & Staff" },
             { n: project.length, label: "Project Staff" },
-            { n: allFaculty.length, label: "Total Members" },
+            { n: researchFaculty.length, label: "Total Members" },
           ].map((s) => (
             <div key={s.label} className="text-center sm:text-left">
               <p className="text-[hsl(var(--saffron))] font-['DM_Mono',monospace] text-2xl font-bold">{s.n}</p>
@@ -207,69 +243,35 @@ export default function ResearchFaculty() {
       </div>
 
       {/* Content */}
-      <div className="py-16 max-w-7xl mx-auto px-6 lg:px-10 space-y-20">
-
-        {/* Section 1: Leadership */}
-        <motion.div
-          ref={sec1Ref}
-          initial="hidden"
-          animate={sec1In ? "visible" : "hidden"}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading label="Section 01" title="Academic Leadership Board" count={leadership.length} />
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {leadership.map((m) => (
-              <LeadershipCard key={m.id} member={m} onClick={() => setSelected(m)} />
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Divider */}
-        <div className="border-t border-dashed border-border" />
-
-        {/* Section 2: Faculty & Staff */}
-        <motion.div
-          ref={sec2Ref}
-          initial="hidden"
-          animate={sec2In ? "visible" : "hidden"}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading label="Section 02" title="Faculty and Staff" count={staff.length} />
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {staff.map((m) => (
-              <StaffCard
-                key={m.id}
-                member={m}
-                onClick={() => setSelected(m)}
-                minimal={!m.achievements && !m.research && !m.expertise}
-              />
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Divider */}
-        <div className="border-t border-dashed border-border" />
-
-        {/* Section 3: Project Staff */}
-        <motion.div
-          ref={sec3Ref}
-          initial="hidden"
-          animate={sec3In ? "visible" : "hidden"}
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading label="Section 03" title="Project Staff" count={project.length} />
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {project.map((m) => (
-              <StaffCard key={m.id} member={m} onClick={() => setSelected(m)} />
-            ))}
-          </div>
-        </motion.div>
+      <div className="py-16 max-w-7xl mx-auto px-6 lg:px-10 space-y-20 overflow-x-clip">
+        {researchFacultySections.map((sec, si) => {
+          const members = bySection(sec.id);
+          return (
+            <div key={sec.id} className="space-y-20">
+              {si > 0 && <div className="border-t border-dashed border-border" />}
+              <section aria-labelledby={`rf-${sec.id}`} data-testid={`research-faculty-${sec.id}`}>
+                <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp}>
+                  <SectionHeading id={`rf-${sec.id}`} label={sec.label} title={sec.title} count={members.length} />
+                </motion.div>
+                <div
+                  className={
+                    sec.id === "leadership"
+                      ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"
+                      : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+                  }
+                >
+                  {members.map((m, i) =>
+                    sec.id === "leadership" ? (
+                      <LeadershipCard key={m.id} member={m} index={i} onOpen={() => open(m)} />
+                    ) : (
+                      <StaffCard key={m.id} member={m} index={i} onOpen={() => open(m)} />
+                    ),
+                  )}
+                </div>
+              </section>
+            </div>
+          );
+        })}
       </div>
 
       {/* CTA */}

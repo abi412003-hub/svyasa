@@ -162,7 +162,7 @@ const FloatingActions = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
           className={PRASHANTHI_DESKTOP_TRIGGER_CLASS}
-          title="Talk to Prashanthi"
+          aria-label="Talk to Prashanthi"
         >
           <PrashanthiDesktopTrigger />
         </motion.button>

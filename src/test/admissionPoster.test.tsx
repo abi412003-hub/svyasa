@@ -120,8 +120,10 @@ describe("Desktop Prashanthi", () => {
     // Quick actions are still collapsed
     expect(screen.getByRole("button", { name: "Quick actions" })).toHaveAttribute("aria-expanded", "false");
 
-    const pill = screen.getByRole("button", { name: "Talk to Prashanthi" });
-    fireEvent.click(pill);
+    // Just her round portrait: a circle button, named for screen readers
+    const circle = screen.getByRole("button", { name: "Talk to Prashanthi" });
+    expect(circle).toHaveClass("rounded-full", "h-16", "w-16");
+    fireEvent.click(circle);
     expect(await screen.findByRole("button", { name: /Start Voice Chat/ }, { timeout: 8000 })).toBeInTheDocument();
   }, 15000);
 });

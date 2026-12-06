@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FileText, Search, ExternalLink, Handshake } from "lucide-react";
 import { internationalMous, mouCountries } from "./diaData";
+import { revealViewport, useSideReveal } from "@/components/motion/SideReveal";
 
 const INITIAL_ROWS = 12;
 
@@ -10,6 +11,7 @@ const DIAMous = () => {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const reveal = useSideReveal();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -82,17 +84,19 @@ const DIAMous = () => {
 
           {/* List */}
           <ol className="mt-6 grid gap-4 md:grid-cols-2">
-            <AnimatePresence initial={false}>
-              {rows.map((m) => (
+            <AnimatePresence>
+              {rows.map((m, i) => (
+                // Left column slides in from the left, right column from the right.
                 <motion.li
                   key={m.no}
                   layout
                   data-testid="dia-mou"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.25 }}
-                  className="group flex gap-4 rounded-2xl border border-border bg-white p-4 md:p-5 shadow-sm hover:shadow-lg hover:border-gold/60 transition-all"
+                  variants={reveal.card(i, { stagger: 0.05 })}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={revealViewport}
+                  exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
+                  className="group flex gap-4 rounded-2xl border border-border bg-white p-4 md:p-5 shadow-sm hover:shadow-lg hover:border-gold/60 transition-[box-shadow,border-color]"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy font-display text-sm text-gold">
                     {String(m.no).padStart(2, "0")}

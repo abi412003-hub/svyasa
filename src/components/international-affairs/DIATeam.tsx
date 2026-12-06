@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
 import { coordinators, director, type TeamMember } from "./diaData";
+import { revealViewport, useSideReveal } from "@/components/motion/SideReveal";
 
 const initials = (name: string) =>
   name
@@ -21,6 +22,7 @@ const initials = (name: string) =>
  */
 const ArchPortrait = ({ member, size }: { member: TeamMember; size: "md" | "lg" }) => {
   const [failed, setFailed] = useState(false);
+  const { photo } = useSideReveal();
   // Explicit radii: half the width makes the top an exact semicircle.
   const frame =
     size === "lg"
@@ -32,7 +34,7 @@ const ArchPortrait = ({ member, size }: { member: TeamMember; size: "md" | "lg" 
     <div
       className={`${frame} relative shrink-0 bg-gradient-to-b from-gold via-gold/80 to-gold/40 p-[5px] shadow-[0_18px_40px_-16px_rgba(15,30,60,0.55)] transition-shadow duration-500 group-hover:shadow-[0_22px_50px_-14px_hsl(var(--gold)/0.65)]`}
     >
-      <div className={`${inner} h-full w-full overflow-hidden bg-cream ring-2 ring-white`}>
+      <motion.div variants={photo} className={`${inner} h-full w-full overflow-hidden bg-cream ring-2 ring-white`}>
         {failed ? (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy to-primary font-display text-4xl text-white">
             {initials(member.name)}
@@ -49,7 +51,7 @@ const ArchPortrait = ({ member, size }: { member: TeamMember; size: "md" | "lg" 
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };
@@ -68,7 +70,9 @@ const EmailLink = ({ email, light = false }: { email: string; light?: boolean })
   </a>
 );
 
-const DIATeam = () => (
+const DIATeam = () => {
+  const reveal = useSideReveal();
+  return (
   <section id="team" className="scroll-mt-6 py-16 md:py-24 bg-gradient-to-b from-white to-cream">
     <div className="container mx-auto px-4">
       <motion.div
@@ -89,9 +93,10 @@ const DIATeam = () => (
       {/* Director */}
       <motion.article
         data-testid="dia-team-member"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        variants={reveal.card(0, { side: "left" })}
+        initial="hidden"
+        whileInView="visible"
+        viewport={revealViewport}
         className="group relative mx-auto mb-16 max-w-4xl overflow-hidden rounded-[2rem] bg-navy p-8 md:p-12 text-white shadow-2xl"
       >
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-gold/20" aria-hidden />
@@ -100,7 +105,7 @@ const DIATeam = () => (
 
         <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:gap-12 md:text-left">
           <ArchPortrait member={director} size="lg" />
-          <div className="min-w-0">
+          <motion.div variants={reveal.card(1, { side: "right", stagger: 0.15 })} className="min-w-0">
             <span className="inline-flex rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy">
               Director
             </span>
@@ -120,7 +125,7 @@ const DIATeam = () => (
                 </a>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </motion.article>
 
@@ -130,10 +135,10 @@ const DIATeam = () => (
           <motion.article
             key={member.name}
             data-testid="dia-team-member"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ delay: (i % 4) * 0.08 }}
+            variants={reveal.card(i)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
             whileHover={{ y: -8 }}
             className="group relative flex flex-col items-center overflow-hidden rounded-3xl border border-border/70 bg-white px-5 pb-6 pt-7 text-center shadow-sm hover:shadow-xl transition-shadow"
           >
@@ -166,6 +171,7 @@ const DIATeam = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default DIATeam;

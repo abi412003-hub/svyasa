@@ -6,6 +6,7 @@ import DIAMous from "@/components/international-affairs/DIAMous";
 import DIAStudents from "@/components/international-affairs/DIAStudents";
 import DIAStats from "@/components/international-affairs/DIAStats";
 import DIANavigation from "@/components/international-affairs/DIANavigation";
+import DIABadge from "@/components/international-affairs/DIABadge";
 import DirectorateInternationalAffairs from "@/pages/DirectorateInternationalAffairs";
 import { globalStats, internationalMous, subNavTabs } from "@/components/international-affairs/diaData";
 
@@ -102,6 +103,16 @@ describe("International Affairs – figures", () => {
       "International Students from 16 Countries",
     ]);
     expect(screen.queryByText(/Conferences|Exchange Students/)).toBeNull();
+  });
+});
+
+describe("International Affairs – UNAI badge", () => {
+  it("shows the whole UNAI logo, not cropped to a circle", () => {
+    render(<DIABadge />);
+    const logo = screen.getByRole("img", { name: "United Nations Academic Impact logo" });
+    expect(logo).toHaveClass("object-contain");
+    expect(logo).not.toHaveClass("rounded-full");
+    expect(logo.parentElement).not.toHaveClass("rounded-full");
   });
 });
 
