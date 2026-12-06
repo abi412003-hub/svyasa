@@ -10,6 +10,7 @@ import { useLocation } from "react-router-dom";
 import { scrollToSection } from "@/utils/scrollToSection";
 
 // Everything below the first screen loads in parallel after the hero, without blocking it.
+const AdmissionsShowcase = lazy(() => import("@/components/AdmissionsShowcase"));
 const ProgramsSection = lazy(() => import("@/components/ProgramsSection"));
 const WhySection = lazy(() => import("@/components/WhySection"));
 const ResearchSection = lazy(() => import("@/components/ResearchSection"));
@@ -43,6 +44,7 @@ const Index = () => {
           <StatsSection />
           <AnnouncementsTicker />
           <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <AdmissionsShowcase />
           <ProgramsSection />
           <WhySection />
           <ResearchSection />

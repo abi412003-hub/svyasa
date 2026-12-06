@@ -1,6 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Mail, MessageCircle, ArrowUp, X, ChevronUp, ChevronDown } from "lucide-react";
+import { Phone, Mail, ArrowUp, ArrowRight, X, ChevronUp } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { PrashanthiMobileTrigger, PRASHANTHI_MOBILE_TRIGGER_CLASS } from "@/components/PrashanthiAvatar";
 // Voice agent SDK is heavy: load it only when the actions panel is opened.
 const SalesAgentWidget = lazy(() => import("@/components/SalesAgentWidget"));
 import { Link } from "react-router-dom";
@@ -69,9 +71,10 @@ const FloatingActions = () => {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="w-12 h-12 bg-green-700 text-white rounded-full shadow-large flex items-center justify-center hover:bg-green-800 transition-colors"
+              aria-label="Chat on WhatsApp"
+              className="w-12 h-12 bg-[#25D366] text-white rounded-full shadow-large flex items-center justify-center hover:bg-[#1fb757] transition-colors"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-6 h-6" />
             </motion.a>
 
             {/* Email */}
@@ -158,41 +161,58 @@ const FloatingActions = () => {
       transition={{ type: "spring", stiffness: 260, damping: 26 }}
       className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-large z-40"
     >
-      <div className="flex items-center justify-around py-3 px-2 gap-1">
+      <div className="flex items-center justify-between gap-3 px-4 py-1.5">
         <Link
           to="/apply/global-city-campus#apply-form"
-          className="flex-1 py-2.5 bg-primary text-primary-foreground rounded-lg text-center text-xs font-medium active:scale-95 transition-transform"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline active:underline"
         >
           Apply Now
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </Link>
-        <motion.a
-          href="tel:+919070907066"
-          whileTap={{ scale: 0.95 }}
-          className="flex-1 py-2.5 bg-secondary text-secondary-foreground rounded-lg text-center text-xs font-medium"
-        >
-          Call Us
-        </motion.a>
-        <motion.a
-          href="https://wa.me/919070907066"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileTap={{ scale: 0.95 }}
-          className="flex-1 py-2.5 bg-green-700 text-white rounded-lg text-center text-xs font-medium"
-        >
-          WhatsApp
-        </motion.a>
-        {agentRequested ? (
-          <Suspense fallback={null}><SalesAgentWidget mobile defaultOpen /></Suspense>
-        ) : (
-          // Lightweight stand-in: the voice SDK downloads only when someone taps it.
-          <button
-            type="button"
-            onClick={() => setAgentRequested(true)}
-            className="flex-1 min-w-0 px-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1"
+
+        <div className="flex items-center gap-3">
+          <motion.a
+            href="tel:+919070907066"
+            aria-label="Call us"
+            title="Call us"
+            whileTap={{ scale: 0.92 }}
+            className="w-10 h-10 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center shadow-sm"
           >
-            <span className="font-semibold text-[11px] leading-tight">Ask Prashanthi</span>
-          </button>
-        )}
+            <Phone className="w-[18px] h-[18px]" aria-hidden />
+          </motion.a>
+          <motion.a
+            href="https://wa.me/919070907066"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Chat on WhatsApp"
+            whileTap={{ scale: 0.92 }}
+            className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm"
+          >
+            <WhatsAppIcon className="w-[22px] h-[22px]" />
+          </motion.a>
+          {agentRequested ? (
+            <Suspense
+              fallback={
+                <span className={PRASHANTHI_MOBILE_TRIGGER_CLASS}>
+                  <PrashanthiMobileTrigger />
+                </span>
+              }
+            >
+              <SalesAgentWidget mobile defaultOpen />
+            </Suspense>
+          ) : (
+            // Lightweight stand-in: the voice SDK downloads only when someone taps it.
+            <button
+              type="button"
+              onClick={() => setAgentRequested(true)}
+              aria-label="Talk to Prashanthi, our voice assistant"
+              className={PRASHANTHI_MOBILE_TRIGGER_CLASS}
+            >
+              <PrashanthiMobileTrigger />
+            </button>
+          )}
+        </div>
       </div>
     </motion.div>
   );

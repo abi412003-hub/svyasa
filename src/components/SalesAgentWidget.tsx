@@ -1,7 +1,13 @@
 import { useState, useCallback } from "react";
 import { useConversation } from "@elevenlabs/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, X, Bot, Volume2, Loader2 } from "lucide-react";
+import { Mic, MicOff, X, Volume2, Loader2 } from "lucide-react";
+import prashanthiAvatar from "@/assets/prashanthi-avatar.svg";
+import {
+  PrashanthiAvatar,
+  PrashanthiMobileTrigger,
+  PRASHANTHI_MOBILE_TRIGGER_CLASS,
+} from "@/components/PrashanthiAvatar";
 
 const AGENT_ID = "agent_6601khwa75qfe8rvmec6t7pavc1a";
 
@@ -58,38 +64,33 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
   return (
     <>
       {/* Floating trigger button */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.97 }}
-        className={
-          mobile
-            ? "flex-1 min-w-0 px-1 py-2.5 bg-violet-600 text-white rounded-lg text-center text-xs font-medium flex items-center justify-center gap-1 relative"
-            : "flex items-center gap-3 px-5 py-3.5 bg-violet-600 text-white rounded-full shadow-2xl hover:bg-violet-700 transition-colors relative"
-        }
-        title="Talk to Prashanthi"
-      >
-        {!mobile && (
-          <div className="relative">
-            <Bot className="w-6 h-6" />
-            {isConnected && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-green-400 rounded-full border border-white animate-pulse" />
-            )}
-          </div>
-        )}
-        <span className={`font-semibold ${mobile ? "text-[11px] leading-tight" : "text-sm whitespace-nowrap"}`}>
-          {mobile ? "Ask Prashanthi" : "Talk to Prashanthi"}
-        </span>
-        {isConnected && !mobile && (
-          <span className="flex items-center gap-1 text-xs text-violet-200">
-            <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-            Live
-          </span>
-        )}
-        {isConnected && mobile && (
-          <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-        )}
-      </motion.button>
+      {mobile ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Talk to Prashanthi, our voice assistant"
+          className={PRASHANTHI_MOBILE_TRIGGER_CLASS}
+        >
+          <PrashanthiMobileTrigger live={isConnected} />
+        </button>
+      ) : (
+        <motion.button
+          onClick={() => setIsOpen(true)}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.97 }}
+          className="flex items-center gap-3 pl-2 pr-5 py-2 bg-violet-600 text-white rounded-full shadow-2xl hover:bg-violet-700 transition-colors relative"
+          title="Talk to Prashanthi"
+        >
+          <PrashanthiAvatar className="w-9 h-9" live={isConnected} />
+          <span className="font-semibold text-sm whitespace-nowrap">Talk to Prashanthi</span>
+          {isConnected && (
+            <span className="flex items-center gap-1 text-xs text-violet-200">
+              <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
+              Live
+            </span>
+          )}
+        </motion.button>
+      )}
 
       {/* Conversation panel */}
       <AnimatePresence>
@@ -108,9 +109,7 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
             {/* Header */}
             <div className="bg-violet-600 px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-white" />
-                </div>
+                <PrashanthiAvatar className="w-9 h-9" live={isConnected} />
                 <div>
                   <p className="text-white font-semibold text-sm">Prashanthi</p>
                   <p className="text-violet-200 text-xs">
@@ -156,7 +155,7 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
                       <Mic className="w-7 h-7 text-violet-600" />
                     )
                   ) : (
-                    <Bot className="w-7 h-7 text-violet-400" />
+                    <img src={prashanthiAvatar} alt="" aria-hidden className="w-16 h-16 rounded-full" />
                   )}
                 </div>
               </div>

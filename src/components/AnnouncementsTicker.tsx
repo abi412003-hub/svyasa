@@ -2,9 +2,28 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Bell, ArrowRight } from "lucide-react";
+import { getCategoryApplyPath } from "@/lib/applyLink";
+
+// BCA and B.Tech are taught at Global City Campus. Built here without importing the
+// course catalogue, which would add it to the homepage's first download.
+const applyPath = (slug: string) => getCategoryApplyPath({ slug, campusType: "gcc" });
+
+type Announcement = { title: string; to: string; isNew: boolean; admission?: boolean };
 
 // Every announcement opens a real page on this site.
-const announcements = [
+const announcements: Announcement[] = [
+  {
+    title: "BCA — AI, ML & Data Science · Cyber Security & Digital Forensics. Apply now",
+    to: applyPath("bca"),
+    isNew: true,
+    admission: true,
+  },
+  {
+    title: "B.Tech — CSE · AI & ML · Robotics · ECE · EEE. Register now",
+    to: applyPath("btech"),
+    isNew: true,
+    admission: true,
+  },
   { title: "Hon'ble Prime Minister Shri Narendra Modi inaugurates the Golden Jubilee of Prashanti Kutiram", to: "/news-events", isNew: true },
   { title: "Find your programme in two minutes with the new Programme Finder", to: "/programme-finder", isNew: true },
   { title: "Admissions open at Global City Campus and Prashanti Kutiram — apply online", to: "/admissions", isNew: false },
@@ -51,9 +70,17 @@ const AnnouncementsTicker = () => {
               to={item.to}
               tabIndex={index >= announcements.length ? -1 : undefined}
               aria-hidden={index >= announcements.length || undefined}
-              className="inline-flex items-center gap-3 px-6 py-3 bg-secondary-foreground/5 rounded-full border border-secondary-foreground/10 hover:bg-secondary-foreground/10 hover:border-gold/30 transition-all group"
+              className={`inline-flex items-center gap-3 px-6 py-3 rounded-full border transition-all group ${
+                item.admission
+                  ? "bg-gold/10 border-gold/40 hover:bg-gold/20 hover:border-gold/70"
+                  : "bg-secondary-foreground/5 border-secondary-foreground/10 hover:bg-secondary-foreground/10 hover:border-gold/30"
+              }`}
             >
-              {item.isNew && (
+              {item.admission ? (
+                <span className="px-2.5 py-0.5 bg-gold text-secondary text-[11px] font-bold tracking-wider rounded-full">
+                  ADMISSIONS 2027–28
+                </span>
+              ) : item.isNew && (
                 <span className="px-2 py-0.5 bg-primary text-primary-foreground text-xs font-medium rounded-full">
                   NEW
                 </span>
