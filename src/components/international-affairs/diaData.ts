@@ -20,7 +20,13 @@ export const keyOfferings = [
 // ── Directorate team (svyasa.edu.in/internationalisation-team.php) ─────
 
 const OFFICIAL = "https://www.svyasa.edu.in";
-const photo = (file: string) => encodeURI(`${OFFICIAL}/img/directorate/${file}`);
+// Portraits from the official team page, cropped to 4:5 around each face and served from this site.
+const teamPhotos = import.meta.glob<string>("/src/assets/dia-team/*.webp", { eager: true, import: "default" });
+const photo = (slug: string) => {
+  const url = Object.entries(teamPhotos).find(([path]) => path.endsWith(`/${slug}.webp`))?.[1];
+  if (!url) throw new Error(`Missing team photo: ${slug}`);
+  return url;
+};
 
 export type TeamMember = { name: string; role: string; area?: string; emails: string[]; phone?: string; photo: string };
 
@@ -29,7 +35,7 @@ export const director: TeamMember = {
   role: "Director, International Affairs",
   emails: ["iad@svyasa.edu.in", "shinena@svyasa.edu.in"],
   phone: "+91-9895403578",
-  photo: photo("shalin.jpg"),
+  photo: photo("shine"),
 };
 
 const coordinator = (name: string, area: string, email: string, file: string, role = "Coordinator, International Affairs"): TeamMember => ({
@@ -41,18 +47,18 @@ const coordinator = (name: string, area: string, email: string, file: string, ro
 });
 
 export const coordinators: TeamMember[] = [
-  coordinator("Dr. Vikas Rawat", "Yogic Sciences", "principalyogaschool", "vikas.jpeg"),
-  coordinator("Dr. Sridevi K J", "Yoga and Naturopathic Medicine", "sridevikj", "sridevi.jpeg"),
-  coordinator("Dr. Aishwarya Sahu (PT)", "Physiotherapy", "aishwarya.sahu", "aishwarya.jpeg"),
-  coordinator("Dr. Chaitrali Kulkarni", "Allied and Healthcare", "chaitrali.kulkarni", "chaitrali.jpeg"),
-  coordinator("Dr. Amal M R", "Engineering and Technology", "amal_mr", "amal.jpeg"),
-  coordinator("Mr. L. Hari Prasath", "Engineering and Technology", "hariprasath", "hari.jpg", "Coordinator"),
-  coordinator("Smt. Prathima D", "Computer Science & Application", "prathima_d", "prathima.jpeg"),
-  coordinator("Dr. Natesh Babu", "Open & Distance Education", "directorodl", "Natesh Babu 1.JPG"),
-  coordinator("Prof. Dr. Vijaya Majumdar", "Research", "vijaya.majumdar", "vijaya.jpeg"),
-  coordinator("Dr. Karuna Vijayendra", "Humanities", "deanhumanities", "karuna.jpg"),
-  coordinator("Dr. Jayanth S Kashyap", "Management & Commerce", "jayanth", "jayanth.jpeg"),
-  coordinator("Prof. Dr. Gaurav Thapliyal", "Clinical Psychology & Behavioural Sciences", "hod.psy", "gourav.jpeg"),
+  coordinator("Dr. Vikas Rawat", "Yogic Sciences", "principalyogaschool", "vikas"),
+  coordinator("Dr. Sridevi K J", "Yoga and Naturopathic Medicine", "sridevikj", "sridevi"),
+  coordinator("Dr. Aishwarya Sahu (PT)", "Physiotherapy", "aishwarya.sahu", "aishwarya"),
+  coordinator("Dr. Chaitrali Kulkarni", "Allied and Healthcare", "chaitrali.kulkarni", "chaitrali"),
+  coordinator("Dr. Amal M R", "Engineering and Technology", "amal_mr", "amal"),
+  coordinator("Mr. L. Hari Prasath", "Engineering and Technology", "hariprasath", "hari", "Coordinator"),
+  coordinator("Smt. Prathima D", "Computer Science & Application", "prathima_d", "prathima"),
+  coordinator("Dr. Natesh Babu", "Open & Distance Education", "directorodl", "natesh"),
+  coordinator("Prof. Dr. Vijaya Majumdar", "Research", "vijaya.majumdar", "vijaya"),
+  coordinator("Dr. Karuna Vijayendra", "Humanities", "deanhumanities", "karuna"),
+  coordinator("Dr. Jayanth S Kashyap", "Management & Commerce", "jayanth", "jayanth"),
+  coordinator("Prof. Dr. Gaurav Thapliyal", "Clinical Psychology & Behavioural Sciences", "hod.psy", "gaurav"),
 ];
 
 // ── International MoUs (svyasa.edu.in/international-mous.php), in official order ──

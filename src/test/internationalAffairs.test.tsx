@@ -35,8 +35,13 @@ describe("International Affairs – team", () => {
     expect(within(cards[0]).getByRole("link", { name: /iad@svyasa\.edu\.in/ })).toHaveAttribute("href", "mailto:iad@svyasa.edu.in");
     expect(within(cards[0]).getByRole("link", { name: /9895403578/ })).toHaveAttribute("href", "tel:+919895403578");
     expect(within(cards[12]).getByRole("link", { name: /hod\.psy@svyasa\.edu\.in/ })).toBeInTheDocument();
-    // Photo file names with spaces are URL-encoded
-    expect(within(cards[8]).getByRole("img")).toHaveAttribute("src", "https://www.svyasa.edu.in/img/directorate/Natesh%20Babu%201.JPG");
+    // Every portrait is a face-centred copy served from this site, with descriptive alt text
+    cards.forEach((card) => {
+      const img = within(card).getByRole("img");
+      expect(img.getAttribute("src")).toMatch(/dia-team\/[a-z]+\.webp$/);
+      expect(img).toHaveAccessibleName(/, (Director|Coordinator)/);
+    });
+    expect(within(cards[8]).getByRole("img")).toHaveAttribute("src", expect.stringContaining("dia-team/natesh.webp"));
   });
 
   it("shows initials when a photo can't be loaded", () => {
