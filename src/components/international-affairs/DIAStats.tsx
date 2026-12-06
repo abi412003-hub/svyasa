@@ -1,12 +1,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import { Handshake, Globe, Mic, Users } from "lucide-react";
+import { Handshake, Globe, FileSignature, Users } from "lucide-react";
 import { globalStats } from "./diaData";
 
 const iconMap: Record<string, React.ElementType> = {
   handshake: Handshake,
   globe: Globe,
-  podium: Mic,
+  document: FileSignature,
   users: Users,
 };
 
@@ -46,15 +46,7 @@ const DIAStats = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 bg-cream relative overflow-hidden">
-      {/* World Map Watermark */}
-      <div
-        className="absolute inset-0 bg-center bg-no-repeat bg-contain opacity-5 pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cpath fill='%231B3A5C' d='M200,100 Q250,50 300,100 T400,100 Q450,150 400,200 T300,200 Q250,150 200,200 T100,200 Q50,150 100,100 T200,100 Z'/%3E%3Cpath fill='%231B3A5C' d='M600,100 Q650,50 700,100 T800,100 Q850,150 800,200 T700,200 Q650,150 600,200 T500,200 Q450,150 500,100 T600,100 Z'/%3E%3C/svg%3E")`,
-        }}
-      />
-
+    <section ref={ref} className="py-16 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

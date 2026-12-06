@@ -5,7 +5,7 @@ vi.mock("nodemailer", () => ({
   default: { createTransport: vi.fn(() => ({ sendMail })) },
 }));
 
-import handler, { validatePayload, buildEmail, recipientFor, labelFor } from "../../api/send-mail";
+import handler, { validatePayload, buildEmail, recipientFor, ccFor, labelFor } from "../../api/send-mail";
 
 type MockRes = {
   statusCode: number;
@@ -119,7 +119,6 @@ describe("course application form", () => {
 
 describe("site-wide forms", () => {
   const newTypes = [
-    "international",
     "subscribe",
     "training-contact",
     "training-enquiry",
@@ -146,6 +145,27 @@ describe("site-wide forms", () => {
 
   it("still requires a name for other email-only submissions", () => {
     expect(validatePayload({ formType: "international", fields: { email: "a@example.com" } }).ok).toBe(false);
+  });
+});
+
+describe("International Affairs enquiries", () => {
+  it("go to the Directorate's mailbox, iad@svyasa.edu.in, with a copy to MAIL_TO", () => {
+    const r = validatePayload({ formType: "international", fields: { name: "Asha", email: "asha@example.com", message: "Hi" } });
+    expect(r.ok).toBe(true);
+    expect(recipientFor("international", {})).toBe("iad@svyasa.edu.in");
+    expect(recipientFor("international", { MAIL_TO: "inbox@example.com" })).toBe("iad@svyasa.edu.in");
+    expect(ccFor("international", { MAIL_TO: "inbox@example.com" })).toBe("inbox@example.com");
+  });
+
+  it("can be redirected with MAIL_TO_INTERNATIONAL, and never copies the same inbox twice", () => {
+    expect(recipientFor("international", { MAIL_TO_INTERNATIONAL: "intl@x.in", MAIL_TO: "a@x.in" })).toBe("intl@x.in");
+    expect(ccFor("international", { MAIL_TO: "IAD@svyasa.edu.in" })).toBeUndefined();
+    expect(ccFor("international", {})).toBeUndefined();
+  });
+
+  it("leaves the other forms' delivery unchanged (no copy)", () => {
+    expect(ccFor("apply-gcc", { MAIL_TO: "a@x.in" })).toBeUndefined();
+    expect(ccFor("contact", { MAIL_TO: "a@x.in" })).toBeUndefined();
   });
 });
 
@@ -184,6 +204,21 @@ describe("handler", () => {
     expect(msg.to).toBe("admissions@example.com");
     expect(msg.replyTo.address).toBe("asha@example.com");
     expect(msg.subject).toContain("Global City Campus");
+  });
+
+  it("sends International Affairs enquiries to iad@svyasa.edu.in, copying MAIL_TO", async () => {
+    sendMail.mockResolvedValue({});
+    const res = mockRes();
+    await handler(
+      { method: "POST", body: { formType: "international", fields: { name: "Ana", email: "ana@example.com", message: "Exchange?" } } },
+      res,
+    );
+    expect(res.statusCode).toBe(200);
+    const msg = sendMail.mock.calls[0][0];
+    expect(msg.to).toBe("iad@svyasa.edu.in");
+    expect(msg.cc).toBe("admissions@example.com");
+    expect(msg.replyTo.address).toBe("ana@example.com");
+    expect(msg.subject).toContain("International Affairs Enquiry");
   });
 
   it("does not send honeypot submissions", async () => {

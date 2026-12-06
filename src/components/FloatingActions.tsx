@@ -2,8 +2,13 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, ArrowUp, ArrowRight, X, ChevronUp } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { PrashanthiMobileTrigger, PRASHANTHI_MOBILE_TRIGGER_CLASS } from "@/components/PrashanthiAvatar";
-// Voice agent SDK is heavy: load it only when the actions panel is opened.
+import {
+  PrashanthiDesktopTrigger,
+  PrashanthiMobileTrigger,
+  PRASHANTHI_DESKTOP_TRIGGER_CLASS,
+  PRASHANTHI_MOBILE_TRIGGER_CLASS,
+} from "@/components/PrashanthiAvatar";
+// The voice agent SDK is heavy: it loads only when someone taps Prashanthi.
 const SalesAgentWidget = lazy(() => import("@/components/SalesAgentWidget"));
 import { Link } from "react-router-dom";
 
@@ -11,7 +16,9 @@ const FloatingActions = () => {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  // Desktop and mobile each load their own Prashanthi on first tap (only one is ever on screen).
   const [agentRequested, setAgentRequested] = useState(false);
+  const [desktopAgentRequested, setDesktopAgentRequested] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,8 +32,9 @@ const FloatingActions = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Desktop vertical stack
-  const DesktopFloatingButtons = () => (
+  // Desktop vertical stack. Rendered as a plain call (not <Component />) so a re-render,
+  // e.g. on scroll, never remounts Prashanthi mid-conversation.
+  const desktopFloatingButtons = () => (
     <div className="hidden md:flex fixed bottom-8 right-8 flex-col items-end gap-3 z-40">
 
       {/* Expandable actions — shown only when expanded */}
@@ -60,9 +68,6 @@ const FloatingActions = () => {
                 </motion.button>
               )}
             </AnimatePresence>
-
-            {/* AI Sales Agent */}
-            <Suspense fallback={null}><SalesAgentWidget /></Suspense>
 
             {/* WhatsApp */}
             <motion.a
@@ -135,6 +140,34 @@ const FloatingActions = () => {
         )}
       </AnimatePresence>
 
+      {/* Prashanthi — always visible */}
+      {desktopAgentRequested ? (
+        <Suspense
+          fallback={
+            <span className={PRASHANTHI_DESKTOP_TRIGGER_CLASS}>
+              <PrashanthiDesktopTrigger />
+            </span>
+          }
+        >
+          <SalesAgentWidget defaultOpen />
+        </Suspense>
+      ) : (
+        // Lightweight stand-in: the voice SDK downloads only when someone clicks it.
+        <motion.button
+          type="button"
+          onClick={() => setDesktopAgentRequested(true)}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1, type: "spring", stiffness: 260, damping: 24 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.97 }}
+          className={PRASHANTHI_DESKTOP_TRIGGER_CLASS}
+          title="Talk to Prashanthi"
+        >
+          <PrashanthiDesktopTrigger />
+        </motion.button>
+      )}
+
       {/* Toggle button — always visible */}
       <motion.button
         onClick={() => { setExpanded(!expanded); if (expanded) setShowPhoneTooltip(false); }}
@@ -142,6 +175,8 @@ const FloatingActions = () => {
         whileTap={{ scale: 0.95 }}
         className="w-12 h-12 bg-secondary text-secondary-foreground rounded-full shadow-large flex items-center justify-center hover:bg-secondary/90 transition-colors"
         title={expanded ? "Close" : "Quick actions"}
+        aria-label={expanded ? "Close quick actions" : "Quick actions"}
+        aria-expanded={expanded}
       >
         <motion.div
           animate={{ rotate: expanded ? 180 : 0 }}
@@ -154,7 +189,7 @@ const FloatingActions = () => {
   );
 
   // Mobile fixed bottom bar
-  const MobileFloatingBar = () => (
+  const mobileFloatingBar = () => (
     <motion.div
       initial={{ y: 100 }}
       animate={{ y: 0 }}
@@ -219,8 +254,8 @@ const FloatingActions = () => {
 
   return (
     <>
-      <DesktopFloatingButtons />
-      <MobileFloatingBar />
+      {desktopFloatingButtons()}
+      {mobileFloatingBar()}
     </>
   );
 };

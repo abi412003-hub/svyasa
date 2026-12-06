@@ -5,7 +5,9 @@ import { Mic, MicOff, X, Volume2, Loader2 } from "lucide-react";
 import prashanthiAvatar from "@/assets/prashanthi-avatar.svg";
 import {
   PrashanthiAvatar,
+  PrashanthiDesktopTrigger,
   PrashanthiMobileTrigger,
+  PRASHANTHI_DESKTOP_TRIGGER_CLASS,
   PRASHANTHI_MOBILE_TRIGGER_CLASS,
 } from "@/components/PrashanthiAvatar";
 
@@ -75,20 +77,14 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
         </button>
       ) : (
         <motion.button
+          type="button"
           onClick={() => setIsOpen(true)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-3 pl-2 pr-5 py-2 bg-violet-600 text-white rounded-full shadow-2xl hover:bg-violet-700 transition-colors relative"
+          className={PRASHANTHI_DESKTOP_TRIGGER_CLASS}
           title="Talk to Prashanthi"
         >
-          <PrashanthiAvatar className="w-9 h-9" live={isConnected} />
-          <span className="font-semibold text-sm whitespace-nowrap">Talk to Prashanthi</span>
-          {isConnected && (
-            <span className="flex items-center gap-1 text-xs text-violet-200">
-              <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-              Live
-            </span>
-          )}
+          <PrashanthiDesktopTrigger live={isConnected} />
         </motion.button>
       )}
 
@@ -103,7 +99,7 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
             className={
               mobile
                 ? "fixed bottom-20 left-4 right-4 z-50 bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
-                : "fixed bottom-28 right-8 z-50 w-80 bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
+                : "fixed bottom-44 right-8 z-50 w-80 bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
             }
           >
             {/* Header */}

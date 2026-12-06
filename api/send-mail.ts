@@ -9,6 +9,8 @@ import nodemailer from "nodemailer";
  *   MAIL_TO     Where submissions are delivered
  * Optional:
  *   MAIL_TO_APPLY, MAIL_TO_EDTECH, MAIL_TO_CONTACT   per-form recipients
+ *   MAIL_TO_INTERNATIONAL   International Affairs enquiries (default iad@svyasa.edu.in);
+ *                           MAIL_TO, if set, gets a copy (Cc)
  *   SMTP_HOST (default smtp.gmail.com), SMTP_PORT (default 465)
  */
 
@@ -26,12 +28,14 @@ export type FormType =
   | "training-institution"
   | "adopt-research";
 
-export const FORMS: Record<FormType, { title: string; toEnv: string }> = {
+/** `defaultTo` is used when the form's own variable isn't set; otherwise MAIL_TO is. */
+export const FORMS: Record<FormType, { title: string; toEnv: string; defaultTo?: string }> = {
   "apply-gcc": { title: "Application – S-VYASA Global City Campus", toEnv: "MAIL_TO_APPLY" },
   "apply-prashanti": { title: "Application – Prashanti Kutiram Campus", toEnv: "MAIL_TO_APPLY" },
   "edtech-partner": { title: "Edtech Partnership Enquiry", toEnv: "MAIL_TO_EDTECH" },
   contact: { title: "Contact Enquiry", toEnv: "MAIL_TO_CONTACT" },
-  international: { title: "International Affairs Enquiry", toEnv: "MAIL_TO" },
+  // Goes straight to the Directorate of International Affairs mailbox.
+  international: { title: "International Affairs Enquiry", toEnv: "MAIL_TO_INTERNATIONAL", defaultTo: "iad@svyasa.edu.in" },
   subscribe: { title: "Yoga Sudha Subscription", toEnv: "MAIL_TO" },
   "training-contact": { title: "Training Programs – Contact", toEnv: "MAIL_TO" },
   "training-enquiry": { title: "Training Programs – Course Enquiry", toEnv: "MAIL_TO" },
@@ -141,9 +145,17 @@ export function buildEmail(p: ValidPayload, submittedAt = new Date()) {
   return { subject, html, text };
 }
 
-/** Recipient for a form: a per-form override, else MAIL_TO. */
+/** Recipient for a form: a per-form override, else the form's built-in address, else MAIL_TO. */
 export function recipientFor(formType: FormType, env: Record<string, string | undefined>) {
-  return env[FORMS[formType].toEnv] || env.MAIL_TO || "";
+  const form = FORMS[formType];
+  return env[form.toEnv] || form.defaultTo || env.MAIL_TO || "";
+}
+
+/** A copy for MAIL_TO when the form is delivered somewhere else, so the site inbox sees every enquiry. */
+export function ccFor(formType: FormType, env: Record<string, string | undefined>) {
+  const to = recipientFor(formType, env).trim().toLowerCase();
+  const copy = (env.MAIL_TO || "").trim();
+  return copy && copy.toLowerCase() !== to ? copy : undefined;
 }
 
 // ── Handler ───────────────────────────────────────────────────────────
@@ -198,6 +210,7 @@ export default async function handler(req: Req, res: Res) {
     await transporter.sendMail({
       from: { name: "S-VYASA Website", address: SMTP_USER },
       to,
+      cc: ccFor(result.payload.formType, process.env),
       replyTo: { name: result.payload.name, address: result.payload.email },
       subject,
       html,

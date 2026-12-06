@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Facebook, Twitter, Linkedin, Instagram, Youtube, Check, Loader2 } from "lucide-react";
-import { socialLinks, countries, programs } from "./diaData";
+import { socialLinks, countries, programs, DIA_EMAIL } from "./diaData";
 import { toast } from "@/hooks/use-toast";
 import { sendForm } from "@/lib/sendForm";
 
@@ -48,7 +48,7 @@ const DIAForm = () => {
       setIsSubmitted(true);
       toast({
         title: "Message Sent!",
-        description: "Thank you for your interest. We'll be in touch soon.",
+        description: `Your query has reached the International Affairs team (${DIA_EMAIL}). We'll be in touch soon.`,
       });
     } catch (err) {
       toast({
@@ -120,7 +120,10 @@ const DIAForm = () => {
             <Check className="w-8 h-8 text-green-600" />
           </motion.div>
           <h4 className="text-lg font-semibold text-navy mb-2">Thank you!</h4>
-          <p className="text-muted-foreground">We'll be in touch soon.</p>
+          <p className="text-muted-foreground">
+            Your query has reached the International Affairs team at{" "}
+            <a href={`mailto:${DIA_EMAIL}`} className="text-primary hover:underline">{DIA_EMAIL}</a>. We'll be in touch soon.
+          </p>
         </motion.div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -214,8 +217,8 @@ const DIAForm = () => {
             >
               <option value="">Select Country *</option>
               {countries.map((country) => (
-                <option key={country.code} value={country.code}>
-                  {country.flag} {country.name}
+                <option key={country} value={country}>
+                  {country}
                 </option>
               ))}
             </select>

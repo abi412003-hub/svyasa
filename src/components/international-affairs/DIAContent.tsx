@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Globe, ArrowLeftRight, GraduationCap, Microscope, Mail, Phone } from "lucide-react";
-import { keyOfferings } from "./diaData";
+import { keyOfferings, DIA_EMAIL, DIA_PHONE } from "./diaData";
 
 const iconMap: Record<string, React.ElementType> = {
   exchange: ArrowLeftRight,
@@ -138,7 +138,7 @@ const DIAContent = () => {
         <p className="text-white/80 mb-4">For more information, please contact:</p>
         <div className="flex flex-wrap gap-6">
           <motion.a
-            href="mailto:iad@svyasa.edu.in"
+            href={`mailto:${DIA_EMAIL}`}
             whileHover={{ y: -2 }}
             className="group flex items-center gap-3 hover:text-gold transition-colors"
           >
@@ -149,10 +149,10 @@ const DIAContent = () => {
             >
               <Mail className="w-5 h-5" />
             </motion.div>
-            <span className="group-hover:underline">iad@svyasa.edu.in</span>
+            <span className="group-hover:underline">{DIA_EMAIL}</span>
           </motion.a>
           <motion.a
-            href="tel:+919035074730"
+            href={`tel:${DIA_PHONE.replace(/[^+d]/g, "")}`}
             whileHover={{ y: -2 }}
             className="group flex items-center gap-3 hover:text-gold transition-colors"
           >
@@ -163,7 +163,7 @@ const DIAContent = () => {
             >
               <Phone className="w-5 h-5" />
             </motion.div>
-            <span className="group-hover:underline">+91-9035074730</span>
+            <span className="group-hover:underline">{DIA_PHONE}</span>
           </motion.a>
         </div>
       </motion.div>

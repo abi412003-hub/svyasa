@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import diaHeroWorld from "@/assets/dia-hero-world.jpg";
+import { globalStats } from "./diaData";
 
 const DIAHero = () => {
   const [scale, setScale] = useState(1);
@@ -24,7 +25,7 @@ const DIAHero = () => {
   ];
 
   return (
-    <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
+    <section className="relative h-[55vh] min-h-[440px] overflow-hidden">
       <motion.div
         className="absolute inset-0 bg-cover"
         style={{
@@ -89,6 +90,25 @@ const DIAHero = () => {
           >
             Bridging Cultures. Building Futures.
           </motion.p>
+          <motion.ul
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-7 flex flex-wrap justify-center gap-2 md:gap-3"
+          >
+            {globalStats.map((stat) => (
+              <li
+                key={stat.label}
+                className="rounded-full border border-gold/40 bg-navy/50 px-3.5 py-1.5 text-xs md:text-sm text-white backdrop-blur-sm"
+              >
+                <span className="font-semibold text-gold">
+                  {stat.value}
+                  {stat.suffix}
+                </span>{" "}
+                {stat.label}
+              </li>
+            ))}
+          </motion.ul>
         </div>
       </div>
     </section>

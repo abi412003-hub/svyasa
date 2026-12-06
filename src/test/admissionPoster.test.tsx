@@ -100,11 +100,28 @@ describe("Mobile action bar", () => {
     expect(screen.getByRole("link", { name: "Call us" })).toHaveAttribute("href", "tel:+919070907066");
     expect(screen.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", "https://wa.me/919070907066");
 
-    const prashanthi = screen.getByRole("button", { name: /Talk to Prashanthi/ });
+    // The mobile stand-in is labelled "…our voice assistant" (the desktop pill is just "Talk to Prashanthi")
+    const prashanthi = screen.getByRole("button", { name: /Talk to Prashanthi, our voice assistant/ });
     expect(prashanthi).toHaveTextContent("Prashanthi");
     fireEvent.click(prashanthi);
 
     // The assistant is lazy-loaded on first tap, which can take a few seconds on a busy machine.
+    expect(await screen.findByRole("button", { name: /Start Voice Chat/ }, { timeout: 8000 })).toBeInTheDocument();
+  }, 15000);
+});
+
+describe("Desktop Prashanthi", () => {
+  it("is always on screen, without opening quick actions, and opens the voice panel on click", async () => {
+    render(
+      <MemoryRouter>
+        <FloatingActions />
+      </MemoryRouter>,
+    );
+    // Quick actions are still collapsed
+    expect(screen.getByRole("button", { name: "Quick actions" })).toHaveAttribute("aria-expanded", "false");
+
+    const pill = screen.getByRole("button", { name: "Talk to Prashanthi" });
+    fireEvent.click(pill);
     expect(await screen.findByRole("button", { name: /Start Voice Chat/ }, { timeout: 8000 })).toBeInTheDocument();
   }, 15000);
 });

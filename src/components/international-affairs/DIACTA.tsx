@@ -15,8 +15,8 @@ const DIACTA = () => {
       primary: true,
     },
     {
-      label: "Contact Us",
-      href: "/contact-us",
+      label: "Contact International Affairs",
+      href: "#contact",
       primary: false,
       icon: Phone,
     },
@@ -116,15 +116,22 @@ const DIACTA = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               ) : (
-                <Link
-                  to={button.href}
+                // Jumps to the enquiry form on this page
+                <a
+                  href={button.href}
+                  onClick={(e) => {
+                    const form = document.getElementById("contact");
+                    if (!form) return;
+                    e.preventDefault();
+                    form.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
                   className="inline-flex items-center gap-2 px-8 py-4 bg-white/20 backdrop-blur-sm text-white 
                              border-2 border-white/50 rounded-full font-semibold
                              hover:bg-white hover:text-navy hover:scale-105 hover:shadow-xl transition-all duration-300"
                 >
                   {button.icon && <button.icon className="w-4 h-4" />}
                   {button.label}
-                </Link>
+                </a>
               )}
             </motion.div>
           ))}
