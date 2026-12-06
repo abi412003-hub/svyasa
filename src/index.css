@@ -756,3 +756,11 @@ font { background: transparent !important; box-shadow: none !important; }
   .donate-card[data-state="closed"] { animation: poster-fade 0.2s reverse both; }
   .poster-frame::after, .poster-close, .poster-mandala, .poster-spark, .donate-now::after { animation: none; }
 }
+
+/* Programme page hero: on large screens the photo sits on the right and fades into the navy on its left. */
+@media (min-width: 1024px) {
+  .hero-photo-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
+}

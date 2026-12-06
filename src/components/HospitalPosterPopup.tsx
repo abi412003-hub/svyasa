@@ -4,7 +4,6 @@ import { X } from "lucide-react";
 import HospitalBrochure from "@/components/donate/HospitalBrochure";
 import { BROCHURE_IMAGE } from "@/config/donation";
 import { usePosterPopup } from "@/hooks/usePosterPopup";
-import { scrollToSection } from "@/utils/scrollToSection";
 
 const angles = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
 
@@ -42,14 +41,13 @@ const SPARKS = Array.from({ length: SPARK_COUNT }, (_, i) => {
 
 /**
  * Hospital appeal brochure: swings into the centre of the home page once per visit.
- * The X leads on to the Donate section; Esc or a click outside just closes it.
+ * The X, Esc or a click outside just closes it and leaves the page where it was.
  * All motion is CSS (`.poster-*` in index.css) so it stays smooth while the page is busy;
  * Radix keeps the popup mounted until its closing animation has finished.
  */
 const HospitalPosterPopup = () => {
   const { open, close } = usePosterPopup(BROCHURE_IMAGE);
   const cardRef = useRef<HTMLDivElement>(null);
-  const goToDonate = useRef(false);
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && close()}>
@@ -68,13 +66,8 @@ const HospitalPosterPopup = () => {
             e.preventDefault();
             cardRef.current?.focus({ preventScroll: true });
           }}
-          // Runs once the brochure has lifted away and the page can scroll again.
-          onCloseAutoFocus={(e) => {
-            if (!goToDonate.current) return;
-            e.preventDefault();
-            goToDonate.current = false;
-            scrollToSection("donate");
-          }}
+          // Don't let focus jump back to an element further down: the page stays where it was.
+          onCloseAutoFocus={(e) => e.preventDefault()}
           className="poster-card fixed inset-0 z-[111] m-auto"
         >
           <Dialog.Title className="sr-only">S-VYASA 1400-bed hospital appeal</Dialog.Title>
@@ -83,9 +76,6 @@ const HospitalPosterPopup = () => {
           </div>
           <Dialog.Close
             aria-label="Close"
-            onClick={() => {
-              goToDonate.current = true;
-            }}
             className="poster-close group absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold bg-cream text-navy-dark shadow-lg sm:-right-5 sm:-top-5 sm:h-12 sm:w-12"
           >
             <X className="h-6 w-6 transition-transform group-hover:rotate-90" strokeWidth={2.75} aria-hidden />

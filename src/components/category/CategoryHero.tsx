@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Category } from "@/data/courses";
 import DomainSVG from "./DomainSVG";
 import { useEffect, useState } from "react";
-import { getProgramCardImage } from "@/utils/programCardImages";
+import { getProgramCardFocus, getProgramCardImage } from "@/utils/programCardImages";
 
 interface CategoryHeroProps {
   category: Category;
@@ -61,30 +61,37 @@ const CategoryHero = ({ category, programCount, onExploreClick }: CategoryHeroPr
   const applyLink = getCategoryApplyPath(category);
   // Same photo as this programme's card on the homepage
   const heroImage = getProgramCardImage(category.slug) || category.bannerImage;
+  const heroFocus = getProgramCardFocus(category.slug);
 
   return (
-    <section className="relative h-[60vh] min-h-[500px] overflow-hidden">
-      {/* Background Image with Ken Burns */}
-      <motion.div
-        className="absolute inset-0"
-        initial={{ x: 0 }}
-        animate={shouldReduceMotion ? {} : { x: "-3%" }}
-        transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}>
-        
-        <div
-          data-testid="category-hero-bg"
-          className="absolute inset-0 bg-cover bg-center scale-110"
-          style={heroImage ? { backgroundImage: `url("${heroImage}")` } : undefined} />
-        
-      </motion.div>
+    <section className="relative h-[60vh] min-h-[500px] overflow-hidden bg-secondary">
+      {/* Photo: full-bleed on phones; on large screens it fills the right of the hero so it isn't
+          blown up across the full width, which cropped heads off. Positioned on the people in it. */}
+      {heroImage && (
+        // hero-photo-fade (index.css) fades the photo's left edge into the navy behind the text
+        <div className="hero-photo-fade absolute inset-y-0 right-0 w-full lg:w-[62%] overflow-hidden">
+          <motion.div
+            data-testid="category-hero-bg"
+            className="absolute inset-0 bg-cover"
+            style={{ backgroundImage: `url("${heroImage}")`, backgroundPosition: heroFocus, transformOrigin: heroFocus }}
+            initial={{ scale: 1 }}
+            animate={shouldReduceMotion ? {} : { scale: 1.05 }}
+            transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+          />
+        </div>
+      )}
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/60 to-transparent" />
+      {/* Keeps the white text readable where it sits over the photo (phones) */}
+      <div
+        className={`absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/60 to-transparent ${heroImage ? "lg:hidden" : ""}`}
+      />
 
-      {/* Domain SVG - Desktop only */}
-      <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[40%] h-[80%]">
-        <DomainSVG theme={category.domainTheme} className="w-full h-full opacity-40" />
-      </div>
+      {/* Domain line art, only when there is no photo (it would sit over the faces) */}
+      {!heroImage && (
+        <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[40%] h-[80%]">
+          <DomainSVG theme={category.domainTheme} className="w-full h-full opacity-40" />
+        </div>
+      )}
 
       {/* Content */}
       <div className="relative h-full container mx-auto px-4 flex flex-col justify-center">

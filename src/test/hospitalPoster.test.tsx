@@ -73,7 +73,7 @@ describe("hospital brochure and donations", () => {
     expect(await openPoster()).toBeInTheDocument();
   });
 
-  it("leads to the Donate section from the X, but not from Esc", async () => {
+  it("leaves the page where it is when closed with Esc or the X", async () => {
     const page = (
       <>
         <DonateSection />
@@ -92,7 +92,7 @@ describe("hospital brochure and donations", () => {
     fireEvent.click(within(await openPoster()).getByRole("button", { name: "Close" }));
     await wait(2000);
     expect(poster()).toBeNull();
-    expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById("donate"));
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 
   it("shows the QR code only after Donate Now, and closing it returns to the brochure", async () => {

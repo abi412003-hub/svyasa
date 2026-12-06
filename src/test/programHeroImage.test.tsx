@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import CategoryHero from "@/components/category/CategoryHero";
 import { categories } from "@/data/courses";
-import { getProgramCardImage } from "@/utils/programCardImages";
+import { getProgramCardFocus, getProgramCardImage } from "@/utils/programCardImages";
 
 describe("programme page hero background", () => {
   it("has a card photo for every programme category", () => {
@@ -22,5 +22,11 @@ describe("programme page hero background", () => {
     const image = getProgramCardImage(slug)!;
     expect(image).toContain(`${slug}`);
     expect(bg.style.backgroundImage).toContain(image);
+    // Positioned on the people in the photo, not just centred
+    expect(bg.style.backgroundPosition).toBe(getProgramCardFocus(slug));
+  });
+
+  it("frames the BCA hero on the student's face", () => {
+    expect(getProgramCardFocus("bca")).toBe("65% 25%");
   });
 });

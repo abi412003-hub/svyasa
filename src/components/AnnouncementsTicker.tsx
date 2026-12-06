@@ -8,7 +8,8 @@ import { getCategoryApplyPath } from "@/lib/applyLink";
 // course catalogue, which would add it to the homepage's first download.
 const applyPath = (slug: string) => getCategoryApplyPath({ slug, campusType: "gcc" });
 
-type Announcement = { title: string; to: string; isNew: boolean; admission?: boolean };
+// `admission` names the poster the application form flashes when opened from this item.
+type Announcement = { title: string; to: string; isNew: boolean; admission?: "bca" | "btech" };
 
 // Every announcement opens a real page on this site.
 const announcements: Announcement[] = [
@@ -16,13 +17,13 @@ const announcements: Announcement[] = [
     title: "BCA — AI, ML & Data Science · Cyber Security & Digital Forensics. Apply now",
     to: applyPath("bca"),
     isNew: true,
-    admission: true,
+    admission: "bca",
   },
   {
     title: "B.Tech — CSE · AI & ML · Robotics · ECE · EEE. Register now",
     to: applyPath("btech"),
     isNew: true,
-    admission: true,
+    admission: "btech",
   },
   { title: "Hon'ble Prime Minister Shri Narendra Modi inaugurates the Golden Jubilee of Prashanti Kutiram", to: "/news-events", isNew: true },
   { title: "Find your programme in two minutes with the new Programme Finder", to: "/programme-finder", isNew: true },
@@ -68,6 +69,7 @@ const AnnouncementsTicker = () => {
             <Link
               key={index}
               to={item.to}
+              state={item.admission ? { admissionPoster: item.admission } : undefined}
               tabIndex={index >= announcements.length ? -1 : undefined}
               aria-hidden={index >= announcements.length || undefined}
               className={`inline-flex items-center gap-3 px-6 py-3 rounded-full border transition-all group ${

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { categories, courses } from "@/data/courses";
 import { getYogaImage } from "@/utils/yogaImages";
-import { getProgramCardImage } from "@/utils/programCardImages";
+import { getProgramCardFocus, getProgramCardImage } from "@/utils/programCardImages";
 
 const iconMap: Record<string, React.ElementType> = {
   bca: Monitor,
@@ -30,6 +30,7 @@ const iconMap: Record<string, React.ElementType> = {
  */
 const ProgramCard = ({
   image,
+  focus,
   title,
   text,
   badge,
@@ -37,6 +38,8 @@ const ProgramCard = ({
   Icon,
 }: {
   image?: string;
+  /** CSS object-position that keeps the people in the photo in frame */
+  focus?: string;
   title: string;
   text: string;
   badge: string;
@@ -51,6 +54,7 @@ const ProgramCard = ({
     {image && (
       <img
         src={image}
+        style={focus ? { objectPosition: focus } : undefined}
         alt={title}
         loading="lazy"
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -214,6 +218,7 @@ const ProgramsSection = () => {
                 <Link to={`/programs/${cat.slug}`}>
                   <ProgramCard
                     image={getProgramCardImage(cat.slug)}
+                    focus={getProgramCardFocus(cat.slug)}
                     title={cat.shortTitle}
                     text={cat.subtitle}
                     badge={`${cat.programSlugs.length} ${cat.programSlugs.length === 1 ? "Program" : "Programs"}`}

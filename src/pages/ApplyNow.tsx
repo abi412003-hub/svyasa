@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -18,6 +18,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import AdmissionPosterFlash, { isAdmissionPosterSlug } from "@/components/admissions/AdmissionPosterFlash";
 import Breadcrumb from "@/components/Breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -182,6 +183,19 @@ const ApplyNow = () => {
   const { campus } = useParams<{ campus: string }>();
   const [searchParams] = useSearchParams();
   const info = CAMPUSES[campus as CampusSlug];
+
+  // Opened from an admissions announcement: flash that programme's poster over the form.
+  const location = useLocation();
+  const [posterSlug] = useState(() => {
+    const requested = (location.state as { admissionPoster?: unknown } | null)?.admissionPoster;
+    return isAdmissionPosterSlug(requested) ? requested : null;
+  });
+  useEffect(() => {
+    if (!posterSlug) return;
+    // Forget it on this history entry so a refresh or Back doesn't show it again.
+    // (React Router keeps navigation state in history.state.usr.)
+    window.history.replaceState({ ...(window.history.state ?? {}), usr: null }, "");
+  }, [posterSlug]);
   const { categories, courses, isLoading } = useApplyCatalog();
 
   // Options for this campus: degree type → programme (category) → course.
@@ -318,6 +332,7 @@ const ApplyNow = () => {
 
   return (
     <Layout>
+      {posterSlug && <AdmissionPosterFlash slug={posterSlug} />}
       {/* Hero */}
       <section className="relative min-h-[340px] md:min-h-[400px] flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${info.image})` }} />
