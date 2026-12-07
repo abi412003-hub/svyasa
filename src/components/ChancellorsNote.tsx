@@ -71,15 +71,17 @@ const ChancellorsNote = () => {
                 />
 
                 {/* Name plate */}
-                <motion.div
-                  className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 bg-secondary text-white px-6 md:px-8 py-2 md:py-2.5 rounded-full shadow-lg text-center whitespace-nowrap"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.8 }}
-                >
-                  <p className="font-heading font-semibold text-sm">Dr. H.R. Dayananda Swamy</p>
-                  <p className="text-gold text-[10px] tracking-wider uppercase">Chancellor, S-VYASA University</p>
-                </motion.div>
+                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 w-max max-w-[calc(100vw-2rem)]">
+                  <motion.div
+                    className="bg-secondary text-white px-6 md:px-8 py-2 md:py-2.5 rounded-full shadow-lg text-center"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.8 }}
+                  >
+                    <p className="font-heading font-semibold text-sm">Dr. H.R. Dayananda Swamy</p>
+                    <p className="text-gold text-[10px] tracking-wider uppercase">Chancellor, S-VYASA University</p>
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
 
