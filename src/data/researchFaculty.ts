@@ -1092,38 +1092,6 @@ const people: Omit<ResearchFacultyMember, "photo">[] = [
     "sections": []
   },
   {
-    "id": "basavaraj",
-    "section": "staff",
-    "name": "Mr. Basavaraj",
-    "designation": "Section Officer",
-    "qualifications": [
-      "MSc"
-    ],
-    "sections": [
-      {
-        "title": "Publications",
-        "blocks": [
-          {
-            "kind": "li",
-            "text": "Kishore, D. M., Manjunath, N. K., Metri, K., Babu, N., & Basavaraj, A. (2020). Depression, Anxiety and Stress among Nurses Working in a Tertiary Care Centre in Southern India. Asian Journal of Medicine and Health, 18(9):147-152."
-          },
-          {
-            "kind": "li",
-            "text": "Budhi, B. R., Deepeshwar, S., & Basavaraj, A. (2022). Comparative Cross-sectional Study on Phasic Heart Rate Variability and Working Memory Among Young Adults. Advances in Mind-body Medicine, 36(4), 12-19."
-          },
-          {
-            "kind": "li",
-            "text": "Krishna, D., Prasanna, K., Basavaraj, A., Singh, B. K., Anurag, S., & Deepeshwar, S. (2022). Heartfulness meditation alters electroencephalogram oscillations: An electroencephalogram study. International Journal of Yoga, 15(3), 205-214."
-          },
-          {
-            "kind": "li",
-            "text": "Mohan Kishore D, Kousthubha J, Basavaraj A., & Manjunath N.K. (2024) The Concept of Alignment, Stability and Proficiency in Yoga Asanas-Collating Eastern and Western Perspectives. Advances in Complementary & Alternative Medicine. Volume 8 - Issue 2, 824-830. DOI: 10.31031/ACAM.2024.08.000683"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "sandeep-n",
     "section": "staff",
     "name": "Mr. Sandeep N",

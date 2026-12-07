@@ -39,7 +39,8 @@ describe("Research Faculty", () => {
       "Dr. Manjunatha Nandi Krishnamurthy",
       "Dr. Ramesh M N",
     ]);
-    expect(names("staff")).toHaveLength(12);
+    expect(names("staff")).toHaveLength(11);
+    expect(names("staff")).not.toContain("Mr. Basavaraj");
     expect(names("staff")[0]).toBe("Dr Vijaya Majumdar");
     expect(names("staff").at(-1)).toBe("Mr. Rajesh N J");
     expect(names("project")).toEqual([
@@ -67,7 +68,7 @@ describe("Research Faculty", () => {
   it("shows every photo from this site", () => {
     renderPage();
     const cards = screen.getAllByTestId("research-faculty-card");
-    expect(cards).toHaveLength(23);
+    expect(cards).toHaveLength(22);
     cards.forEach((card) => {
       expect(within(card).getByRole("img").getAttribute("src")).toMatch(/research-faculty\/[a-z-]+\.webp$/);
     });
