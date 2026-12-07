@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { useConversation } from "@elevenlabs/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mic, MicOff, X, Volume2, Loader2 } from "lucide-react";
@@ -12,6 +12,7 @@ import {
 } from "@/components/PrashanthiAvatar";
 
 const AGENT_ID = "agent_6601khwa75qfe8rvmec6t7pavc1a";
+const UNAVAILABLE_NOTICE = "Prashanthi is unavailable right now. Please call or WhatsApp us instead.";
 
 interface SalesAgentWidgetProps {
   mobile?: boolean;
@@ -22,13 +23,29 @@ interface SalesAgentWidgetProps {
 const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWidgetProps) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isConnecting, setIsConnecting] = useState(false);
+  // Why the last call failed or ended early, shown to the visitor instead of failing silently.
+  const [notice, setNotice] = useState<string | null>(null);
+  const connectedAt = useRef(0);
 
   const conversation = useConversation({
     onConnect: () => {
+      connectedAt.current = Date.now();
       setIsConnecting(false);
+      setNotice(null);
     },
-    onDisconnect: () => {
+    onDisconnect: (details) => {
       setIsConnecting(false);
+      const secondsLive = connectedAt.current ? (Date.now() - connectedAt.current) / 1000 : 0;
+      if (details.reason === "user") return;
+      console.warn("Prashanthi disconnected:", details.reason, details.closeCode, details.closeReason, `${secondsLive.toFixed(1)}s`);
+      // ElevenLabs closes with 3000 "...not available" when the agent or its account cannot take
+      // calls. Over WebRTC that code is not passed on, so an agent hang-up within seconds of
+      // connecting means the same thing. A later agent hang-up is a normal goodbye.
+      if (details.closeCode === 3000 || /not available/i.test(details.closeReason ?? "") || secondsLive < 6) {
+        setNotice(UNAVAILABLE_NOTICE);
+      } else if (details.reason === "error") {
+        setNotice("The call dropped. Please try again in a moment.");
+      }
     },
     onError: (error) => {
       console.error("Agent error:", error);
@@ -38,14 +55,24 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
 
   const startConversation = useCallback(async () => {
     setIsConnecting(true);
+    setNotice(null);
+    connectedAt.current = 0;
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (error) {
+      console.error("Microphone unavailable:", error);
+      setNotice("Please allow microphone access in your browser, then tap Start Voice Chat again.");
+      setIsConnecting(false);
+      return;
+    }
+    try {
       await conversation.startSession({
         agentId: AGENT_ID,
         connectionType: "webrtc",
       });
     } catch (error) {
       console.error("Failed to start conversation:", error);
+      setNotice(UNAVAILABLE_NOTICE);
       setIsConnecting(false);
     }
   }, [conversation]);
@@ -210,9 +237,30 @@ const SalesAgentWidget = ({ mobile = false, defaultOpen = false }: SalesAgentWid
                 </motion.button>
               )}
 
-              <p className="text-muted-foreground text-xs text-center">
-                🎙️ Microphone access required
-              </p>
+              {notice && !isConnected ? (
+                <div role="alert" className="w-full rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-center">
+                  <p className="text-amber-900 text-xs leading-relaxed">{notice}</p>
+                  {notice === UNAVAILABLE_NOTICE && (
+                    <div className="mt-2 flex justify-center gap-2">
+                      <a href="tel:+919070907066" className="px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium">
+                        Call
+                      </a>
+                      <a
+                        href="https://wa.me/919070907066"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1 rounded-full bg-[#25D366] text-white text-xs font-medium"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-muted-foreground text-xs text-center">
+                  🎙️ Microphone access required
+                </p>
+              )}
             </div>
           </motion.div>
         )}
