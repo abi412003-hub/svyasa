@@ -3,6 +3,7 @@ import { motion, useInView, AnimatePresence, useScroll, useTransform } from "fra
 import { ChevronLeft, ChevronRight, Quote, Sparkles } from "lucide-react";
 import chancellorPortrait from "@/assets/chancellor-dayananda.jpg";
 import vcPortrait from "@/assets/vc-portrait.png";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const leaders = [
   {
@@ -65,6 +66,7 @@ const PulsingRing = ({ delay, size }: { delay: number; size: string }) => (
 );
 
 const LeadershipQuotes = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -176,7 +178,7 @@ const LeadershipQuotes = () => {
             />
             
             <h2 className="font-heading text-4xl md:text-5xl font-bold text-secondary-foreground overflow-hidden">
-              {"Words of Wisdom".split("").map((char, i) => (
+              {splitText("Words of Wisdom", "").map((char, i) => (
                 <motion.span
                   key={i}
                   custom={i}
@@ -324,7 +326,7 @@ const LeadershipQuotes = () => {
                 <div className="mb-6 overflow-hidden">
                   <p className="text-secondary-foreground/90 text-base leading-relaxed italic">
                     "
-                    {leader.quote.split(" ").map((word, i) => (
+                    {splitText(leader.quote, " ").map((word, i) => (
                       <motion.span
                         key={i}
                         custom={i}

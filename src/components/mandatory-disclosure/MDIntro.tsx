@@ -1,11 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const MDIntro = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const headingWords = "Institutional Transparency".split(" ");
+  const headingWords = splitText("Institutional Transparency", " ");
 
   return (
     <section ref={ref} className="py-16 bg-cream">

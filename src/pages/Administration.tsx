@@ -19,6 +19,7 @@ import {
   Building2, GraduationCap, Users, ShieldCheck, DollarSign
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import OrgTree from "@/components/organogram/OrgTree";
 import Layout from "@/components/layout/Layout";
 import { FacultyProfileModal } from "@/components/faculty/FacultyProfileModal";
 import { Badge } from "@/components/ui/badge";
@@ -584,7 +585,7 @@ const academicCouncilMembers: ECMember[] = [
     designation: "Vice Chancellor (Chairman)",
     description: "Chairs the Academic Council as Vice Chancellor, providing academic leadership and guiding the university's educational vision, research priorities, and curriculum policy.",
     qualifications: "MBBS, MD (Physiology); PhD (Yoga & Medicine); Post-Doctoral Research, Harvard Medical School",
-    photo: AIIU("1771457383548-0j6fqagz5c5.jpg"),
+    photo: AIIU("1771457392679-ig24wth6fjs.JPG"),
     gender: "male",
     expertise: "Academic governance, yoga-medicine integration, neuroscience, curriculum policy",
   },
@@ -634,7 +635,7 @@ const academicCouncilMembers: ECMember[] = [
     designation: "Director Academics, SCC",
     description: "Represents the City Campus on the Academic Council, coordinating curriculum alignment and academic quality standards between campuses.",
     qualifications: "PhD; Director Academics, S-VYASA City Campus; Expertise in academic governance and curriculum management",
-    photo: AIIU("1771457400614-v94tu13p01.jpg"),
+    photo: ecSridharSubramanianPhoto,
     gender: "male",
     expertise: "Academic governance, curriculum management, faculty coordination, quality assurance",
   },
@@ -654,7 +655,7 @@ const academicCouncilMembers: ECMember[] = [
     designation: "External Expert Member",
     description: "Distinguished external expert contributing academic insights from decades of clinical yoga research, enriching the council's deliberations on curriculum and research quality.",
     qualifications: "MBBS, MD; Renowned researcher in integrative medicine and yoga therapy; Author of 30+ peer-reviewed publications",
-    photo: `https://ui-avatars.com/api/?name=R+Nagarathna&background=7c3d12&color=fff&size=400&bold=true`,
+    photo: ecNagarathnaPhoto,
     gender: "female",
     expertise: "Clinical yoga research, integrative medicine, yoga therapy curriculum, research excellence",
   },
@@ -902,7 +903,6 @@ function SectionBlock({
   );
 }
 
-// ─── ORGANOGRAM (PDF-based) ────────────────────────────────────────────────────
 // ─── EC MEMBER CARD ───────────────────────────────────────────────────────────
 function ECMemberCard({ member, onClick }: { member: ECMember; onClick: () => void }) {
   const [imgErr, setImgErr] = useState(false);
@@ -1084,96 +1084,6 @@ function ECCategoriesSection({ onSelect }: { onSelect: (m: ECMember) => void }) 
   );
 }
 
-function OrgNode({ title, subtitle, level = "mid", onClick }: {
-  title: string; subtitle?: string; level?: "top" | "mid" | "leaf"; onClick?: () => void;
-}) {
-  const styles = {
-    top: "bg-[hsl(var(--navy))] text-white border-[hsl(var(--navy))]",
-    mid: "bg-[hsl(var(--saffron))]/10 text-[hsl(var(--navy))] border-[hsl(var(--saffron))]/50",
-    leaf: "bg-white text-[hsl(var(--navy))] border-[hsl(var(--teal))]/40 border-l-4 border-l-[hsl(var(--teal))]",
-  }[level];
-
-  return (
-    <motion.div
-      whileHover={{ scale: 1.04, boxShadow: "0 8px 24px -4px hsla(35,92%,33%,0.2)" }}
-      onClick={onClick}
-      className={`relative rounded-xl border px-4 py-3 text-center shadow-sm cursor-default transition-all duration-200 ${styles} ${onClick ? "cursor-pointer" : ""}`}
-    >
-      <p className={`font-semibold text-sm leading-tight ${level === "top" ? "text-white" : "text-[hsl(var(--navy))]"}`}>{title}</p>
-      {subtitle && <p className={`text-[11px] mt-0.5 ${level === "top" ? "text-white/70" : "text-[hsl(var(--muted-foreground))]"}`}>{subtitle}</p>}
-    </motion.div>
-  );
-}
-
-function OrgLine({ dir = "v" }: { dir?: "v" | "h" }) {
-  return dir === "v"
-    ? <div className="mx-auto w-[2px] h-6 bg-[hsl(var(--saffron))]/40" />
-    : <div className="w-full h-[2px] bg-[hsl(var(--saffron))]/40 my-0" />;
-}
-
-function Organogram() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7 }}
-      className="overflow-x-auto pb-6"
-    >
-      <div className="min-w-[700px] space-y-0">
-        {/* Row 1: Chancellor */}
-        <div className="flex justify-center">
-          <div className="w-56"><OrgNode title="Chancellor" level="top" /></div>
-        </div>
-        <OrgLine />
-        {/* Row 2: Vice Chancellor */}
-        <div className="flex justify-center">
-          <div className="w-56"><OrgNode title="Vice Chancellor" level="top" /></div>
-        </div>
-        <OrgLine />
-        {/* Row 3: Pro-VC with Registrar, FO, COE branching */}
-        <div className="flex justify-center">
-          <div className="w-56"><OrgNode title="Pro-Vice Chancellor" level="mid" /></div>
-        </div>
-        {/* Branching lines from Pro-VC to 3 sub-nodes */}
-        <div className="mx-auto w-[2px] h-4 bg-[hsl(var(--saffron))]/40" />
-        <div className="flex justify-center">
-          <div className="flex gap-6 relative">
-            <div className="w-48" />
-            <div className="w-48" />
-            <div className="w-48" />
-            {/* Horizontal bar spanning from center of first to center of last */}
-            <div className="absolute top-0 left-[6rem] right-[6rem] h-[2px] bg-[hsl(var(--saffron))]/40" />
-            {/* Vertical drops */}
-            <div className="absolute top-0 left-[6rem] w-[2px] h-4 bg-[hsl(var(--saffron))]/40 -translate-x-[1px]" />
-            <div className="absolute top-0 left-1/2 w-[2px] h-4 bg-[hsl(var(--saffron))]/40 -translate-x-[1px]" />
-            <div className="absolute top-0 right-[6rem] w-[2px] h-4 bg-[hsl(var(--saffron))]/40 -translate-x-[1px]" />
-          </div>
-        </div>
-        <div className="h-4" />
-        <div className="flex justify-center gap-6">
-          <div className="w-48"><OrgNode title="Finance Officer" level="mid" /></div>
-          <div className="w-48"><OrgNode title="Registrar" level="mid" /></div>
-          <div className="w-48"><OrgNode title="Controller of Examinations" level="mid" /></div>
-        </div>
-        {/* Vertical line from Registrar only */}
-        <div className="flex justify-center">
-          <div className="w-0.5 h-8 bg-[hsl(var(--navy))]/20" />
-        </div>
-        {/* Row 5: Under Registrar */}
-        <div className="flex justify-center gap-3 flex-wrap">
-          {["Deans", "Deputy Registrar", "Principals", "Directors", "Administrative Officer", "Public Relations Officer", "Human Resource Officer", "Student Affairs"].map((t) => (
-            <div key={t} className="w-40"><OrgNode title={t} level="leaf" /></div>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 // ─── COLLAPSIBLE SECTION WRAPPER ───────────────────────────────────────────────
 function CollapsibleSection({
   title, subtitle, label, defaultOpen = true, children,
@@ -1293,7 +1203,7 @@ export default function Administration() {
       <div className="bg-[hsl(var(--navy))] py-5">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap gap-8 items-center justify-center sm:justify-start">
           {[
-            { n: adminData.filter(m => m.section === "ec").length, label: "Executive Council" },
+            { n: ecCategories.reduce((sum, c) => sum + c.members.length, 0), label: "Executive Council" },
             { n: adminData.filter(m => m.section === "deans").length, label: "Deans & Directors" },
             { n: adminData.filter(m => m.section === "registrar-row").length, label: "Admin Officers" },
             { n: adminData.length, label: "Total Members" },
@@ -1316,7 +1226,7 @@ export default function Administration() {
             defaultOpen={true}
           >
             <div className="bg-white rounded-2xl border border-border p-6 shadow-sm">
-              <Organogram />
+              <OrgTree compact />
             </div>
           </CollapsibleSection>
         </div>

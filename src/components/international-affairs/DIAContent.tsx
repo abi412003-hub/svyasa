@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Globe, ArrowLeftRight, GraduationCap, Microscope, Mail, Phone } from "lucide-react";
 import { keyOfferings, DIA_EMAIL, DIA_PHONE } from "./diaData";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const iconMap: Record<string, React.ElementType> = {
   exchange: ArrowLeftRight,
@@ -11,6 +12,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 const DIAContent = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -32,7 +34,7 @@ const DIAContent = () => {
               animate={isInView ? { opacity: 1 } : {}}
               className="text-2xl md:text-3xl font-display text-navy mb-4"
             >
-              {"Connecting S-VYASA to the World".split(" ").map((word, i) => (
+              {splitText("Connecting S-VYASA to the World", " ").map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 20 }}

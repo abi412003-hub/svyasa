@@ -8,6 +8,7 @@ import {
 import { categories, courses } from "@/data/courses";
 import { getYogaImage } from "@/utils/yogaImages";
 import { getProgramCardFocus, getProgramCardImage } from "@/utils/programCardImages";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const iconMap: Record<string, React.ElementType> = {
   bca: Monitor,
@@ -131,6 +132,7 @@ const ScrollArrows = ({ canScrollLeft, canScrollRight, scroll }: { canScrollLeft
 );
 
 const ProgramsSection = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const titleRef = useRef(null);
@@ -173,7 +175,7 @@ const ProgramsSection = () => {
               Academic Excellence
             </motion.span>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2">
-              {"Our Programs".split(" ").map((word, i) => (
+              {splitText("Our Programs", " ").map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 30 }}

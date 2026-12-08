@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Handshake, Award, FileCheck } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const achievements = [
   {
@@ -27,6 +28,7 @@ const achievements = [
 ];
 
 const Achievements = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -61,7 +63,7 @@ const Achievements = () => {
         {/* Section Header with Wave Effect */}
         <div className="text-center mb-16">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-            {"ACHIEVEMENTS".split("").map((char, i) => (
+            {splitText("ACHIEVEMENTS", "").map((char, i) => (
               <motion.span
                 key={i}
                 initial={{ opacity: 0, y: 20 }}

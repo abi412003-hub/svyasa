@@ -69,9 +69,25 @@ const selectInCombo = (lang: Lang, tries = 40) => {
   }
 };
 
+/**
+ * How long after the page's `load` event a saved Kannada/Hindi choice is applied.
+ * Chrome decides a page's language once, shortly after it loads. If it already finds
+ * Kannada (or `<html lang="kn">`), visitors whose Chrome is set to "Always translate
+ * Kannada" get the page silently translated back into English on top of ours.
+ * Letting Chrome see the English page first, then translating, avoids that.
+ */
+export const INITIAL_TRANSLATE_DELAY_MS = 2000;
+
+const afterChromeLanguageCheck = (run: () => void) => {
+  const later = () => window.setTimeout(run, INITIAL_TRANSLATE_DELAY_MS);
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
+};
+
 export const applyAutoTranslate = (lang: Lang, { initial = false } = {}) => {
   if (lang === "en") {
     setCookie(null);
+    document.documentElement.lang = "en";
     // Undoing Google's DOM rewrite cleanly needs a fresh page.
     if (!initial && document.getElementById(SCRIPT_ID)) window.location.reload();
     return;
@@ -83,5 +99,10 @@ export const applyAutoTranslate = (lang: Lang, { initial = false } = {}) => {
     window.location.reload();
     return;
   }
-  loadEngine().then(() => selectInCombo(lang));
+  const start = () => {
+    document.documentElement.lang = lang; // also switches on the Kannada/Hindi fonts (index.css)
+    loadEngine().then(() => selectInCombo(lang));
+  };
+  if (initial) afterChromeLanguageCheck(start);
+  else start();
 };

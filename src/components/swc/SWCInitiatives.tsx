@@ -11,6 +11,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const initiatives = [
   {
@@ -80,6 +81,7 @@ const InitiativeCard = ({ initiative, index }: { initiative: typeof initiatives[
 };
 
 const SWCInitiatives = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -114,7 +116,7 @@ const SWCInitiatives = () => {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
           >
-            {"Our Initiatives".split(" ").map((word, i) => (
+            {splitText("Our Initiatives", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

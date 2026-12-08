@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Building2, Heart, Globe } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const highlights = [
   {
@@ -26,6 +27,7 @@ const highlights = [
 ];
 
 const GCCHighlights = () => {
+  const splitText = useSplitText();
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
       {/* Background image with parallax */}
@@ -69,7 +71,7 @@ const GCCHighlights = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            {"Fostering Intellectual Growth for Leaders of Tomorrow".split(" ").map((word, i) => (
+            {splitText("Fostering Intellectual Growth for Leaders of Tomorrow", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-2"

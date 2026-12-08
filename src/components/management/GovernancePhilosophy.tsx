@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import campusImage from "@/assets/campus-1.jpg";
+import { useSplitText } from "@/i18n/useSplitText";
 
 // Golden particle for background
 const GoldenParticle = ({ delay }: { delay: number }) => (
@@ -24,6 +25,7 @@ const GoldenParticle = ({ delay }: { delay: number }) => (
 );
 
 const GovernancePhilosophy = () => {
+  const splitText = useSplitText();
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef(null);
   const isInView = useInView(textRef, { once: true });
@@ -36,7 +38,7 @@ const GovernancePhilosophy = () => {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
 
   const quote = "Guiding S-VYASA with the vision of combining the Best of the East with the Best of the West — nurturing leaders who embody wisdom, integrity, and service.";
-  const words = quote.split(" ");
+  const words = splitText(quote, " ");
 
   return (
     <section ref={containerRef} className="relative py-32 overflow-hidden">

@@ -1,12 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Shield } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const IQACIntro = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const headingWords = "Committed to Quality & Academic Excellence".split(" ");
+  const headingWords = splitText("Committed to Quality & Academic Excellence", " ");
 
   return (
     <section ref={ref} className="py-16 bg-cream">

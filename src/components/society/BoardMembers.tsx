@@ -8,6 +8,7 @@ import prahladaImg from "@/assets/society/dr-prahlada-ramarao.jpg";
 import subhadraImg from "@/assets/society/subhadra-devi.jpg";
 import dayanandaImg from "@/assets/society/dr-dayananda-swamy.jpg";
 import mahadevappaImg from "@/assets/society/mahadevappa.jpg";
+import { useSplitText } from "@/i18n/useSplitText";
 
 // Board member data (portraits from svyasa.edu.in/s-vyasa-society.php)
 const boardMembers: {
@@ -187,9 +188,10 @@ const BoardMemberCard = ({
 
 // Section heading with word animation
 const SectionHeading = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-  const words = "Meet the Minds Behind S-VYASA".split(" ");
+  const words = splitText("Meet the Minds Behind S-VYASA", " ");
 
   return (
     <div ref={ref} className="text-center mb-16">

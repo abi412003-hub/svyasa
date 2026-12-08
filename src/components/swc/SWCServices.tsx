@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Brain, Scale, Users, ClipboardCheck } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const services = [
   {
@@ -80,6 +81,7 @@ const ServiceCard = ({ service, index }: { service: typeof services[0]; index: n
 };
 
 const SWCServices = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -93,7 +95,7 @@ const SWCServices = () => {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
           >
-            {"How We Support You".split(" ").map((word, i) => (
+            {splitText("How We Support You", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

@@ -122,11 +122,11 @@ const ProgramGroups = ({ groups, isInView, baseDelay }: { groups: ProgramGroup[]
       >
         <span
           title={g.title}
-          className="inline-block mb-1.5 px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[11px] font-bold tracking-wider uppercase"
+          className="inline-block mb-1.5 px-2 py-0.5 rounded-md bg-gold/15 text-gold text-xs font-bold tracking-wider uppercase"
         >
           {g.group}
         </span>
-        <ul className="flex flex-wrap gap-x-1 gap-y-1 text-sm text-secondary-foreground/75">
+        <ul className="flex flex-wrap gap-x-1 gap-y-1 text-base text-secondary-foreground/75">
           {g.items.map((item, i) => (
             <li key={item.href + item.label} className="flex items-center">
               <Link to={item.href} className="hover:text-gold transition-colors">
@@ -192,13 +192,13 @@ const MegaFooter = () => {
             <Leaf className="h-7 w-7" />
           </div>
           <div className="flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Holistic Health Centre · Prashanti Kutiram</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Holistic Health Centre · Prashanti Kutiram</p>
             <h2 className="font-heading text-xl md:text-2xl font-semibold mt-1">Arogyadhama — Healing through Yoga &amp; Integrative Medicine</h2>
-            <p className="text-sm text-secondary-foreground/70 mt-1">
+            <p className="text-base text-secondary-foreground/70 mt-1">
               Residential yoga therapy programmes for wellness and chronic conditions, backed by decades of S-VYASA research.
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-secondary shadow-md transition-colors group-hover:bg-primary group-hover:text-white">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-base font-semibold text-secondary shadow-md transition-colors group-hover:bg-primary group-hover:text-white">
             Visit our Arogyadhama website
             <ExternalLink className="h-4 w-4" />
           </span>
@@ -221,8 +221,8 @@ const MegaFooter = () => {
 
             {/* Prashanti Kutiram Campus */}
             <div className="mb-6">
-              <h3 className="text-gold font-semibold text-sm mb-3">Prashanti Kutiram Campus</h3>
-              <div className="space-y-2 text-sm text-secondary-foreground/80">
+              <h3 className="text-gold font-semibold text-base mb-3">Prashanti Kutiram Campus</h3>
+              <div className="space-y-2 text-base text-secondary-foreground/80">
                 <div className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
@@ -243,7 +243,7 @@ const MegaFooter = () => {
                   href={PRASHANTI_KUTIRAM.directionsUrl} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gold text-xs hover:underline"
+                  className="inline-flex items-center gap-1 text-gold text-sm hover:underline"
                 >
                   <ExternalLink className="w-3 h-3" /> Location Map
                 </a>
@@ -251,8 +251,8 @@ const MegaFooter = () => {
             </div>
             {/* Global City Campus */}
             <div>
-              <h3 className="text-gold font-semibold text-sm mb-3">Global City Campus</h3>
-              <div className="space-y-2 text-sm text-secondary-foreground/80">
+              <h3 className="text-gold font-semibold text-base mb-3">Global City Campus</h3>
+              <div className="space-y-2 text-base text-secondary-foreground/80">
                 <div className="flex items-start gap-2">
                   <Phone className="w-4 h-4 mt-0.5 shrink-0" />
                   <div>
@@ -277,7 +277,7 @@ const MegaFooter = () => {
                   href={GLOBAL_CITY_CAMPUS.directionsUrl} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gold text-xs hover:underline"
+                  className="inline-flex items-center gap-1 text-gold text-sm hover:underline"
                 >
                   <ExternalLink className="w-3 h-3" /> Location Map
                 </a>
@@ -292,8 +292,8 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
           >
-            <h2 className="font-heading text-lg font-semibold mb-1">Prashanti Campus</h2>
-            <p className="text-xs text-gold mb-4">Programmes Offered</p>
+            <h2 className="font-heading text-xl font-semibold mb-1">Prashanti Campus</h2>
+            <p className="text-sm text-gold mb-4">Programmes Offered</p>
             <ProgramGroups groups={prashantiPrograms} isInView={isInView} baseDelay={0.3} />
           </motion.div>
 
@@ -303,8 +303,8 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3 }}
           >
-            <h2 className="font-heading text-lg font-semibold mb-1">Global City Campus</h2>
-            <p className="text-xs text-gold mb-4">Programmes Offered</p>
+            <h2 className="font-heading text-xl font-semibold mb-1">Global City Campus</h2>
+            <p className="text-sm text-gold mb-4">Programmes Offered</p>
             <ProgramGroups groups={gccPrograms} isInView={isInView} baseDelay={0.4} />
           </motion.div>
 
@@ -314,7 +314,7 @@ const MegaFooter = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4 }}
           >
-            <h2 className="font-heading text-lg font-semibold mb-4">Quick Links</h2>
+            <h2 className="font-heading text-xl font-semibold mb-4">Quick Links</h2>
             <ul className="space-y-2">
               {[
                 { label: "About Us", href: "/about" },
@@ -336,7 +336,7 @@ const MegaFooter = () => {
                 >
                   <Link
                     to={link.href}
-                    className="text-sm text-secondary-foreground/70 hover:text-gold transition-colors relative group inline-block"
+                    className="text-base text-secondary-foreground/70 hover:text-gold transition-colors relative group inline-block"
                   >
                     {link.label}
                     <span className="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
@@ -352,7 +352,7 @@ const MegaFooter = () => {
                   href={AROGYADHAMA_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-gold hover:underline"
+                  className="inline-flex items-center gap-1 text-base font-semibold text-gold hover:underline"
                 >
                   Arogyadhama <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -394,7 +394,7 @@ const MegaFooter = () => {
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.8 }}
-              className="text-sm text-secondary-foreground/60 text-center"
+              className="text-base text-secondary-foreground/60 text-center"
             >
               © {new Date().getFullYear()} S-VYASA Deemed-to-be University. All rights reserved.
             </motion.p>
@@ -404,7 +404,7 @@ const MegaFooter = () => {
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.9 }}
-              className="flex gap-4 text-sm text-secondary-foreground/60"
+              className="flex gap-4 text-base text-secondary-foreground/60"
             >
               <Link to="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
               <Link to="/mandatory-disclosure" className="hover:text-gold transition-colors">Disclosure</Link>

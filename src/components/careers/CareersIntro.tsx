@@ -1,12 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const CareersIntro = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const heading = "Transform Lives. Transform Yours.";
-  const words = heading.split(" ");
+  const words = splitText(heading, " ");
 
   const paragraph = `At S-VYASA, we believe every career path is a transformative journey that ignites personal growth, fuels innovation, and inspires service to society. In a spiritually enriching and intellectually stimulating environment, every individual is primed to gain cutting-edge skills while fostering character development. A value-based foundation sets the tone for individuals to cultivate a spirit of service and strive for personal excellence, preparing them to become pillars of a stronger, more resilient NATION.`;
 

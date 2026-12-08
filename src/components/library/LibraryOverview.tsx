@@ -5,6 +5,7 @@ import libraryImg1 from "@/assets/library-students-3.jpg";
 import libraryImg2 from "@/assets/library-overview.jpg";
 import libraryImg3 from "@/assets/library-students-1.jpg";
 import { libraryStats, libraryTimings } from "./libraryData";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const iconMap: Record<string, React.ElementType> = {
   book: BookOpen,
@@ -45,6 +46,7 @@ const AnimatedCounter = ({ value, suffix = "+" }: { value: number; suffix?: stri
 };
 
 const LibraryOverview = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   
@@ -69,7 +71,7 @@ const LibraryOverview = () => {
               animate={isInView ? { opacity: 1 } : {}}
               className="text-3xl md:text-4xl font-display text-navy"
             >
-              {"Welcome to S-VYASA University Library".split(" ").map((word, i) => (
+              {splitText("Welcome to S-VYASA University Library", " ").map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 20 }}

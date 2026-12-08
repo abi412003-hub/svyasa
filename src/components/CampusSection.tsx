@@ -12,6 +12,7 @@ import labVisit from "@/assets/events/sunil-kumar-sharma-visit/12-research-lab-v
 import physiologyLab from "@/assets/events/sunil-kumar-sharma-visit/14-physiology-lab.jpg";
 import campusWelcome from "@/assets/events/mohan-yadav-visit/01-campus-welcome.jpg";
 import lampLighting from "@/assets/events/mohan-yadav-visit/02-lamp-lighting.jpg";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const B = "https://spkbypslhjqvnvnujpwd.supabase.co/storage/v1/object/public/site-images";
 
@@ -244,6 +245,7 @@ const tabs: { id: Tab; label: string; subtitle: string; icon: React.ReactNode; a
 ];
 
 const CampusSection = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [activeTab, setActiveTab] = useState<Tab>("prashanti");
@@ -283,7 +285,7 @@ const CampusSection = () => {
             Experience Our Campuses
           </motion.span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {"Campus Life".split("").map((char, i) => (
+            {splitText("Campus Life", "").map((char, i) => (
               <motion.span
                 key={i}
                 initial={{ opacity: 0, y: 20 }}

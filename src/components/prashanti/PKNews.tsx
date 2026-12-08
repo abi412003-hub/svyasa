@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const newsItems = [
   {
@@ -82,6 +83,7 @@ const animationVariants = {
 };
 
 const PKNews = () => {
+  const splitText = useSplitText();
   const [selectedImage, setSelectedImage] = useState<typeof newsItems[0] | null>(null);
 
   return (
@@ -95,7 +97,7 @@ const PKNews = () => {
           viewport={{ once: true }}
         >
           <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-secondary">
-            {"NEWS & EVENTS".split("").map((char, i) => (
+            {splitText("NEWS & EVENTS", "").map((char, i) => (
               <motion.span
                 key={i}
                 className="inline-block"

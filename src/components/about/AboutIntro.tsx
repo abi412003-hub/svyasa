@@ -1,8 +1,10 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import campus2 from "@/assets/campus-2.jpg";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const AboutIntro = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -84,7 +86,7 @@ const AboutIntro = () => {
           >
             {/* Title with Letter Animation */}
             <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
-              {"S-VYASA".split("").map((char, i) => (
+              {splitText("S-VYASA", "").map((char, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 30 }}

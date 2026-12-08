@@ -1,13 +1,15 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Quote } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const SWCTestimonial = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const quote = "The SWC was my anchor during a really difficult semester. The counseling sessions helped me not just survive, but actually thrive. I'm grateful for a university that genuinely cares about its students.";
-  const words = quote.split(" ");
+  const words = splitText(quote, " ");
 
   return (
     <section ref={ref} className="relative py-20 md:py-28 bg-secondary overflow-hidden">

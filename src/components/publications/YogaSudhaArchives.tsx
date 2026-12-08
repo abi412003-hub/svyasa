@@ -3,6 +3,7 @@ import { useRef, useState, useEffect, type ReactNode } from "react";
 import { FileText, Download, X, ExternalLink, Eye, Loader2, BookOpen, Microscope } from "lucide-react";
 import { OPEN_ARCHIVE_EVENT, type ArchiveKind } from "./archiveEvents";
 import { researchByYear, researchYears, researchPapers, type ResearchPaper } from "@/data/researchPapers";
+import { useSplitText } from "@/i18n/useSplitText";
 
 // Edge Function proxy — serves PDFs with proper headers, bypassing Chrome CORS blocks
 const PROXY = (storagePath: string) =>
@@ -490,6 +491,7 @@ const archiveCopy: Record<ArchiveKind, { title: string; subtitle: string }> = {
 
 // ─── Main Section ─────────────────────────────────────────────────────────────
 const YogaSudhaArchives = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [kind, setKind] = useState<ArchiveKind>(() =>
@@ -586,7 +588,7 @@ const YogaSudhaArchives = () => {
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6 }}
           >
-            {copy.title.split(" ").map((word, i) => (
+            {splitText(copy.title, " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

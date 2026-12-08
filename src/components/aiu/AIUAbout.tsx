@@ -1,11 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const AIUAbout = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const headingWords = "About the Championship".split(" ");
+  const headingWords = splitText("About the Championship", " ");
 
   return (
     <section ref={ref} className="py-16 bg-white relative overflow-hidden">

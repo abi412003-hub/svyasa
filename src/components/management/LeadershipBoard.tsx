@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ChevronDown, Award, Stethoscope } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 interface Leader {
   name: string;
@@ -293,9 +294,10 @@ const LeaderCard = ({ leader, index }: { leader: Leader; index: number }) => {
 };
 
 const SectionHeading = ({ title, subtitle }: { title: string; subtitle: string }) => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-  const words = title.split(" ");
+  const words = splitText(title, " ");
 
   return (
     <div ref={ref} className="text-center mb-16 relative">

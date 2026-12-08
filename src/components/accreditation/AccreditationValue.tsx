@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Globe, ShieldCheck, FileCheck } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const valueProps = [
   {
@@ -129,6 +130,7 @@ const ValueCard = ({
 };
 
 const AccreditationValue = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
@@ -167,7 +169,7 @@ const AccreditationValue = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
         >
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            {"What This Means For You".split(" ").map((word, i) => (
+            {splitText("What This Means For You", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-2"

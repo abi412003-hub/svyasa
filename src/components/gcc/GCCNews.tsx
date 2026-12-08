@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const newsEvents = [
   { id: 1, title: "Republic Day Celebration 2025", image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=400&q=80" },
@@ -16,6 +17,7 @@ const newsEvents = [
 ];
 
 const GCCNews = () => {
+  const splitText = useSplitText();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -36,7 +38,7 @@ const GCCNews = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            {"News & Events".split(" ").map((word, i) => (
+            {splitText("News & Events", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

@@ -3,8 +3,10 @@ import { MapPin, Phone, Mail, ArrowRight, Smartphone } from "lucide-react";
 import gccCampusImage from "@/assets/gcc-campus.jpg";
 import prashantiAerialImage from "@/assets/prashanti-kutiram-aerial.webp";
 import { GLOBAL_CITY_CAMPUS, PRASHANTI_KUTIRAM } from "@/config/campusLocations";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const CampusCards = () => {
+  const splitText = useSplitText();
   const campuses = [
     {
       name: "Prashanti Kutiram Campus",
@@ -29,7 +31,7 @@ const CampusCards = () => {
     },
   ];
 
-  const words = "Connect With Us".split(" ");
+  const words = splitText("Connect With Us", " ");
 
   return (
     <section className="py-16 bg-white">

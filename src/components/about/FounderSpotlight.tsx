@@ -2,8 +2,10 @@ import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Play, X } from "lucide-react";
 import founderPortrait from "@/assets/founder-portrait.png";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const FounderSpotlight = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isVideoOpen, setIsVideoOpen] = useState(false);
@@ -45,7 +47,7 @@ const FounderSpotlight = () => {
           >
             {/* Typewriter Title */}
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-              {titleText.split("").map((char, i) => (
+              {splitText(titleText, "").map((char, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0 }}

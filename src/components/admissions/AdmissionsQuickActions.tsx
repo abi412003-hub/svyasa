@@ -1,13 +1,15 @@
 import { motion } from "framer-motion";
 import { ExternalLink, FileText, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useSplitText } from "@/i18n/useSplitText";
 
 interface QuickActionsProps {
   onOpenFeeModal: () => void;
 }
 
 const AdmissionsQuickActions = ({ onOpenFeeModal }: QuickActionsProps) => {
-  const words = "Tailored programs to unlock your full potential.".split(" ");
+  const splitText = useSplitText();
+  const words = splitText("Tailored programs to unlock your full potential.", " ");
 
   const actionButtons = [
     {

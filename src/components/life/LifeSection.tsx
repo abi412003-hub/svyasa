@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useSplitText } from "@/i18n/useSplitText";
 
 export interface LifeSectionData {
   id: string;
@@ -20,6 +21,7 @@ interface LifeSectionProps {
 }
 
 const LifeSection = ({ data, index, imagePosition }: LifeSectionProps) => {
+  const splitText = useSplitText();
   const sectionRef = useRef<HTMLElement>(null);
   const [imageScales, setImageScales] = useState([1, 1]);
 
@@ -63,7 +65,7 @@ const LifeSection = ({ data, index, imagePosition }: LifeSectionProps) => {
       {/* Title */}
       <div>
         <h2 className="text-3xl md:text-4xl font-display text-navy mb-2">
-          {data.title.split(" ").map((word, i) => (
+          {splitText(data.title, " ").map((word, i) => (
             <motion.span
               key={i}
               initial={{ opacity: 0, y: 20 }}

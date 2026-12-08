@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Flower2, Building2, Briefcase, Cpu } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const features = [
   {
@@ -34,10 +35,11 @@ const features = [
 ];
 
 const WhyVyasa = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const titleWords = "Beyond Education, Towards Transformation!".split(" ");
+  const titleWords = splitText("Beyond Education, Towards Transformation!", " ");
 
   return (
     <section ref={ref} className="py-20 bg-muted relative overflow-hidden">

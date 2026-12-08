@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const GCCLifestyle = () => {
+  const splitText = useSplitText();
   return (
     <section className="py-20 md:py-28 bg-cream">
       <div className="container mx-auto px-4">
@@ -29,7 +31,7 @@ const GCCLifestyle = () => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
             >
-              {"Inspiring Minds, Shaping Futures, and Building Leaders.".split(" ").map((word, i) => (
+              {splitText("Inspiring Minds, Shaping Futures, and Building Leaders.", " ").map((word, i) => (
                 <motion.span
                   key={i}
                   className="inline-block mr-2"

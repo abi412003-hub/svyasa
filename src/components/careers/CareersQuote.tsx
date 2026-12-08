@@ -1,7 +1,9 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const CareersQuote = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { scrollYProgress } = useScroll({
@@ -13,7 +15,7 @@ const CareersQuote = () => {
 
   const quote =
     "Education is the cornerstone of progress and the key to unlocking one's true potential. It transcends boundaries, empowers minds, and shapes the future.";
-  const words = quote.split(" ");
+  const words = splitText(quote, " ");
 
   return (
     <section ref={ref} className="relative py-24 overflow-hidden">

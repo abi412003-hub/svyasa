@@ -77,5 +77,5 @@ describe("Organogram", () => {
     ["IKS Centre", "School of Design (UID)", "Centre for Short Term Courses", "Arogyadhama Health Home"].forEach((name) =>
       expect(screen.queryByRole("link", { name })).toBeNull(),
     );
-  });
+  }, 30_000); // role queries over the whole tree are slow in jsdom
 });

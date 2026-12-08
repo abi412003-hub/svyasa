@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { FacultyProfileModal } from "@/components/faculty/FacultyProfileModal";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const committeeMembers = [
   {
@@ -139,6 +140,7 @@ const MemberCard = ({
 };
 
 const SWCCommittee = () => {
+  const splitText = useSplitText();
   const [selected, setSelected] = useState<typeof committeeMembers[0] | null>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -153,7 +155,7 @@ const SWCCommittee = () => {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
           >
-            {"Meet Our Committee".split(" ").map((word, i) => (
+            {splitText("Meet Our Committee", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

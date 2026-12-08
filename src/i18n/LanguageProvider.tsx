@@ -45,9 +45,9 @@ const LanguageContext = createContext<Ctx>({
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLangState] = useState<Lang>(readInitialLang);
 
-  // First load: apply a saved / linked language straight away.
+  // First load: apply a saved / linked language. `<html lang>` stays "en" until the
+  // translation starts (see applyAutoTranslate), so Chrome does not translate it back.
   useEffect(() => {
-    document.documentElement.lang = lang;
     loadScriptFont(lang);
     applyAutoTranslate(lang, { initial: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps

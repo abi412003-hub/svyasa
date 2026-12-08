@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const tabs = [
   { id: "undergraduate", label: "UNDERGRADUATE" },
@@ -39,6 +40,7 @@ const programs = {
 };
 
 const GCCPrograms = () => {
+  const splitText = useSplitText();
   const [activeTab, setActiveTab] = useState("undergraduate");
 
   return (
@@ -52,7 +54,7 @@ const GCCPrograms = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            {"Explore Programs".split(" ").map((word, i) => (
+            {splitText("Explore Programs", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

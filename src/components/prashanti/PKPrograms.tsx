@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useSplitText } from "@/i18n/useSplitText";
 
 // SVG Lotus icon with line-draw animation
 const LotusIcon = () => (
@@ -39,6 +40,7 @@ const LotusIcon = () => (
 );
 
 const PKPrograms = () => {
+  const splitText = useSplitText();
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -48,7 +50,7 @@ const PKPrograms = () => {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
   const imageX = useTransform(scrollYProgress, [0, 0.5], [-100, 0]);
 
-  const headingWords = "Shape your future with the discipline and serenity of yoga.".split(" ");
+  const headingWords = splitText("Shape your future with the discipline and serenity of yoga.", " ");
 
   return (
     <section

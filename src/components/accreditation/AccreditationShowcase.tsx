@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Award, Star, Shield, BadgeCheck } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 // Accreditation data
 const accreditations = [
@@ -278,9 +279,10 @@ const AccreditationCard = ({
 
 // Section heading
 const SectionHeading = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-  const words = "A Mark of Excellence".split(" ");
+  const words = splitText("A Mark of Excellence", " ");
 
   return (
     <div ref={ref} className="text-center mb-16">

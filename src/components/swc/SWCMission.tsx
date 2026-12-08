@@ -1,8 +1,10 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Heart, Users } from "lucide-react";
+import { useSplitText } from "@/i18n/useSplitText";
 
 const SWCMission = () => {
+  const splitText = useSplitText();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -82,7 +84,7 @@ const SWCMission = () => {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
           >
-            {"Your Well-Being Is Our Priority".split(" ").map((word, i) => (
+            {splitText("Your Well-Being Is Our Priority", " ").map((word, i) => (
               <motion.span
                 key={i}
                 className="inline-block mr-3"

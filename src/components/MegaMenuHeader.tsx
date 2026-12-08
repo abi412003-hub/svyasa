@@ -22,8 +22,8 @@ const UtilityBar = ({ isVisible }: { isVisible: boolean }) => {
     className="bg-secondary text-secondary-foreground py-2 hidden lg:block"
   >
     <div className="container mx-auto px-4">
-      <div className="flex justify-center items-center gap-x-3 xl:gap-x-6 text-[11px] xl:text-xs whitespace-nowrap">
-        <span className="text-gold font-semibold uppercase tracking-widest text-[10px] pr-3 border-r border-secondary-foreground/20">
+      <div className="flex justify-center items-center gap-x-3 xl:gap-x-6 text-xs xl:text-sm whitespace-nowrap">
+        <span className="text-gold font-semibold uppercase tracking-widest text-xs pr-3 border-r border-secondary-foreground/20">
           {tx("header.quickLinks")}
         </span>
         {utilityLinks.map((link, index) => (
@@ -65,7 +65,7 @@ const CourseGroupItem = ({
       {/* Parent course link - simple bold text */}
       <Link
         to={group.parent.href}
-        className="text-xs font-semibold text-foreground hover:text-primary transition-colors"
+        className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
         onClick={onLinkClick}
       >
         {group.parent.label}
@@ -78,7 +78,7 @@ const CourseGroupItem = ({
             <Link
               key={spec.href}
               to={spec.href}
-              className="text-[10px] text-muted-foreground hover:text-primary transition-colors"
+              className="text-xs text-muted-foreground hover:text-primary transition-colors"
               onClick={onLinkClick}
             >
               {spec.label}
@@ -157,7 +157,7 @@ const DivisionsMegaMenu = ({
             <div className="flex gap-0 min-h-[340px]">
               {/* Column 1: Divisions */}
               <div className="w-[280px] flex-shrink-0 border-r border-border/30 pr-3">
-                <h3 className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-3 pl-3">
+                <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3 pl-3">
                   Divisions
                 </h3>
                 <div className="space-y-0.5">
@@ -177,9 +177,9 @@ const DivisionsMegaMenu = ({
                     >
                       {div.icon && <DivisionIcon icon={div.icon} />}
                       {div.href ? (
-                        <Link to={div.href} className="text-xs font-medium leading-tight flex-1 hover:text-primary" onClick={onLinkClick}>{div.name}</Link>
+                        <Link to={div.href} className="text-sm font-medium leading-tight flex-1 hover:text-primary" onClick={onLinkClick}>{div.name}</Link>
                       ) : (
-                        <span className="text-xs font-medium leading-tight flex-1">{div.name}</span>
+                        <span className="text-sm font-medium leading-tight flex-1">{div.name}</span>
                       )}
                       {(div.schools || div.courses) && (
                         <ChevronRight className={`w-3 h-3 flex-shrink-0 transition-transform duration-200 ${
@@ -208,7 +208,7 @@ const DivisionsMegaMenu = ({
                   >
                     {currentDivision.schools ? (
                       <>
-                        <h3 className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-3">
+                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3">
                           Schools
                         </h3>
                         <div className="space-y-0.5">
@@ -226,13 +226,13 @@ const DivisionsMegaMenu = ({
                               {school.href ? (
                                 <Link
                                   to={school.href}
-                                  className={`text-xs leading-tight flex-1 hover:text-primary ${school.italic ? "italic text-muted-foreground" : "font-medium"}`}
+                                  className={`text-sm leading-tight flex-1 hover:text-primary ${school.italic ? "italic text-muted-foreground" : "font-medium"}`}
                                   onClick={onLinkClick}
                                 >
                                   {school.name}
                                 </Link>
                               ) : (
-                                <span className={`text-xs leading-tight flex-1 ${school.italic ? "italic text-muted-foreground" : "font-medium"}`}>
+                                <span className={`text-sm leading-tight flex-1 ${school.italic ? "italic text-muted-foreground" : "font-medium"}`}>
                                   {school.name}
                                 </span>
                               )}
@@ -245,7 +245,7 @@ const DivisionsMegaMenu = ({
                       </>
                     ) : currentDivision.courses ? (
                       <>
-                        <h3 className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-3">
+                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3">
                           Links
                         </h3>
                         <div className="space-y-1">
@@ -256,7 +256,7 @@ const DivisionsMegaMenu = ({
                                 href={course.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group flex items-center gap-2 px-3 py-2 rounded-md text-xs text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
+                                className="group flex items-center gap-2 px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
                                 onClick={onLinkClick}
                               >
                                 <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -267,7 +267,7 @@ const DivisionsMegaMenu = ({
                               <Link
                                 key={course.href}
                                 to={course.href}
-                                className="group flex items-center gap-2 px-3 py-2 rounded-md text-xs text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
+                                className="group flex items-center gap-2 px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
                                 onClick={onLinkClick}
                               >
                                 <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -298,13 +298,13 @@ const DivisionsMegaMenu = ({
                     }}
                     onMouseLeave={handleSchoolLeave}
                   >
-                    <h3 className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-3">
+                    <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3">
                       Programmes
                     </h3>
                     <div className="space-y-1">
                       {currentSchool.courses.map((course) => (
                         course.italic ? (
-                          <p key={course.label} className="px-3 py-2 text-xs italic text-muted-foreground">
+                          <p key={course.label} className="px-3 py-2 text-sm italic text-muted-foreground">
                             {course.label}
                           </p>
                         ) : course.external ? (
@@ -313,7 +313,7 @@ const DivisionsMegaMenu = ({
                             href={course.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex items-center gap-2 px-3 py-2 rounded-md text-xs text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
+                            className="group flex items-center gap-2 px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
                             onClick={onLinkClick}
                           >
                             <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -324,7 +324,7 @@ const DivisionsMegaMenu = ({
                           <Link
                             key={course.href + course.label}
                             to={course.href}
-                            className="group flex items-center gap-2 px-3 py-2 rounded-md text-xs text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
+                            className="group flex items-center gap-2 px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-muted/50 transition-all"
                             onClick={onLinkClick}
                           >
                             <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -340,7 +340,7 @@ const DivisionsMegaMenu = ({
               {/* Empty state when no division selected */}
               {!activeDivision && (
                 <div className="flex-1 flex items-center justify-center text-muted-foreground/40">
-                  <p className="text-sm italic">Hover a division to explore</p>
+                  <p className="text-base italic">Hover a division to explore</p>
                 </div>
               )}
             </div>
@@ -423,7 +423,7 @@ const MegaMenuDropdown = ({
                         animate={{ height: "100%" }}
                         transition={{ delay: colIndex * 0.05 + 0.1, duration: 0.3 }}
                       />
-                      <h3 className="pl-3 font-heading font-semibold text-xs text-foreground uppercase tracking-wider whitespace-nowrap">
+                      <h3 className="pl-3 font-heading font-semibold text-sm text-foreground uppercase tracking-wider whitespace-nowrap">
                         {column.title}
                       </h3>
                     </div>
@@ -458,7 +458,7 @@ const MegaMenuDropdown = ({
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group flex items-start gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors leading-tight"
+                                className="group flex items-start gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors leading-tight"
                                 onClick={onLinkClick}
                               >
                                 <ChevronRight className="w-3 h-3 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity mt-0.5" />
@@ -468,7 +468,7 @@ const MegaMenuDropdown = ({
                             ) : (
                               <Link
                                 to={link.href}
-                                className="group flex items-start gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors leading-tight"
+                                className="group flex items-start gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors leading-tight"
                                 onClick={onLinkClick}
                               >
                                 <ChevronRight className="w-3 h-3 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity mt-0.5" />
@@ -497,7 +497,7 @@ const MegaMenuDropdown = ({
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                          className="group flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors py-1"
                           onClick={onLinkClick}
                         >
                           <ChevronRight className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
@@ -507,7 +507,7 @@ const MegaMenuDropdown = ({
                       ) : (
                         <Link
                           to={link.href}
-                          className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                          className="group flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors py-1"
                           onClick={onLinkClick}
                         >
                           <ChevronRight className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
@@ -618,20 +618,20 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                               <div className="p-4 space-y-4">
                                 {item.divisions.map((div) => (
                                   <div key={div.name}>
-                                    <h4 className="text-gold text-sm font-semibold mb-2">{div.name}</h4>
+                                    <h4 className="text-gold text-base font-semibold mb-2">{div.name}</h4>
                                     {div.schools?.map((school) => (
                                       <div key={school.name} className="mb-2">
-                                        <p className={`text-white/50 text-xs mb-1 ${school.italic ? "italic" : "font-medium"}`}>{school.name}</p>
+                                        <p className={`text-white/50 text-sm mb-1 ${school.italic ? "italic" : "font-medium"}`}>{school.name}</p>
                                         {school.courses.map((course) => (
                                           course.italic ? (
-                                            <p key={course.label} className="py-1 text-white/40 text-xs italic pl-2">{course.label}</p>
+                                            <p key={course.label} className="py-1 text-white/40 text-sm italic pl-2">{course.label}</p>
                                           ) : course.external ? (
                                             <a
                                               key={course.href}
                                               href={course.href}
                                               target="_blank"
                                               rel="noopener noreferrer"
-                                              className="block py-1 text-white/70 text-xs pl-2"
+                                              className="block py-1 text-white/70 text-sm pl-2"
                                             >
                                               {course.label} ↗
                                             </a>
@@ -640,7 +640,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                                               key={course.href + course.label}
                                               to={course.href}
                                               onClick={onClose}
-                                              className="block py-1 text-white/70 text-xs pl-2"
+                                              className="block py-1 text-white/70 text-sm pl-2"
                                             >
                                               {course.label}
                                             </Link>
@@ -655,7 +655,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                                           href={course.href}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="block py-1.5 text-white/70 text-sm"
+                                          className="block py-1.5 text-white/70 text-base"
                                         >
                                           {course.label} ↗
                                         </a>
@@ -664,7 +664,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                                           key={course.href + course.label}
                                           to={course.href}
                                           onClick={onClose}
-                                          className="block py-1.5 text-white/70 text-sm"
+                                          className="block py-1.5 text-white/70 text-base"
                                         >
                                           {course.label}
                                         </Link>
@@ -677,20 +677,20 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                               <div className="p-4 space-y-4">
                                 {item.columns.map((col) => (
                                   <div key={col.title}>
-                                    <h4 className="text-gold text-sm font-semibold mb-2">{col.title}</h4>
+                                    <h4 className="text-gold text-base font-semibold mb-2">{col.title}</h4>
                                     {/* Handle courseGroups */}
                                     {col.courseGroups && col.courseGroups.slice(0, 5).map((group) => (
                                       <Link
                                         key={group.parent.href}
                                         to={group.parent.href}
                                         onClick={onClose}
-                                        className="block py-1.5 text-white/70 text-sm"
+                                        className="block py-1.5 text-white/70 text-base"
                                       >
                                         {group.parent.label}
                                       </Link>
                                     ))}
                                     {col.courseGroups && col.courseGroups.length > 5 && (
-                                      <span className="text-gold/70 text-xs">+{col.courseGroups.length - 5} more</span>
+                                      <span className="text-gold/70 text-sm">+{col.courseGroups.length - 5} more</span>
                                     )}
                                     {/* Handle regular links */}
                                     {col.links && col.links.slice(0, 5).map((link) => (
@@ -698,13 +698,13 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                                         key={link.href}
                                         to={link.external ? "#" : link.href}
                                         onClick={link.external ? undefined : onClose}
-                                        className="block py-1.5 text-white/70 text-sm"
+                                        className="block py-1.5 text-white/70 text-base"
                                       >
                                         {link.label}
                                       </Link>
                                     ))}
                                     {col.links && col.links.length > 5 && (
-                                      <span className="text-gold/70 text-xs">+{col.links.length - 5} more</span>
+                                      <span className="text-gold/70 text-sm">+{col.links.length - 5} more</span>
                                     )}
                                   </div>
                                 ))}
@@ -716,7 +716,7 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                                     key={link.href}
                                     to={link.external ? "#" : link.href}
                                     onClick={link.external ? undefined : onClose}
-                                    className="block py-2 text-white/70 text-sm"
+                                    className="block py-2 text-white/70 text-base"
                                   >
                                     {link.label}
                                   </Link>
@@ -825,7 +825,7 @@ const MegaMenuHeader = () => {
               {/* Home Button */}
               <Link
                 to="/"
-                className="px-1.5 2xl:px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                className="px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm text-foreground hover:text-primary transition-colors whitespace-nowrap"
               >
                 {tx("Home")}
               </Link>
@@ -839,7 +839,7 @@ const MegaMenuHeader = () => {
                   {item.href ? (
                     <Link
                       to={item.href}
-                      className="px-1.5 2xl:px-2 py-2 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                      className="px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
                       {tx(item.label)}
                     </Link>
@@ -849,7 +849,7 @@ const MegaMenuHeader = () => {
                       aria-expanded={activeDropdown === item.label}
                       aria-haspopup="true"
                       onClick={() => hover.toggle(item.label)}
-                      className="nav-trigger px-1.5 2xl:px-2 py-2 flex items-center gap-0.5 text-xs text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                      className="nav-trigger px-1.5 2xl:px-2 py-2 flex items-center gap-0.5 text-[13px] 2xl:text-sm text-foreground hover:text-primary transition-colors whitespace-nowrap"
                     >
                       <span>{tx(item.label)}</span>
                       <ChevronDown
@@ -882,7 +882,7 @@ const MegaMenuHeader = () => {
               {/* Admission, right after Search (phones have it in the menu) */}
               <Link
                 to="/admissions"
-                className="hidden sm:inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
+                className="hidden sm:inline-flex items-center rounded-full bg-primary px-4 py-2 text-[13px] 2xl:text-sm font-semibold uppercase tracking-wide text-primary-foreground shadow-glow-saffron transition-transform hover:scale-105 hover:bg-primary/90 pulse-glow whitespace-nowrap"
               >
                 {tx("Admission")}
               </Link>
