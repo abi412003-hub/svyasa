@@ -285,11 +285,11 @@ export const navItems: NavItem[] = [
     label: "Divisions",
     divisions: [
       {
-        name: "Division of Yoga & Spirituality",
+        name: "Division of Yoga Spirituality",
         href: "/divisions/yoga-spirituality",
         schools: [
           {
-            name: "School of Yogic Sciences",
+            name: "School of Yogic Sciences (SYS)",
             href: "/divisions/yoga-spirituality/schools/school-of-yogic-sciences",
             courses: [
               { label: "YIC", href: "/courses/yoga-instructor-course" },
@@ -298,21 +298,26 @@ export const navItems: NavItem[] = [
             ],
           },
           {
-            name: "VMAC-VTR",
+            name: "VMAC VTR",
             href: "/divisions/yoga-spirituality/schools/vmac",
             italic: true,
             courses: [
-              { label: "Research center for Vedic technology", href: "/divisions/yoga-spirituality/schools/vmac", italic: true },
+              { label: "Varahamihira Advanced Centre of Vedic Technology Research", href: "/divisions/yoga-spirituality/schools/vmac", italic: true },
             ],
+          },
+          {
+            name: "IKS Centre",
+            italic: true,
+            courses: [{ label: "Indian Knowledge Systems Centre", href: "", italic: true }],
           },
         ],
       },
       {
-        name: "Division of Yoga & Life Sciences",
+        name: "Division of Yoga and Life Sciences",
         href: "/divisions/yoga-life-sciences",
         schools: [
           {
-            name: "School of Yoga & Naturopathic Medicine",
+            name: "School of Yoga & Naturopathic Medicine (SSYNM)",
             href: "/divisions/yoga-life-sciences/schools/school-of-yoga-and-naturopathic-medicine",
             courses: [
               { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-vedic-therapy" },
@@ -325,18 +330,20 @@ export const navItems: NavItem[] = [
             ],
           },
           {
-            name: "School of Physiotherapy",
+            name: "School of Physiotherapy (SoPT)",
             href: "/divisions/yoga-life-sciences/schools/school-of-physiotherapy",
             courses: [
               { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
             ],
           },
           {
-            name: "School of Allied & Healthcare Professions",
+            name: "School of Allied Health Sciences (AHS)",
             href: "/divisions/yoga-life-sciences/schools/school-of-allied-and-healthcare",
             courses: [
               { label: "BOT", href: "/courses/bachelor-of-occupational-therapy" },
+              { label: "Dept. of Psychology", href: "", italic: true },
               { label: "B.Sc. Clinical Psychology", href: "/courses/bsc-clinical-psychology" },
+              { label: "M.Sc. Psychology", href: "/courses/msc-clinical-psychology" },
             ],
           },
         ],
@@ -346,20 +353,26 @@ export const navItems: NavItem[] = [
         href: "/divisions/yoga-physical-sciences",
         schools: [
           {
-            name: "School of Engineering",
-            href: "/divisions/yoga-physical-sciences/schools/school-of-engineering",
-            courses: [
-              { label: "B.Tech", href: "/programs/btech" },
-            ],
-          },
-          {
-            name: "School of Computer Sciences",
+            name: "School of Computer Sciences & Applications (CSA)",
             href: "/divisions/yoga-physical-sciences/schools/school-of-computer-sciences",
             courses: [
               { label: "BCA", href: "/programs/bca" },
               { label: "B.Sc. Computer Science", href: "/programs/bsc" },
               { label: "MCA", href: "/programs/mca" },
               { label: "M.Sc. (Tech)", href: "/programs/msc" },
+            ],
+          },
+          {
+            name: "School of Design (UID)",
+            italic: true,
+            courses: [{ label: "School of Design", href: "", italic: true }],
+          },
+          {
+            name: "School of Engineering & Technology (ET)",
+            href: "/divisions/yoga-physical-sciences/schools/school-of-engineering",
+            courses: [
+              { label: "B.Tech", href: "/programs/btech" },
+              { label: "Dept. of CSE (Core) · AI & ML · Robotics & IoT, Blockchain · ECE", href: "", italic: true },
             ],
           },
         ],
@@ -369,7 +382,7 @@ export const navItems: NavItem[] = [
         href: "/divisions/yoga-management-studies",
         schools: [
           {
-            name: "School of Commerce & Management",
+            name: "School of Management & Commerce (SoMC)",
             href: "/divisions/yoga-management-studies/schools/school-of-commerce-and-management",
             courses: [
               { label: "BBA", href: "/programs/bba" },
@@ -392,10 +405,10 @@ export const navItems: NavItem[] = [
             ],
           },
           {
-            name: "Psychology & Humanities",
-            href: "/divisions/yoga-humanities/schools/school-of-sports-sciences",
+            name: "Dept. of Science & Humanities (S&H)",
+            href: "/divisions/yoga-humanities",
             courses: [
-              { label: "M.Sc. Psychology", href: "/courses/msc-clinical-psychology" },
+              { label: "Common department serving all Schools", href: "", italic: true },
               { label: "Ph.D English", href: "/courses/phd-english" },
             ],
           },
@@ -420,6 +433,27 @@ export const navItems: NavItem[] = [
           { label: "Research at S-VYASA", href: "/research" },
           { label: "Research Publications", href: "/research/publications" },
           { label: "CARIM", href: "/research/carim" },
+        ],
+      },
+      {
+        name: "Other Centres & Units",
+        icon: "flask",
+        schools: [
+          {
+            name: "Centre for Doctoral Studies",
+            href: "/programs/phd-programmes",
+            courses: [{ label: "Ph.D Programmes", href: "/programs/phd-programmes" }],
+          },
+          {
+            name: "Centre for Short Term Courses",
+            italic: true,
+            courses: [{ label: "Centre for Short Term Courses", href: "", italic: true }],
+          },
+          {
+            name: "Vasishtha School of Health Integration (VASHI)",
+            italic: true,
+            courses: [{ label: "Arogyadhama Health Home", href: "", italic: true }],
+          },
         ],
       },
     ],

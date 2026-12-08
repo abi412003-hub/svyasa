@@ -31,6 +31,14 @@ export interface School {
   faculty?: FacultyMember[];
   /** Optional research-laboratories section shown on the school page */
   labsSection?: LabsSection;
+  /** Departments under the school, as listed on the official organogram */
+  departments?: string[];
+}
+
+/** A unit on the official organogram that has no page of its own yet */
+export interface OtherUnit {
+  name: string;
+  note?: string;
 }
 
 export interface Division {
@@ -43,6 +51,8 @@ export interface Division {
   icon: string;
   schools: School[];
   highlights: string[];
+  /** Units on the organogram without their own page, listed on the division page */
+  otherUnits?: OtherUnit[];
 }
 
 export const divisionsData: Division[] = [
@@ -61,9 +71,10 @@ export const divisionsData: Division[] = [
       "Integration of meditation, pranayama, and shatkarmas in academic curricula",
       "Global outreach through workshops, retreats, and spiritual camps",
     ],
+    otherUnits: [{ name: "IKS Centre", note: "Indian Knowledge Systems" }],
     schools: [
       {
-        name: "School of Yogic Sciences",
+        name: "School of Yogic Sciences (SYS)",
         slug: "school-of-yogic-sciences",
         description:
           "The School of Yogic Sciences offers comprehensive programs that explore the theoretical foundations and practical dimensions of Yoga. Students engage with classical texts, modern research methodologies, and immersive yogic practices.",
@@ -82,7 +93,7 @@ export const divisionsData: Division[] = [
         ],
       },
       {
-        name: "Varahamihira Advanced Center for Vedic Technology and Research (VMAC-VTR)",
+        name: "Varahamihira Advanced Centre of Vedic Technology Research (VMAC VTR)",
         slug: "vmac",
         description:
           "VMAC-VTR is an advanced research center dedicated to uncovering the scientific basis of Vedic knowledge systems, including Jyotisha, Vastu, Ayurveda, and traditional cosmological sciences, and their applications in contemporary life.",
@@ -157,7 +168,7 @@ export const divisionsData: Division[] = [
     ],
     schools: [
       {
-        name: "School of Yoga and Naturopathic Medicine",
+        name: "School of Yoga and Naturopathic Medicine (SSYNM)",
         slug: "school-of-yoga-and-naturopathic-medicine",
         description:
           "This school offers integrative programs in naturopathic medicine and yoga therapy, preparing students to deliver holistic healthcare through natural modalities backed by scientific evidence.",
@@ -193,7 +204,7 @@ export const divisionsData: Division[] = [
         ],
       },
       {
-        name: "School of Physiotherapy",
+        name: "School of Physiotherapy (SoPT)",
         slug: "school-of-physiotherapy",
         description:
           "The School of Physiotherapy prepares skilled rehabilitation professionals who integrate modern physiotherapy techniques with yoga-based movement therapies to deliver comprehensive musculoskeletal and neurological care.",
@@ -216,8 +227,9 @@ export const divisionsData: Division[] = [
         ],
       },
       {
-        name: "School of Allied and Healthcare Profession",
+        name: "School of Allied Health Sciences (AHS)",
         slug: "school-of-allied-and-healthcare",
+        departments: ["Dept. of Psychology"],
         description:
           "This school trains allied health professionals across multiple disciplines, equipping them with specialised clinical skills and an understanding of yoga's role in supportive and preventive healthcare.",
         programs: [
@@ -255,10 +267,12 @@ export const divisionsData: Division[] = [
       "Yoga and mindfulness sessions integrated into academic schedules",
       "State-of-the-art computer labs and innovation centre",
     ],
+    otherUnits: [{ name: "School of Design (UID)" }],
     schools: [
       {
-        name: "School of Engineering",
+        name: "School of Engineering & Technology (ET)",
         slug: "school-of-engineering",
+        departments: ["Dept. of CSE (Core)", "Dept. of AI & ML", "Dept. of Robotics & IoT, Blockchain", "Dept. of ECE"],
         description:
           "The School of Engineering delivers rigorous technical education in computer science and engineering disciplines, enhanced by a yogic ethos that nurtures focused, ethical, and innovative engineers for the global technology industry.",
         programs: [
@@ -283,7 +297,7 @@ export const divisionsData: Division[] = [
         ],
       },
       {
-        name: "School of Computer Sciences",
+        name: "School of Computer Sciences & Applications (CSA)",
         slug: "school-of-computer-sciences",
         description:
           "The School of Computer Sciences offers cutting-edge programs in computer applications and data science, preparing students for careers in software development, artificial intelligence, cloud computing, and more.",
@@ -328,10 +342,10 @@ export const divisionsData: Division[] = [
     ],
     schools: [
       {
-        name: "School of Commerce and Management",
+        name: "School of Management and Commerce (SoMC)",
         slug: "school-of-commerce-and-management",
         description:
-          "The School of Commerce and Management prepares students for dynamic careers in business, finance, marketing, and entrepreneurship — all underpinned by yogic values of integrity, service, and mindful leadership.",
+          "The School of Management and Commerce prepares students for dynamic careers in business, finance, marketing, and entrepreneurship — all underpinned by yogic values of integrity, service, and mindful leadership.",
         programs: [
           "BBA",
           "BBA (Sports Management)",
@@ -360,17 +374,17 @@ export const divisionsData: Division[] = [
     name: "Division of Yoga & Humanities",
     shortName: "Yoga & Humanities",
     slug: "yoga-humanities",
-    tagline: "Cultivating creativity, culture, and athletic excellence through Yoga",
+    tagline: "Cultivating creativity and culture through Yoga",
     description:
-      "The Division of Yoga & Humanities celebrates the intersection of art, culture, language, and sport — all enriched by the spirit of Yoga. It nurtures creative expression, cultural scholarship, and athletic development within a holistic academic environment.",
+      "The Division of Yoga & Humanities celebrates the intersection of art, culture, and language — all enriched by the spirit of Yoga. It nurtures creative expression and cultural scholarship within a holistic academic environment.",
     color: "from-rose-700 to-rose-500",
     icon: "🎭",
     highlights: [
-      "Programs in performing arts, dance, and sports sciences",
+      "Programs in performing arts, dance, and music",
       "Cultural festivals and inter-university art competitions",
-      "Yoga-based training methodologies for performance athletes",
-      "Research in yoga's role in artistic creativity and athletic performance",
+      "Research in yoga's role in artistic creativity",
     ],
+    otherUnits: [{ name: "Department – Science & Humanities (S&H)", note: "Common department serving all Schools" }],
     schools: [
       {
         name: "School of Performing Arts",
@@ -391,27 +405,6 @@ export const divisionsData: Division[] = [
         faculty: [
           { id: "arts-1", name: "Dr. Padmavathi R", designation: "Head, Performing Arts", qualifications: "Ph.D. Dance", expertise: "Bharatanatyam and classical Indian dance traditions" },
           { id: "arts-2", name: "Prof. Suresh Kamath", designation: "Faculty, Music", qualifications: "M.A. Music (Carnatic)", expertise: "Carnatic vocal and instrumental music" },
-        ],
-      },
-      {
-        name: "School of Sports Sciences",
-        slug: "school-of-sports-sciences",
-        description:
-          "The School of Sports Sciences prepares sports professionals, coaches, and researchers who apply yoga-based performance enhancement and sports science methodologies to elevate athletic achievement and well-being.",
-        programs: [
-          "B.Sc. Sports Sciences",
-          "M.Sc. Sports Sciences",
-          "Certificate in Sports Coaching",
-        ],
-        highlights: [
-          "Modern sports science lab with performance analysis tools",
-          "Yoga-enhanced athletic training protocols",
-          "Collaborations with national sports federations",
-          "Annual sports meets and yoga-athletics research symposia",
-        ],
-        faculty: [
-          { id: "sports-1", name: "Dr. Arun Menon", designation: "Professor & Head", qualifications: "Ph.D. Sports Science", expertise: "Sports performance enhancement and yoga-based training" },
-          { id: "sports-2", name: "Dr. Lakshmi Priya", designation: "Assistant Professor", qualifications: "M.Sc. Sports Science", expertise: "Exercise physiology and athletic conditioning" },
         ],
       },
     ],

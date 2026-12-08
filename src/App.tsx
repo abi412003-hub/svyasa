@@ -111,6 +111,7 @@ const App = () => (
           <Route path="/organogram" element={<Organogram />} />
           
           {/* Divisions & Schools */}
+          <Route path="/divisions/yoga-humanities/schools/school-of-sports-sciences" element={<Navigate to="/divisions/yoga-humanities" replace />} />
           <Route path="/divisions/:slug" element={<DivisionPage />} />
           <Route path="/divisions/:divisionSlug/schools/:schoolSlug" element={<SchoolPage />} />
           

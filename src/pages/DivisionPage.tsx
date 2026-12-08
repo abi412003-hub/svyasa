@@ -105,6 +105,15 @@ const DivisionPage = () => {
                     <div className="flex-1">
                       <h3 className="font-heading text-xl font-bold text-foreground mb-2">{school.name}</h3>
                       <p className="text-muted-foreground text-sm leading-relaxed mb-4">{school.description}</p>
+                      {school.departments && (
+                        <ul data-testid="school-departments" className="flex flex-wrap gap-2 mb-4">
+                          {school.departments.map((d) => (
+                            <li key={d} className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                     <Link
                       to={`/divisions/${slug}/schools/${school.slug}`}
@@ -131,6 +140,19 @@ const DivisionPage = () => {
                     </div>
                   </div>
                 </div>
+              </motion.div>
+            ))}
+            {division.otherUnits?.map((unit) => (
+              <motion.div
+                key={unit.name}
+                data-testid="division-other-unit"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-card border border-dashed border-border rounded-2xl px-6 py-5 md:px-8"
+              >
+                <h3 className="font-heading text-lg font-bold text-foreground">{unit.name}</h3>
+                {unit.note && <p className="text-muted-foreground text-sm mt-1">{unit.note}</p>}
               </motion.div>
             ))}
           </div>
