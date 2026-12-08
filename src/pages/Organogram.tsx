@@ -1,87 +1,173 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
-import { Building2, GraduationCap, FlaskConical, Globe, BookOpen, Heart, Monitor, Briefcase, Brain } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Building2, GraduationCap, FlaskConical, BookOpen, Heart, Monitor, Briefcase, Brain, HeartPulse, Library } from "lucide-react";
 
-const divisions = [
+// The official organogram (svyasa.edu.in › Mandatory Disclosure › UGC › administration.pdf, page 2).
+// An item with `href` links to its page on this site; one without is shown as plain text.
+type OrgItem = { name: string; href?: string; children?: string[] };
+type OrgUnit = { name: string; href?: string; icon: LucideIcon; label?: string; items: OrgItem[] };
+
+const school = (division: string, slug: string) => `/divisions/${division}/schools/${slug}`;
+
+const divisions: OrgUnit[] = [
   {
     name: "Division of Yoga Spirituality",
-    slug: "yoga-spirituality",
+    href: "/divisions/yoga-spirituality",
     icon: Heart,
-    color: "from-primary to-primary/80",
-    schoolsLabel: "Schools & Centers",
-    schools: [
-      { name: "School of Yogic Sciences", slug: "school-of-yogic-sciences" },
-      { name: "Varahamihira Advanced Center for Vedic Technology and Research (VMAC-VTR)", slug: "vmac" },
+    label: "Schools & Centres",
+    items: [
+      { name: "School of Yogic Sciences (SYS)", href: school("yoga-spirituality", "school-of-yogic-sciences") },
+      { name: "Varahamihira Advanced Centre of Vedic Technology Research (VMAC VTR)", href: school("yoga-spirituality", "vmac") },
+      { name: "IKS Centre" },
     ],
   },
   {
     name: "Division of Yoga and Life Sciences",
-    slug: "yoga-life-sciences",
+    href: "/divisions/yoga-life-sciences",
     icon: FlaskConical,
-    color: "from-primary to-primary/80",
-    schoolsLabel: "Schools",
-    schools: [
-      { name: "School of Yoga and Naturopathic Medicine", slug: "school-of-yoga-and-naturopathic-medicine" },
-      { name: "School of Physiotherapy", slug: "school-of-physiotherapy" },
-      { name: "School of Allied and Healthcare Profession", slug: "school-of-allied-and-healthcare" },
+    label: "Schools",
+    items: [
+      { name: "School of Yoga and Naturopathic Medicine (SSYNM)", href: school("yoga-life-sciences", "school-of-yoga-and-naturopathic-medicine") },
+      { name: "School of Physiotherapy (SoPT)", href: school("yoga-life-sciences", "school-of-physiotherapy") },
+      {
+        name: "School of Allied Health Sciences (AHS)",
+        href: school("yoga-life-sciences", "school-of-allied-and-healthcare"),
+        children: ["Dept. of Psychology"],
+      },
     ],
   },
   {
     name: "Division of Yoga & Physical Sciences",
-    slug: "yoga-physical-sciences",
+    href: "/divisions/yoga-physical-sciences",
     icon: Monitor,
-    color: "from-primary to-primary/80",
-    schoolsLabel: "Schools",
-    schools: [
-      { name: "School of Engineering", slug: "school-of-engineering" },
-      { name: "School of Computer Sciences", slug: "school-of-computer-sciences" },
+    label: "Schools",
+    items: [
+      { name: "School of Computer Sciences & Applications (CSA)", href: school("yoga-physical-sciences", "school-of-computer-sciences") },
+      { name: "School of Design (UID)" },
+      {
+        name: "School of Engineering & Technology (ET)",
+        href: school("yoga-physical-sciences", "school-of-engineering"),
+        children: ["Dept. of CSE (Core)", "Dept. of AI & ML", "Dept. of Robotics & IoT, Blockchain", "Dept. of ECE"],
+      },
     ],
   },
   {
     name: "Division of Yoga & Management Studies",
-    slug: "yoga-management-studies",
+    href: "/divisions/yoga-management-studies",
     icon: Briefcase,
-    color: "from-primary to-primary/80",
-    schoolsLabel: "Schools",
-    schools: [
-      { name: "School of Commerce and Management", slug: "school-of-commerce-and-management" },
+    label: "Schools",
+    items: [
+      { name: "School of Management and Commerce (SoMC)", href: school("yoga-management-studies", "school-of-commerce-and-management") },
     ],
   },
   {
     name: "Division of Yoga & Humanities",
-    slug: "yoga-humanities",
+    href: "/divisions/yoga-humanities",
     icon: BookOpen,
-    color: "from-primary to-primary/80",
-    schoolsLabel: "Schools",
-    schools: [
-      { name: "School of Performing Arts", slug: "school-of-performing-arts" },
-      { name: "School of Sports Sciences", slug: "school-of-sports-sciences" },
-    ],
-  },
-  {
-    name: "CODE – Center for Online and Distance Education",
-    slug: "code",
-    icon: Globe,
-    color: "from-blue-700 to-blue-500",
-    schoolsLabel: "",
-    schools: [
-      { name: "Distance Learning", slug: "distance-learning" },
-      { name: "Online Courses", slug: "online-courses" },
-      { name: "Short Programmes", slug: "short-programmes" },
-    ],
-  },
-  {
-    name: "ANVESANA – Advanced Research Laboratories",
-    slug: "anvesana",
-    icon: Brain,
-    color: "from-blue-700 to-blue-500",
-    schoolsLabel: "",
-    schools: [
-      { name: "Centre for Advanced Research in Integrative Medicine", slug: "carim" },
-    ],
+    label: "Schools",
+    items: [{ name: "School of Performing Arts", href: school("yoga-humanities", "school-of-performing-arts") }],
   },
 ];
+
+const centres: OrgUnit[] = [
+  {
+    name: "Centres & Specialized Units",
+    icon: Brain,
+    items: [
+      {
+        name: "ANVESANA – Advanced Research Laboratories",
+        href: "/research/carim",
+        children: ["Centre for Advanced Research in Integrative Medicine"],
+      },
+      { name: "CODE – Center for Online and Distance Education", href: "/divisions/code" },
+      { name: "Centre for Doctoral Studies", href: "/programs/phd-programmes" },
+      { name: "Centre for Short Term Courses" },
+    ],
+  },
+  {
+    name: "Vasishtha School of Health Integration (VASHI)",
+    icon: HeartPulse,
+    items: [{ name: "Arogyadhama Health Home" }],
+  },
+];
+
+const THEMES = {
+  orange: {
+    header: "from-primary to-primary/80",
+    border: "border-border",
+    shadow: "hover:shadow-primary/10",
+    dot: "bg-accent",
+    line: "border-accent/40 hover:border-accent",
+    icon: "text-accent",
+    hover: "hover:text-primary",
+  },
+  blue: {
+    header: "from-blue-700 to-blue-500",
+    border: "border-blue-200",
+    shadow: "hover:shadow-blue-500/10",
+    dot: "bg-blue-400",
+    line: "border-blue-300 hover:border-blue-500",
+    icon: "text-blue-500",
+    hover: "hover:text-blue-600",
+  },
+} as const;
+
+function UnitCard({ unit, theme }: { unit: OrgUnit; theme: keyof typeof THEMES }) {
+  const t = THEMES[theme];
+  const Icon = unit.icon;
+  const header = (
+    <div className={`bg-gradient-to-r ${t.header} p-5 ${unit.href ? "hover:brightness-110 transition-all" : ""}`}>
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5 text-white" />
+        </div>
+        <h3 className="font-heading text-sm md:text-base font-semibold text-white leading-tight">{unit.name}</h3>
+      </div>
+    </div>
+  );
+  return (
+    <div
+      data-testid="org-unit"
+      className={`relative h-full rounded-2xl overflow-hidden border ${t.border} bg-card hover:shadow-xl ${t.shadow} transition-all duration-500 hover:-translate-y-1`}
+    >
+      {unit.href ? <Link to={unit.href} className="block">{header}</Link> : header}
+      <div className="p-4 space-y-2">
+        {unit.label && (
+          <div className="flex items-center gap-2 mb-3">
+            <div className={`w-2 h-2 rounded-full ${t.dot}`} />
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{unit.label}</span>
+          </div>
+        )}
+        {unit.items.map((item) => (
+          <motion.div key={item.name} whileHover={{ x: 4 }} className={`pl-3 border-l-2 ${t.line} transition-colors`}>
+            <div className="flex items-start gap-2">
+              <GraduationCap className={`w-4 h-4 ${t.icon} mt-0.5 flex-shrink-0`} />
+              {item.href ? (
+                <Link to={item.href} className={`text-sm text-foreground/80 leading-snug ${t.hover} transition-colors`}>
+                  {item.name}
+                </Link>
+              ) : (
+                <span className="text-sm text-foreground/80 leading-snug">{item.name}</span>
+              )}
+            </div>
+            {item.children && (
+              <ul className="mt-1.5 ml-6 space-y-1">
+                {item.children.map((child) => (
+                  <li key={child} className="flex items-start gap-1.5 text-xs text-muted-foreground leading-snug">
+                    <span className={`w-1 h-1 rounded-full ${t.dot} mt-1.5 flex-shrink-0`} />
+                    {child}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const containerVariants = {
   hidden: {},
@@ -179,55 +265,38 @@ const Organogram = () => {
             viewport={{ once: true }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto mb-6"
           >
-            {divisions.slice(0, 5).map((division, index) => {
-              const Icon = division.icon;
-              return (
-                <motion.div key={index} variants={itemVariants} className="group">
-                  <div className="hidden lg:block w-0.5 h-6 bg-muted-foreground/30 mx-auto" />
-                  <div className="relative rounded-2xl overflow-hidden border border-border bg-card hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1">
-                    <Link to={`/divisions/${division.slug}`} className="block">
-                      <div className={`bg-gradient-to-r ${division.color} p-5 hover:brightness-110 transition-all`}>
-                        <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-primary-foreground/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-primary-foreground" />
-                          </div>
-                          <h3 className="font-heading text-sm md:text-base font-semibold text-primary-foreground leading-tight">
-                            {division.name}
-                          </h3>
-                        </div>
-                      </div>
-                    </Link>
-                    {division.schools.length > 0 && (
-                      <div className="p-4 space-y-2">
-                        {division.schoolsLabel && (
-                          <div className="flex items-center gap-2 mb-3">
-                            <div className="w-2 h-2 rounded-full bg-accent" />
-                            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{division.schoolsLabel}</span>
-                          </div>
-                        )}
-                        {division.schools.map((school, sIndex) => (
-                          <motion.div key={sIndex} whileHover={{ x: 4 }} className="flex items-start gap-2 pl-3 border-l-2 border-accent/40 hover:border-accent transition-colors">
-                            <GraduationCap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                            <Link
-                              to={`/divisions/${division.slug}/schools/${school.slug}`}
-                              className="text-sm text-foreground/80 leading-snug hover:text-primary transition-colors"
-                            >
-                              {school.name}
-                            </Link>
-                          </motion.div>
-                        ))}
-                      </div>
-                    )}
-                    {division.schools.length === 0 && (
-                      <div className="p-4"><p className="text-xs text-muted-foreground italic">Autonomous center</p></div>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
+            {divisions.map((division) => (
+              <motion.div key={division.name} variants={itemVariants} className="group">
+                <div className="hidden lg:block w-0.5 h-6 bg-muted-foreground/30 mx-auto" />
+                <UnitCard unit={division} theme="orange" />
+              </motion.div>
+            ))}
           </motion.div>
 
-          {/* Division Cards — Row 2: CODE + ANVESANA (blue) */}
+          {/* Common department — serves every school */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-xl mx-auto mb-6"
+          >
+            <div
+              data-testid="org-common-department"
+              className="flex items-center gap-3 rounded-2xl border border-accent/40 bg-accent/5 px-5 py-3"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-r from-primary to-primary/80 flex items-center justify-center flex-shrink-0">
+                <Library className="w-4 h-4 text-white" />
+              </div>
+              <div>
+                <p className="font-heading text-sm md:text-base font-semibold text-foreground leading-tight">
+                  Department – Science &amp; Humanities (S&amp;H)
+                </p>
+                <p className="text-xs text-muted-foreground">Common department serving all Schools</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Row 2: Centres & Specialized Units + VASHI (blue) */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -235,52 +304,12 @@ const Organogram = () => {
             viewport={{ once: true }}
             className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto"
           >
-            {divisions.slice(5).map((division, index) => {
-              const Icon = division.icon;
-              return (
-                <motion.div key={index} variants={itemVariants} className="group">
-                  <div className="hidden lg:block w-0.5 h-6 bg-muted-foreground/30 mx-auto" />
-                  <div className="relative rounded-2xl overflow-hidden border border-blue-200 bg-card hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-1">
-                    <Link to={`/divisions/${division.slug}`} className="block">
-                      <div className={`bg-gradient-to-r ${division.color} p-5 hover:brightness-110 transition-all`}>
-                        <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-white" />
-                          </div>
-                          <h3 className="font-heading text-sm md:text-base font-semibold text-white leading-tight">
-                            {division.name}
-                          </h3>
-                        </div>
-                      </div>
-                    </Link>
-                    {division.schools.length > 0 && (
-                      <div className="p-4 space-y-2">
-                        {division.schoolsLabel && (
-                          <div className="flex items-center gap-2 mb-3">
-                            <div className="w-2 h-2 rounded-full bg-blue-400" />
-                            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{division.schoolsLabel}</span>
-                          </div>
-                        )}
-                        {division.schools.map((school, sIndex) => (
-                          <motion.div key={sIndex} whileHover={{ x: 4 }} className="flex items-start gap-2 pl-3 border-l-2 border-blue-300 hover:border-blue-500 transition-colors">
-                            <GraduationCap className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                            <Link
-                              to={`/divisions/${division.slug}/schools/${school.slug}`}
-                              className="text-sm text-foreground/80 leading-snug hover:text-blue-600 transition-colors"
-                            >
-                              {school.name}
-                            </Link>
-                          </motion.div>
-                        ))}
-                      </div>
-                    )}
-                    {division.schools.length === 0 && (
-                      <div className="p-4"><p className="text-xs text-muted-foreground italic">Autonomous center</p></div>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
+            {centres.map((unit) => (
+              <motion.div key={unit.name} variants={itemVariants} className="group">
+                <div className="hidden lg:block w-0.5 h-6 bg-muted-foreground/30 mx-auto" />
+                <UnitCard unit={unit} theme="blue" />
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
