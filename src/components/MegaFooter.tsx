@@ -27,7 +27,7 @@ const prashantiPrograms: ProgramGroup[] = [
     items: [
       { label: "B.Sc. Yoga Therapy", href: "/courses/bsc-yoga-therapy" },
       { label: "B.Sc. Yoga & Vedic Wellness", href: "/courses/bsc-yoga-vedic-therapy" },
-      { label: "BNYS", href: "/courses/bnys" },
+      { label: "BNYS", href: "/courses/bachelor-of-naturopathy-yogic-sciences" },
       { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
     ],
   },

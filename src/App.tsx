@@ -124,6 +124,7 @@ const App = () => (
           
           {/* Dynamic Course Routes */}
           <Route path="/programs/:category" element={<CategoryLanding />} />
+          <Route path="/courses/bnys" element={<Navigate to="/courses/bachelor-of-naturopathy-yogic-sciences" replace />} />
           <Route path="/courses/:slug" element={<CourseDetail />} />
           
           {/* Admissions & Campus */}
@@ -222,7 +223,7 @@ const App = () => (
           <Route path="/bachelor-of-science-in-yoga-therapy" element={<Navigate to="/courses/bsc-yoga-therapy" replace />} />
           <Route path="/master-of-science-in-yoga-therapy" element={<Navigate to="/courses/msc-yoga-therapy" replace />} />
           <Route path="/master-of-science-yoga-vedic-therapy" element={<Navigate to="/courses/msc-yoga-vedic-therapy" replace />} />
-          <Route path="/bachelor-of-naturopathy-and-yogic-sciences" element={<Navigate to="/courses/bnys" replace />} />
+          <Route path="/bachelor-of-naturopathy-and-yogic-sciences" element={<Navigate to="/courses/bachelor-of-naturopathy-yogic-sciences" replace />} />
           <Route path="/doctor-of-medicine-yoga" element={<Navigate to="/courses/doctor-of-medicine-yoga" replace />} />
           <Route path="/post-graduate-diploma-in-yoga-therapy" element={<Navigate to="/courses/pg-diploma-yoga-therapy" replace />} />
           <Route path="/post-graduate-yoga-diploma-for-doctors" element={<Navigate to="/courses/pg-diploma-yoga-for-doctors" replace />} />

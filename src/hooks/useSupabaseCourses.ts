@@ -240,8 +240,11 @@ function mapCareers(raw: any): CareerPath[] {
   }).filter(Boolean) as CareerPath[];
 }
 
+// Taught at Prashanti Kutiram, although their database record says Global City Campus
+const PRASHANTI_COURSES = new Set(["bnys"]);
+
 // Map Supabase snake_case row to camelCase Course interface
-function mapCourseRow(row: any): Course {
+export function mapCourseRow(row: any): Course {
   return {
     slug: row.slug,
     title: row.title,
@@ -249,7 +252,7 @@ function mapCourseRow(row: any): Course {
     degree: row.degree || "",
     duration: row.duration || "",
     campus: row.campus || "",
-    campusType: row.campus_type || "gcc",
+    campusType: PRASHANTI_COURSES.has(row.slug) ? "prashanti" : row.campus_type || "gcc",
     category: row.category || "",
     bannerImage: row.banner_image || "",
     hookLine: row.hook_line || "",

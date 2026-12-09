@@ -218,7 +218,7 @@ export const navItems: NavItem[] = [
             parent: { label: "M.A. Yoga Darshanam", href: "/courses/master-of-arts-yoga-darshanam" },
           },
           {
-            parent: { label: "BNYS", href: "/courses/bnys" },
+            parent: { label: "BNYS", href: "/courses/bachelor-of-naturopathy-yogic-sciences" },
           },
           {
             parent: { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
@@ -322,7 +322,7 @@ export const navItems: NavItem[] = [
             courses: [
               { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-vedic-therapy" },
               { label: "M.Sc. Yoga", href: "/courses/msc-yoga-therapy" },
-              { label: "BNYS", href: "/courses/bnys" },
+              { label: "BNYS", href: "/courses/bachelor-of-naturopathy-yogic-sciences" },
               { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
               { label: "PG Diploma Yoga", href: "/courses/pg-diploma-yoga-therapy" },
               { label: "M.A. Yoga", href: "/courses/master-of-arts-yoga-darshanam" },
