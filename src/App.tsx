@@ -9,6 +9,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import Index from "./pages/Index";
 import ExternalRedirect from "./components/ExternalRedirect";
 import { CODE_SITE } from "./config/links";
+import { APPLY_URL } from "./lib/applyLink";
 
 const About = lazy(() => import("./pages/About"));
 const Society = lazy(() => import("./pages/Society"));
@@ -24,7 +25,6 @@ const Admissions = lazy(() => import("./pages/Admissions"));
 const ProgrammeFinder = lazy(() => import("./pages/ProgrammeFinder"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
-const ApplyNow = lazy(() => import("./pages/ApplyNow"));
 const Alumni = lazy(() => import("./pages/Alumni"));
 const LifeAtSvyasa = lazy(() => import("./pages/LifeAtSvyasa"));
 const NewsEvents = lazy(() => import("./pages/NewsEvents"));
@@ -143,8 +143,8 @@ const App = () => (
           <Route path="/life-at-svyasa" element={<LifeAtSvyasa />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
-          <Route path="/apply" element={<Navigate to="/apply/global-city-campus" replace />} />
-          <Route path="/apply/:campus" element={<ApplyNow />} />
+          <Route path="/apply" element={<ExternalRedirect to={APPLY_URL} label="the S-VYASA application form" />} />
+          <Route path="/apply/:campus" element={<ExternalRedirect to={APPLY_URL} label="the S-VYASA application form" />} />
           
           {/* Legacy course redirects → dynamic /courses/:slug */}
           <Route path="/bca" element={<Navigate to="/programs/bca" replace />} />

@@ -9,6 +9,7 @@
 // ============================================
 
 import type { Course, Category } from "./courses";
+import { CODE_APPLY_URL } from "@/lib/applyLink";
 import bptHero from "@/assets/course-images/bpt-hero.jpg";
 import bptOverview from "@/assets/course-images/bpt-overview.jpg";
 import alliedBanner from "@/assets/program-cards/allied-sciences.jpg";
@@ -21,7 +22,7 @@ import sportsBanner from "@/assets/course-images/bpt-cta.jpg";
 import pdcBanner from "@/assets/course-images/yoga-meditation-01.jpg";
 
 const PRASHANTI_APPLY = "https://applynow.svyasa.edu.in/application-form-ug-pg-2026";
-const DISTANCE_APPLY = "https://svyasa.iweb.online/";
+const DISTANCE_APPLY = CODE_APPLY_URL;
 const PRASHANTI = "Prashanti Kutiram Campus, Bengaluru";
 const DISTANCE_CAMPUS = "Distance Mode · Contact programmes at Prashanti Kutiram, Bengaluru";
 

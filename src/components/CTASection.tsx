@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 const CTASection = () => {
   const ref = useRef(null);
@@ -110,7 +111,7 @@ const CTASection = () => {
                 size="lg"
                 className="no-scale bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-large hover:shadow-glow-gold text-base md:text-lg px-6 md:px-8 group"
               >
-                <Link to="/apply/global-city-campus#apply-form">
+                <Link to={APPLY_URL}>
                   Apply Now
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>

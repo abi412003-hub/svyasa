@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { eventPhotos, EVENT_PHOTO_EYEBROW } from "@/data/eventPhotos";
 import { usePhotoSlideshow } from "@/hooks/usePhotoSlideshow";
@@ -111,7 +112,7 @@ const HeroSection = ({ active = true }: { active?: boolean }) => {
           {/* Admission actions */}
           <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-5 md:gap-4">
             <Link
-              to="/admissions"
+              to={APPLY_URL}
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow-saffron transition-transform hover:scale-[1.03] hover:bg-primary/90 md:px-7 md:text-base"
             >
               {tx("hero.apply")}

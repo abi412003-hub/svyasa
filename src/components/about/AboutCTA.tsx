@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 const AboutCTA = () => {
   const ref = useRef(null);
@@ -11,11 +12,11 @@ const AboutCTA = () => {
   const buttons = [
     {
       label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      href: APPLY_URL,
     },
     {
       label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      href: APPLY_URL,
     },
     {
       label: "Contact Us",

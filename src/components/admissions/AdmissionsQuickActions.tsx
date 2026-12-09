@@ -3,6 +3,7 @@ import { ExternalLink, FileText, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSplitText } from "@/i18n/useSplitText";
 
+import { APPLY_URL } from "@/lib/applyLink";
 interface QuickActionsProps {
   onOpenFeeModal: () => void;
 }
@@ -14,13 +15,13 @@ const AdmissionsQuickActions = ({ onOpenFeeModal }: QuickActionsProps) => {
   const actionButtons = [
     {
       label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      href: APPLY_URL,
       external: false,
       variant: "primary" as const,
     },
     {
       label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      href: APPLY_URL,
       external: false,
       variant: "primary" as const,
     },

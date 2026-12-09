@@ -11,6 +11,7 @@ import { programs, type Program } from "@/components/admissions/programsData";
 import { courses, type Course } from "@/data/courses";
 import { staticCourses } from "@/data/academicsContent";
 import type { ScholarshipId } from "@/data/scholarships";
+import { APPLY_URL } from "@/lib/applyLink";
 
 export type Level = Program["level"];
 export type Campus = Program["campus"];
@@ -303,7 +304,7 @@ const build = (p: Program): FinderProgramme => {
     brochure: brochureFor(p),
     slug,
     detailUrl,
-    applyUrl: p.campus === "global" ? "/apply/global-city-campus#apply-form" : "/apply/prashanti-campus#apply-form",
+    applyUrl: p.campus === "global" ? APPLY_URL : APPLY_URL,
   };
 };
 

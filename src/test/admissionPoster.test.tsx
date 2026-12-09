@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AnnouncementsTicker from "@/components/AnnouncementsTicker";
 import AdmissionPosterFlash, { POSTER_FLASH_MS } from "@/components/admissions/AdmissionPosterFlash";
@@ -14,8 +14,7 @@ vi.mock("@elevenlabs/react", () => ({
   }),
 }));
 
-const BCA_FORM = "/apply/global-city-campus?category=bca#apply-form";
-const BTECH_FORM = "/apply/global-city-campus?category=btech#apply-form";
+const APPLY_URL = "https://applynow.svyasa.edu.in/application-form-ug-pg-2026";
 
 beforeEach(() => {
   class Observer {
@@ -29,35 +28,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-/** Shows where a click on a ticker item lands, and the router state it carries. */
-const Landing = () => {
-  const location = useLocation();
-  return (
-    <p data-testid="landing">
-      {location.pathname + location.search + location.hash}|{JSON.stringify(location.state)}
-    </p>
-  );
-};
-
 describe("Announcements ticker", () => {
-  it.each([
-    ["BCA — AI, ML", BCA_FORM, "bca"],
-    ["B.Tech — CSE", BTECH_FORM, "btech"],
-  ])("the %s item opens its application form and asks for its poster", (text, form, slug) => {
+  it.each([["BCA — AI, ML"], ["B.Tech — CSE"]])("the %s item opens the official application form", (text) => {
     render(
       <MemoryRouter>
-        <Routes>
-          <Route path="/" element={<AnnouncementsTicker />} />
-          <Route path="/apply/:campus" element={<Landing />} />
-        </Routes>
+        <AnnouncementsTicker />
       </MemoryRouter>,
     );
     const item = screen.getAllByRole("link").find((a) => a.textContent?.includes(text))!;
-    expect(item).toHaveAttribute("href", form);
+    expect(item).toHaveAttribute("href", APPLY_URL);
     expect(item).toHaveTextContent("ADMISSIONS 2027–28");
-
-    fireEvent.click(item);
-    expect(screen.getByTestId("landing")).toHaveTextContent(`${form}|{"admissionPoster":"${slug}"}`);
   });
 });
 
@@ -96,7 +76,7 @@ describe("Mobile action bar", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: /Apply Now/ })).toHaveAttribute("href", "/apply/global-city-campus#apply-form");
+    expect(screen.getByRole("link", { name: /Apply Now/ })).toHaveAttribute("href", APPLY_URL);
     expect(screen.getByRole("link", { name: "Call us" })).toHaveAttribute("href", "tel:+919070907066");
     expect(screen.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", "https://wa.me/919070907066");
 

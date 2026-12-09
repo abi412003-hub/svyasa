@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 const UniversityCTA = () => (
   <section className="py-20 bg-secondary relative overflow-hidden">
@@ -48,7 +49,7 @@ const UniversityCTA = () => (
         className="flex flex-wrap justify-center gap-4"
       >
         <Button asChild size="lg" className="bg-gold text-secondary-foreground rounded-full px-8 hover:bg-gold/90">
-          <Link to="/apply/global-city-campus#apply-form">
+          <Link to={APPLY_URL}>
             Apply Now
           </Link>
         </Button>

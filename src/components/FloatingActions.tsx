@@ -10,9 +10,11 @@ import {
 } from "@/components/PrashanthiAvatar";
 // The voice agent SDK is heavy: it loads only when someone taps Prashanthi.
 const SalesAgentWidget = lazy(() => import("@/components/SalesAgentWidget"));
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { getApplyPathForRoute } from "@/lib/applyLink";
 
 const FloatingActions = () => {
+  const { pathname } = useLocation();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -198,7 +200,7 @@ const FloatingActions = () => {
     >
       <div className="flex items-center justify-between gap-3 px-4 py-1.5">
         <Link
-          to="/apply/global-city-campus#apply-form"
+          to={getApplyPathForRoute(pathname)}
           className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline active:underline"
         >
           Apply Now

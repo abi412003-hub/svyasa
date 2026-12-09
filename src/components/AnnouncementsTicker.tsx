@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Bell, ArrowRight } from "lucide-react";
-import { getCategoryApplyPath } from "@/lib/applyLink";
+import { APPLY_URL, getCategoryApplyPath } from "@/lib/applyLink";
 
 // BCA and B.Tech are taught at Global City Campus. Built here without importing the
 // course catalogue, which would add it to the homepage's first download.
@@ -27,7 +27,7 @@ const announcements: Announcement[] = [
   },
   { title: "Hon'ble Prime Minister Shri Narendra Modi inaugurates the Golden Jubilee of Prashanti Kutiram", to: "/news-events", isNew: true },
   { title: "Find your programme in two minutes with the new Programme Finder", to: "/programme-finder", isNew: true },
-  { title: "Admissions open at Global City Campus and Prashanti Kutiram — apply online", to: "/admissions", isNew: false },
+  { title: "Admissions open at Global City Campus and Prashanti Kutiram — apply online", to: APPLY_URL, isNew: false },
   { title: "Golden Jubilee celebrations, 17–23 November: photo highlights", to: "/news-events#events", isNew: false },
   { title: "Watch the Prime Minister's address at the Golden Jubilee", to: "/news-events#watch-video", isNew: false },
   { title: "Fee Structure 2025-26 and mandatory disclosures", to: "/mandatory-disclosure", isNew: false },

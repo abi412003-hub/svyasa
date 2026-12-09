@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 // Sparkle particle
 const SparkleParticle = ({ delay }: { delay: number }) => (
@@ -190,7 +191,7 @@ const SocietyCTA = () => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <CTAButton
-              href="/apply/prashanti-campus#apply-form"
+              href={APPLY_URL}
               delay={0.3}
               variant="primary"
             >
@@ -198,7 +199,7 @@ const SocietyCTA = () => {
             </CTAButton>
 
             <CTAButton
-              href="/apply/global-city-campus#apply-form"
+              href={APPLY_URL}
               delay={0.4}
               variant="secondary"
             >

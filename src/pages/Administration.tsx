@@ -19,6 +19,7 @@ import {
   Building2, GraduationCap, Users, ShieldCheck, DollarSign
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 import OrgTree from "@/components/organogram/OrgTree";
 import Layout from "@/components/layout/Layout";
 import { FacultyProfileModal } from "@/components/faculty/FacultyProfileModal";
@@ -1282,7 +1283,7 @@ export default function Administration() {
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/admissions"
+              to={APPLY_URL}
               className="inline-flex items-center justify-center gap-2 bg-[hsl(var(--saffron))] text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-[hsl(var(--saffron-dark))] transition-colors"
             >
               Apply for Admissions →

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUp, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 const ContactCTA = () => {
   const scrollToTop = () => {
@@ -10,12 +11,12 @@ const ContactCTA = () => {
   const buttons = [
     {
       label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      href: APPLY_URL,
       primary: true,
     },
     {
       label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      href: APPLY_URL,
       primary: true,
     },
     {

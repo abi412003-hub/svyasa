@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
+import { getDivisionApplyPath } from "@/lib/applyLink";
 import { motion } from "framer-motion";
 import { ArrowLeft, Compass, FlaskConical, GraduationCap, Leaf, Orbit, ScrollText, Sparkles, Star } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -201,7 +202,7 @@ const SchoolPage = () => {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                to="/admissions"
+                to={getDivisionApplyPath(divisionSlug)}
                 className="px-6 py-3 bg-white text-foreground font-semibold rounded-xl hover:bg-white/90 transition-colors"
               >
                 Apply Now

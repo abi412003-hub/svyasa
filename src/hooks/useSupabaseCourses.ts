@@ -29,17 +29,21 @@ async function fetchCoursesBySlugs(slugs: string[]): Promise<Course[]> {
     .filter((c): c is Course => Boolean(c));
 }
 
+// Leftovers of enquiry forms copied from the old website along with the text
+// ("Get detailed information about…", "Fill this form", blank "__" fields, "Submit").
+const FORM_LEFTOVER = /^(get detailed information about\b.*|fill (in |out )?(this|the) form\.?|submit|[\s_\-–—.]*)$/i;
+export const isFormLeftover = (line: string) => FORM_LEFTOVER.test(line.trim());
+
 // Transform DB overview [{heading, body}] to string[]
-function mapOverview(raw: any): string[] {
+export function mapOverview(raw: any): string[] {
   if (!Array.isArray(raw)) return [];
-  // If already string[], return as-is
-  if (raw.length > 0 && typeof raw[0] === "string") return raw;
-  // If [{heading, body}], extract body text and split by newlines
-  return raw.flatMap((item: any) => {
+  // string[] as-is, or [{heading, body}] with the body split into paragraphs
+  const paragraphs: string[] = raw.flatMap((item: any) => {
     if (typeof item === "string") return [item];
     const body = item?.body || "";
-    return body.split("\n").filter((s: string) => s.trim());
+    return body.split("\n");
   });
+  return paragraphs.filter((s) => typeof s === "string" && !isFormLeftover(s));
 }
 
 // Transform DB fee to {registration, yearlyFees}

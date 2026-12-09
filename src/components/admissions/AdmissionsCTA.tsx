@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Phone, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 const AdmissionsCTA = () => {
   const buttons = [
     {
       label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      href: APPLY_URL,
       primary: true,
     },
     {
       label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      href: APPLY_URL,
       primary: true,
     },
     {

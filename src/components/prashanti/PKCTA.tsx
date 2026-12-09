@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { APPLY_URL } from "@/lib/applyLink";
 
 // Floating golden sparkle particles
 const SparkleParticles = () => {
@@ -71,12 +72,12 @@ const PKCTA = () => {
   const buttons = [
     {
       label: "Apply now for Prashanti Campus",
-      href: "/apply/prashanti-campus#apply-form",
+      href: APPLY_URL,
       external: false,
     },
     {
       label: "Apply now for S-VYASA Global City Campus",
-      href: "/apply/global-city-campus#apply-form",
+      href: APPLY_URL,
       external: false,
     },
     {

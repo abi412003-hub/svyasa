@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import Breadcrumb from "@/components/Breadcrumb";
 import { navItems, utilityLinks } from "@/config/navigation";
+import { APPLY_URL } from "@/lib/applyLink";
 import { useTx } from "@/i18n/LanguageProvider";
 
 type Item = { label: string; href: string };
@@ -38,8 +39,7 @@ const Sitemap = () => {
       items: [
         { label: "Admissions", href: "/admissions" },
         { label: "Intelligent Programme Finder", href: "/programme-finder" },
-        { label: "Apply – Global City Campus", href: "/apply/global-city-campus" },
-        { label: "Apply – Prashanti Kutiram", href: "/apply/prashanti-campus" },
+        { label: "Apply Now", href: APPLY_URL },
       ],
     },
     ...navItems.map((n) => ({ title: n.label, items: unique(n.href ? [{ label: n.label, href: n.href }, ...collect(n)] : collect(n)) })),
