@@ -15,6 +15,10 @@ import alliedBanner from "@/assets/program-cards/allied-sciences.jpg";
 import yogaBanner from "@/assets/program-cards/yoga-programmes.jpg";
 import btechBanner from "@/assets/program-cards/btech.jpg";
 import mbaBanner from "@/assets/program-cards/mba.jpg";
+import danceBanner from "@/assets/events/golden-jubilee-cultural-evening/02-nataraja-group-dance.jpg";
+import naturopathyBanner from "@/assets/course-images/yoga-naturopathy-01.jpg";
+import sportsBanner from "@/assets/course-images/bpt-cta.jpg";
+import pdcBanner from "@/assets/course-images/yoga-meditation-01.jpg";
 
 const PRASHANTI_APPLY = "https://applynow.svyasa.edu.in/application-form-ug-pg-2026";
 const DISTANCE_APPLY = "https://svyasa.iweb.online/";
@@ -185,7 +189,58 @@ const distanceFees = (
     "Fees are paid online through the university ERP only, after the admission confirmation email. Fees are non-refundable and non-transferable. Food & accommodation during contact programmes is charged separately (dormitory from ₹2,000 per week).",
 });
 
-const distanceEligibilityYIC = "Completion of the Yoga Instructor's Course (YIC) from S-VYASA / VYASA";
+// Ph.D fee structure 2026-27 (university-wide; as published on the S-VYASA Ph.D programme pages)
+const PHD_APPLY =
+  "https://svyasauniversity.dhi-edu.com/svyasa_svyasa/#/instructionPage;formName=pre_admission_registration;tenantId=svyasa_svyasa";
+const phdFee: Course["fee"] = {
+  registration: "₹3,000 Registration + ₹5,000 Processing (one-time)",
+  yearlyFees: [
+    { year: "1st Year", amount: "₹1,14,000" },
+    { year: "2nd Year", amount: "₹61,000" },
+    { year: "3rd Year", amount: "₹61,000" },
+  ],
+  fullTable: {
+    headers: ["Particulars (Indian Candidates, ₹)", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"],
+    rows: [
+      ["Registration Fee", "3,000", "NA", "NA", "NA", "NA", "NA"],
+      ["Processing Fee", "5,000", "NA", "NA", "NA", "NA", "NA"],
+      ["Tuition Fee", "46,000", "46,000", "26,000", "26,000", "26,000", "26,000"],
+      ["Internet & Other Amenities", "2,000", "NA", "2,000", "NA", "2,000", "NA"],
+      ["Sports & Cultural Events", "2,000", "NA", "2,000", "NA", "2,000", "NA"],
+      ["Library", "1,000", "NA", "1,000", "NA", "1,000", "NA"],
+      ["Caution Deposit", "5,000", "NA", "NA", "NA", "NA", "NA"],
+      ["General Maintenance", "2,000", "2,000", "2,000", "2,000", "2,000", "2,000"],
+      ["Semester Total", "66,000", "48,000", "33,000", "28,000", "33,000", "28,000"],
+      ["Grand Total (3 years)", "", "", "", "", "", "2,36,000"],
+    ],
+  },
+  foreignTable: {
+    headers: ["Particulars (Foreign Candidates, USD)", "Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6"],
+    rows: [
+      ["Registration Fee", "$42", "NA", "NA", "NA", "NA", "NA"],
+      ["Processing Fee", "$70", "NA", "NA", "NA", "NA", "NA"],
+      ["Tuition Fee", "$1,970", "$1,970", "$1,110", "$1,110", "$1,110", "$1,110"],
+      ["Internet & Other Amenities", "$28", "NA", "$28", "NA", "$28", "NA"],
+      ["Sports & Cultural Events", "$28", "NA", "$28", "NA", "$28", "NA"],
+      ["Library", "$14", "NA", "$14", "NA", "$14", "NA"],
+      ["Caution Deposit", "$70", "NA", "NA", "NA", "NA", "NA"],
+      ["General Maintenance", "$28", "$28", "$28", "$28", "$28", "$28"],
+      ["Semester Total", "$2,250", "$1,998", "$1,208", "$1,138", "$1,208", "$1,138"],
+      ["Grand Total (3 years)", "", "", "", "", "", "$8,940"],
+    ],
+  },
+  perks: "Fees as per the S-VYASA Ph.D fee structure 2026-27. Hostel and food are charged separately.",
+};
+
+const phdJourney = (researchFocus: string[]): Course["learningJourney"] => [
+  { semester: "Step 1", title: "Apply & Entrance", subjects: ["Online pre-admission registration with a tentative research synopsis", "S-VYASA Ph.D entrance test (online for international candidates)", "Interview — NET/JRF holders have a separate interview slot"] },
+  { semester: "Year 1", title: "Ph.D Coursework", subjects: ["Research Methodology", "Research & Publication Ethics", "Review of Literature in the discipline", "Yoga & Indian Knowledge Systems for researchers"] },
+  { semester: "Year 1–2", title: "Proposal & Field Work", subjects: ["Synopsis approval by the Doctoral Committee", ...researchFocus] },
+  { semester: "Year 2–3", title: "Research & Publication", subjects: ["Data collection and analysis", "Six-monthly progress reviews", "Publications in peer-reviewed journals and conference presentations"] },
+  { semester: "Year 3+", title: "Thesis & Viva", subjects: ["Pre-submission seminar", "Thesis submission (minimum 3, maximum 6 years)", "External evaluation and open viva-voce"] },
+];
+
+const distanceEligibilityYIC ="Completion of the Yoga Instructor's Course (YIC) from S-VYASA / VYASA";
 
 // --------------------------------------------
 // Courses
@@ -448,6 +503,258 @@ export const staticCourses: Course[] = [
     applyLink: "https://www.svyasa.edu.in/img/pdf/application.pdf",
     brochureLink: null,
     domainTheme: "research",
+  },
+
+  // ===================== Ph.D — PERFORMING ARTS =====================
+  {
+    slug: "phd-performing-arts",
+    title: "Ph.D in Performing Arts",
+    shortTitle: "Ph.D Performing Arts",
+    degree: "Doctor of Philosophy",
+    duration: "3–6 Years",
+    campus: "Sattva Global City Campus, Bengaluru",
+    campusType: "gcc",
+    category: "phd-programmes",
+    bannerImage: danceBanner,
+    hookLine: "Research the living traditions of Indian dance, music and theatre — and give them a place in the academy.",
+    overview: [
+      "The university has recently introduced a Ph.D programme in Performing Arts under the Division of Yoga and Humanities, opening new avenues for advanced research and in-depth exploration of the discipline and establishing Performing Arts as a serious academic field.",
+      "The programme is anchored in the School of Performing Arts — a space for the study and practice of dance, music, sculpture, painting, theatre and more. It builds advanced research skills in Indian dance and the allied arts, with emphasis on dance studies, aesthetics, pedagogy and interdisciplinary research, and links the arts to education, Indian Knowledge Systems (IKS), health and well-being, culture and community engagement.",
+      "Research scholars are guided by practising artist-scholars of the Division, including Dr. Karuna Vijayendra (Dean, Division of Yoga and Humanities) — a dance historian with over 28 years of research, whose documentary 'Ranga Vaibhoga' received a National Award — and Dr. Ramya C.R., a musician, dancer and researcher with 25+ years in Bharatanatya and Karnataka Sangita.",
+    ],
+    statCallout: { text: "Doctoral research in dance, music and the performing arts — with Yoga and Indian Knowledge Systems at its core.", source: "Division of Yoga and Humanities, S-VYASA" },
+    eligibility: {
+      primary: "Master's degree in Dance / Performing Arts, or post-graduation in any professional programme",
+      minMarks: "55% (50% for SC/ST/OBC-NCL/Differently-Abled)",
+      extras: [
+        "Master's degree in Dance (or an allied performing art) from a recognised university with 55% aggregate marks",
+        "OR post-graduation in any professional programme with 55% aggregate marks",
+        "5% relaxation (55% → 50%) for SC / ST / OBC (non-creamy layer) / Differently-Abled candidates",
+        "NET / JRF qualification is preferred",
+        "Admission through the S-VYASA Ph.D entrance test and interview; full-time programme",
+      ],
+      quizQuestions: [
+        { question: "Do you hold a Master's degree in Dance, Music, Theatre or another performing art (or a professional PG degree)?", yesIsCorrect: true },
+        { question: "Did you secure at least 55% (50% for reserved categories) in your Master's?", yesIsCorrect: true },
+        { question: "Are you ready to appear for the entrance test and interview?", yesIsCorrect: true },
+      ],
+    },
+    highlights: [
+      { number: "01", icon: "sparkles", title: "Indian Dance Traditions", description: "In-depth study of classical and folk forms, their aesthetics, history and contemporary practice." },
+      { number: "02", icon: "book-open", title: "Natya Shastra & Aesthetics", description: "Rasa, abhinaya and the textual tradition read alongside modern performance theory." },
+      { number: "03", icon: "lotus", title: "Yoga & IKS Integration", description: "Research that connects the performing arts with Yoga and Indian Knowledge Systems." },
+      { number: "04", icon: "history", title: "Reconstruction & Documentation", description: "Preserve and revive ancient and medieval forms through archival and field research." },
+      { number: "05", icon: "presentation", title: "Pedagogy of the Arts", description: "Develop evidence-based methods for teaching dance and music." },
+      { number: "06", icon: "heart-pulse", title: "Arts for Well-being", description: "Study dance and music as tools for health, therapy and community engagement." },
+    ],
+    careers: [
+      { icon: "graduation-cap", title: "Professor / Head of Department", description: "Teach and lead performing-arts departments in universities.", demand: "growing" },
+      { icon: "microscope", title: "Performing Arts Researcher", description: "Lead research in dance studies, musicology and theatre.", demand: "growing" },
+      { icon: "sparkles", title: "Choreographer & Artistic Director", description: "Create research-informed productions and repertoire.", demand: "medium" },
+      { icon: "building", title: "Cultural Institutions & Academies", description: "Curate, archive and lead programmes at akademis and museums.", demand: "medium" },
+      { icon: "heart", title: "Dance / Music Therapy", description: "Apply the arts in therapeutic and wellness settings.", demand: "growing" },
+      { icon: "pen-tool", title: "Author & Critic", description: "Publish books, papers and criticism on the performing arts.", demand: "medium" },
+    ],
+    learningJourney: phdJourney([
+      "Research areas: Bharatanatya and other classical forms, Karnataka Sangita, folk traditions such as Kolata, Nattuvanga, dance history and reconstruction, aesthetics, arts pedagogy, arts and well-being",
+    ]),
+    relatedPrograms: ["phd-yoga", "phd-english", "master-of-arts-yoga-darshanam"],
+    fee: phdFee,
+    applyLink: PHD_APPLY,
+    brochureLink: "https://www.svyasa.edu.in/img/pdf/exam-notification-gcc/PhD%20Admission%20Notification%20_2026-27.pdf",
+    domainTheme: "arts",
+  },
+
+  // ===================== Ph.D — NATUROPATHY =====================
+  {
+    slug: "phd-naturopathy",
+    title: "Ph.D in Naturopathy",
+    shortTitle: "Ph.D Naturopathy",
+    degree: "Doctor of Philosophy",
+    duration: "3–6 Years",
+    campus: PRASHANTI,
+    campusType: "prashanti",
+    category: "phd-programmes",
+    bannerImage: naturopathyBanner,
+    hookLine: "Build the scientific evidence for fasting, nutrition, hydrotherapy and nature-based healing.",
+    overview: [
+      "The Doctorate of Philosophy (Ph.D) in Naturopathy is a rigorous research programme offered through the School of Yoga & Naturopathic Medicine (SSYNM) at the Prashanti Kutiram campus. It develops advanced research skills in naturopathic medicine — fasting, nutrition, hydrotherapy, mud therapy and lifestyle medicine — within a holistic, nature-based framework.",
+      "Scholars investigate natural healing methods scientifically, build the evidence base for naturopathic principles, and blend traditional wisdom with modern science through interdisciplinary collaboration with yoga, physiology, nutrition and clinical research teams.",
+      "The programme prepares researchers, educators and leaders who can shape public health, health policy and preventive medicine. Research is supported by the Arogyadhama integrative health home and S-VYASA's research laboratories.",
+    ],
+    statCallout: { text: "Doctoral research in naturopathic medicine alongside S-VYASA's integrative yoga-therapy hospital, Arogyadhama.", source: "SSYNM, S-VYASA" },
+    eligibility: {
+      primary: "BNYS from a recognised university plus a Master's degree in any discipline",
+      minMarks: "55% (50% for SC/ST/OBC-NCL/Differently-Abled)",
+      extras: [
+        "Bachelor of Naturopathy & Yogic Sciences (BNYS) from any recognised university / institution",
+        "Master's degree in any discipline with a minimum of 55% marks",
+        "5% relaxation (55% → 50%) for SC / ST / OBC (non-creamy layer) / Differently-Abled candidates",
+        "Application with a tentative research synopsis; entrance test followed by an interview at Prashanti Kutiram",
+      ],
+      quizQuestions: [
+        { question: "Have you completed BNYS from a recognised university?", yesIsCorrect: true },
+        { question: "Do you hold a Master's degree with at least 55% (50% for reserved categories)?", yesIsCorrect: true },
+        { question: "Can you submit a tentative research synopsis with your application?", yesIsCorrect: true },
+      ],
+    },
+    highlights: [
+      { number: "01", icon: "utensils", title: "Fasting & Therapeutic Nutrition", description: "Clinical research on fasting protocols, diet therapy and nutritional medicine." },
+      { number: "02", icon: "wind", title: "Hydrotherapy & Mud Therapy", description: "Evidence for water, mud and other nature-based treatment modalities." },
+      { number: "03", icon: "leaf", title: "Lifestyle Medicine", description: "Prevention and reversal of lifestyle disorders through natural living." },
+      { number: "04", icon: "lotus", title: "Yoga–Naturopathy Integration", description: "Combine yoga therapy and naturopathy in integrative care models." },
+      { number: "05", icon: "hospital", title: "Clinical Research Setting", description: "Access to patients and data at the Arogyadhama health home." },
+      { number: "06", icon: "microscope", title: "Research Laboratories", description: "Physiology, biochemistry and neuroscience labs for objective outcome measures." },
+    ],
+    careers: [
+      { icon: "graduation-cap", title: "Professor in Naturopathy", description: "Teach in BNYS and allied colleges.", demand: "high" },
+      { icon: "microscope", title: "Clinical Researcher", description: "Lead trials in naturopathy and integrative medicine.", demand: "growing" },
+      { icon: "hospital", title: "Senior Naturopathy Consultant", description: "Head clinical services at wellness hospitals.", demand: "high" },
+      { icon: "shield-check", title: "Public Health & Policy", description: "Advise on AYUSH and preventive-health programmes.", demand: "growing" },
+      { icon: "building", title: "Wellness Centre Director", description: "Lead nature-cure and integrative health centres.", demand: "growing" },
+    ],
+    learningJourney: phdJourney([
+      "Research areas: therapeutic fasting, diet and nutrition, hydrotherapy, mud therapy, lifestyle medicine, yoga–naturopathy integration, preventive and public health",
+    ]),
+    relatedPrograms: ["bachelor-of-naturopathy-yogic-sciences", "phd-yoga", "doctor-of-medicine-yoga"],
+    fee: { ...phdFee, applicationFee: "₹1,000 (with the application form)" },
+    applyLink: PHD_APPLY,
+    brochureLink: "https://www.svyasabnys.com/phd-naturopathy",
+    domainTheme: "health",
+  },
+
+  // ===================== Ph.D — SPORTS =====================
+  {
+    slug: "phd-sports",
+    title: "Ph.D in Sports Sciences",
+    shortTitle: "Ph.D Sports",
+    degree: "Doctor of Philosophy",
+    duration: "3–6 Years",
+    campus: PRASHANTI,
+    campusType: "prashanti",
+    category: "phd-programmes",
+    bannerImage: sportsBanner,
+    hookLine: "Where sports science meets yoga — research that helps athletes perform better, recover faster and stay well.",
+    overview: [
+      "The Ph.D in Sports Sciences brings together exercise physiology, biomechanics, sports psychology and sports management with S-VYASA's five decades of yoga research. Scholars study how the body and mind perform under training and competition, and how yoga, breathing and relaxation techniques can enhance performance, prevent injury and speed recovery.",
+      "Research is interdisciplinary and draws on the university's physiotherapy, allied health, psychology and management schools, as well as its yoga research laboratories. Typical projects include yoga-based training for athletes, injury rehabilitation, mental skills and stress management in sport, fitness of school children and the elderly, and the management of sports organisations.",
+      "Graduates are prepared to lead sports-science departments, high-performance centres, sports-medicine and rehabilitation teams, and national fitness and wellness programmes.",
+    ],
+    statCallout: { text: "Yoga-based training, sports physiotherapy and sports psychology — researched together in one doctoral programme.", source: "S-VYASA" },
+    eligibility: {
+      primary: "Master's degree in Physical Education, Sports Science, Physiotherapy, Yoga, Psychology, Sports Management or an allied field",
+      minMarks: "55% (50% for SC/ST/OBC-NCL/Differently-Abled)",
+      extras: [
+        "M.P.Ed., M.Sc. Sports Science, MPT (Sports), M.Sc. Yoga, M.Sc. Psychology, MBA (Sports Management) or an equivalent Master's degree from a recognised university",
+        "Minimum 55% aggregate marks in the qualifying Master's degree",
+        "5% relaxation (55% → 50%) for SC / ST / OBC (non-creamy layer) / Differently-Abled candidates",
+        "NET / JRF qualification is preferred; admission through the Ph.D entrance test and interview",
+      ],
+      quizQuestions: [
+        { question: "Do you hold a Master's degree in physical education, sports science, physiotherapy, yoga, psychology or sports management?", yesIsCorrect: true },
+        { question: "Did you secure at least 55% (50% for reserved categories)?", yesIsCorrect: true },
+        { question: "Are you ready to appear for the entrance test and interview?", yesIsCorrect: true },
+      ],
+    },
+    highlights: [
+      { number: "01", icon: "activity", title: "Exercise Physiology", description: "Measure strength, endurance, recovery and adaptation to training." },
+      { number: "02", icon: "lotus", title: "Yoga for Athletes", description: "Asana, pranayama and relaxation protocols for performance and recovery." },
+      { number: "03", icon: "heart-pulse", title: "Sports Injury & Rehabilitation", description: "Prevention and rehabilitation research with the School of Physiotherapy." },
+      { number: "04", icon: "brain", title: "Sports Psychology", description: "Focus, anxiety, motivation and mental-skills training for competition." },
+      { number: "05", icon: "trophy", title: "Performance Analysis", description: "Biomechanics and data-driven analysis of technique and performance." },
+      { number: "06", icon: "briefcase", title: "Sports Management", description: "Governance, events and development of sport at every level." },
+    ],
+    careers: [
+      { icon: "graduation-cap", title: "Professor of Sports Science", description: "Teach in physical education and sports-science departments.", demand: "growing" },
+      { icon: "trophy", title: "High-Performance Scientist", description: "Support elite athletes and national teams.", demand: "growing" },
+      { icon: "heart-pulse", title: "Sports Rehabilitation Lead", description: "Lead injury prevention and rehab programmes.", demand: "high" },
+      { icon: "brain", title: "Sports Psychologist", description: "Mental conditioning for athletes and teams.", demand: "growing" },
+      { icon: "building", title: "Sports Administrator", description: "Lead academies, federations and fitness initiatives.", demand: "medium" },
+    ],
+    learningJourney: phdJourney([
+      "Research areas: yoga for sports performance, exercise physiology, biomechanics, sports injury and rehabilitation, sports psychology, fitness and health of school children, sports management",
+    ]),
+    relatedPrograms: ["bba-in-sports-management", "master-of-physiotherapy", "phd-yoga"],
+    fee: phdFee,
+    applyLink: PHD_APPLY,
+    brochureLink: null,
+    domainTheme: "health",
+  },
+
+  // ===================== SHORT-TERM — PDC =====================
+  {
+    slug: "personality-development-camp",
+    title: "Personality Development Camp (PDC) for Children",
+    shortTitle: "PDC",
+    degree: "Residential Summer Camp",
+    duration: "10 Days",
+    campus: PRASHANTI,
+    campusType: "prashanti",
+    category: "yoga-programmes",
+    bannerImage: pdcBanner,
+    hookLine: "Bring out the inherent potential of your child — physical, mental, emotional and intellectual — from an early age.",
+    overview: [
+      "The Personality Development Camp (PDC) is a 10-day residential summer camp for boys and girls aged 10 to 15, held in the serene atmosphere of 'Prashanti Kutiram', the S-VYASA campus at Jigani, Bengaluru. It is designed to bring out the inherent potentialities of children at the physical, mental, emotional and intellectual levels.",
+      "Each day blends yoga, pranayama and meditation with games, memory and concentration techniques, value-based stories, chanting, creative arts and group activities. Children learn discipline, self-confidence, teamwork and healthy habits in a caring, gurukula-style environment away from screens.",
+      "The camp runs in three batches every April during the summer vacation. Seats are limited, so parents are encouraged to register early.",
+    ],
+    statCallout: { text: "10 days · Boys & Girls aged 10–15 · 3 batches every April at Prashanti Kutiram.", source: "VYASA PDC brochure" },
+    eligibility: {
+      primary: "Boys and girls aged 10 to 15 years",
+      minMarks: null,
+      extras: [
+        "Open to boys and girls of 10–15 years",
+        "Residential camp — children stay on campus for the full 10 days",
+        "Children should be in good health; parents declare any medical conditions at registration",
+        "Limited seats in each batch; admission on a first-come basis",
+      ],
+      quizQuestions: [
+        { question: "Is your child between 10 and 15 years old?", yesIsCorrect: true },
+        { question: "Can your child stay on campus for the full 10-day camp?", yesIsCorrect: true },
+      ],
+    },
+    highlights: [
+      { number: "01", icon: "lotus", title: "Yoga & Pranayama", description: "Daily asana, breathing and relaxation practice suited to growing children." },
+      { number: "02", icon: "brain", title: "Memory & Concentration", description: "Techniques such as trataka and cyclic meditation to sharpen focus and recall." },
+      { number: "03", icon: "heart", title: "Values & Character", description: "Stories, discussions and role models that build values and emotional balance." },
+      { number: "04", icon: "users", title: "Teamwork & Games", description: "Outdoor games and group tasks that build cooperation and leadership." },
+      { number: "05", icon: "palette", title: "Creative Arts", description: "Chanting, singing, drawing, drama and cultural programmes." },
+      { number: "06", icon: "sun", title: "Healthy Daily Routine", description: "Early rising, sattvic food and a disciplined, screen-free day." },
+    ],
+    careers: [
+      { icon: "activity", title: "Physical Fitness", description: "Better flexibility, stamina and posture.", demand: "high" },
+      { icon: "brain", title: "Sharper Focus", description: "Improved concentration and memory for studies.", demand: "high" },
+      { icon: "heart", title: "Emotional Balance", description: "Calmer responses and better handling of stress.", demand: "high" },
+      { icon: "star", title: "Self-Confidence", description: "Speaking, performing and leading in a group.", demand: "high" },
+      { icon: "leaf", title: "Healthy Habits", description: "A daily routine children can continue at home.", demand: "high" },
+    ],
+    learningJourney: [
+      { semester: "Morning", title: "Rise & Practise", subjects: ["Early rising and prayer", "Yoga asanas, pranayama and chanting", "Healthy breakfast"] },
+      { semester: "Forenoon", title: "Learn & Explore", subjects: ["Memory and concentration sessions", "Value-based stories and discussions", "Campus nature walks"] },
+      { semester: "Afternoon", title: "Create & Play", subjects: ["Creative arts — drawing, crafts, music, drama", "Team games and group activities"] },
+      { semester: "Evening", title: "Reflect & Celebrate", subjects: ["Bhajans and relaxation / meditation", "Cultural programmes by the children", "Lights out early"] },
+      { semester: "Batches", title: "Every April", subjects: ["1st Batch: 1st – 10th April", "2nd Batch: 11th – 20th April", "3rd Batch: 21st – 30th April", "Dates are confirmed each year — call to check the current schedule"] },
+    ],
+    relatedPrograms: ["yoga-instructor-course", "self-management-excessive-tension", "ayurveda-lifestyle-management"],
+    fee: {
+      registration: "₹10,000 camp fee (per child, per batch)",
+      yearlyFees: [{ year: "Camp Fee", amount: "₹10,000" }],
+      fullTable: {
+        headers: ["Particulars", "Details"],
+        rows: [
+          ["Camp Fee", "₹10,000"],
+          ["Duration", "10 days, residential"],
+          ["Age Group", "Boys & Girls, 10–15 years"],
+          ["Batches", "1–10 April · 11–20 April · 21–30 April"],
+          ["Venue", "Prashanti Kutiram, Jigani, Bengaluru – 560 105"],
+          ["Contact", "080-2661 2669 · 97422 06004"],
+        ],
+      },
+      perks: "Residential camp at Prashanti Kutiram, Jigani. Limited seats — contact 080-2661 2669 / 97422 06004 to register.",
+    },
+    applyLink: "tel:+919742206004",
+    brochureLink: "https://www.svyasa.edu.in/img/pdf/yoga/Pdc.pdf",
+    domainTheme: "yoga",
   },
 
   // ===================== DISTANCE LEARNING (YOGA) =====================

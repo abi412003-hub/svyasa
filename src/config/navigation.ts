@@ -87,6 +87,16 @@ export const navItems: NavItem[] = [
         title: "Undergraduate",
         courseGroups: [
           {
+            parent: { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-therapy" },
+            specializations: [
+              { label: "Yoga & Vedic Therapy", href: "/courses/bsc-yoga-vedic-therapy" },
+              { label: "Yoga Therapy", href: "/courses/bsc-yoga-therapy" },
+            ],
+          },
+          {
+            parent: { label: "BNYS", href: "/courses/bachelor-of-naturopathy-yogic-sciences" },
+          },
+          {
             parent: { label: "B. TECH.", href: "/programs/btech" },
             specializations: [
               { label: "Computer Science and Engineering", href: "/courses/btech-computer-science-engineering" },
@@ -113,6 +123,8 @@ export const navItems: NavItem[] = [
             specializations: [
               { label: "Cybersecurity, Ethical Hacking & Digital Forensics", href: "/courses/bca-cybersecurity-ethical-hacking-digital-forensics" },
               { label: "Artificial Intelligence, Cloud Computing & DevOps", href: "/courses/bca-artificial-intelligence-cloud-computing-devops" },
+              { label: "Artificial Intelligence, Robotics & Internet of Things", href: "/courses/bca-artificial-intelligence-robotics-internet-of-things" },
+              { label: "Data Science, AI & Big Data Analytics", href: "/courses/bca-data-science-artificial-intelligence-big-data-analytics" },
             ],
           },
           {
@@ -132,16 +144,33 @@ export const navItems: NavItem[] = [
             parent: { label: "BOT - Bachelor of Occupational Therapy", href: "/courses/bachelor-of-occupational-therapy" },
           },
           {
-            parent: { label: "BPT - Prashanti Kutiram Campus", href: "/courses/bachelor-of-physiotherapy" },
+            parent: { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
           },
-        ],
-        links: [
-          { label: "View all Undergraduate programmes", href: "/programs/undergraduate" },
         ],
       },
       {
         title: "Postgraduate",
         courseGroups: [
+          {
+            parent: { label: "M.Sc. Yoga", href: "/courses/msc-yoga-therapy" },
+            specializations: [
+              { label: "Yoga Therapy", href: "/courses/msc-yoga-therapy" },
+              { label: "Yoga & Vedic Therapy", href: "/courses/msc-yoga-vedic-therapy" },
+            ],
+          },
+          {
+            parent: { label: "PG Diploma – Yoga Therapy", href: "/courses/pg-diploma-yoga-therapy" },
+            specializations: [
+              { label: "Yoga Therapy", href: "/courses/pg-diploma-yoga-therapy" },
+              { label: "Yoga for Doctors", href: "/courses/pg-diploma-yoga-for-doctors" },
+            ],
+          },
+          {
+            parent: { label: "M.A. Yoga Darshanam", href: "/courses/master-of-arts-yoga-darshanam" },
+          },
+          {
+            parent: { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
+          },
           {
             parent: { label: "MCA", href: "/programs/mca" },
             specializations: [
@@ -179,52 +208,31 @@ export const navItems: NavItem[] = [
             parent: { label: "MPT - Master of Physiotherapy", href: "/courses/master-of-physiotherapy" },
           },
         ],
+      },
+      {
+        title: "Ph.D Programmes",
         links: [
-          { label: "View all Postgraduate programmes", href: "/programs/postgraduate" },
+          { label: "Ph.D - Yoga", href: "/courses/phd-yoga" },
+          { label: "Ph.D - Computer Science", href: "/courses/phd-computer-science" },
+          { label: "Ph.D - Computer Science and Engineering", href: "/courses/phd-computer-science-engineering" },
+          { label: "Ph.D - Commerce and Management", href: "/courses/phd-commerce-management" },
+          { label: "Ph.D - Applied Sciences", href: "/courses/phd-applied-sciences" },
+          { label: "Ph.D - Allied and Healthcare Professions", href: "/courses/phd-allied-sciences" },
+          { label: "Ph.D - English", href: "/courses/phd-english" },
+          { label: "Ph.D - Performing Arts", href: "/courses/phd-performing-arts" },
+          { label: "Ph.D - Naturopathy", href: "/courses/phd-naturopathy" },
+          { label: "Ph.D - Sports", href: "/courses/phd-sports" },
         ],
       },
       {
-        title: "Yoga Programmes",
+        title: "Short-term Courses",
         courseGroups: [
           {
-            parent: { label: "Yoga Instructor Courses", href: "/courses/yoga-instructor-course" },
+            parent: { label: "Yoga Instructor Course (YIC)", href: "/courses/yoga-instructor-course" },
             specializations: [
               { label: "Yoga Instructor Course (YIC)", href: "/courses/yoga-instructor-course" },
               { label: "Non Residential YIC", href: "/courses/non-residential-yic" },
             ],
-          },
-          {
-            parent: { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-therapy" },
-            specializations: [
-              { label: "Yoga & Vedic Therapy", href: "/courses/bsc-yoga-vedic-therapy" },
-              { label: "Yoga Therapy", href: "/courses/bsc-yoga-therapy" },
-            ],
-          },
-          {
-            parent: { label: "M.Sc. Yoga", href: "/courses/msc-yoga-therapy" },
-            specializations: [
-              { label: "Yoga Therapy", href: "/courses/msc-yoga-therapy" },
-              { label: "Yoga & Vedic Therapy", href: "/courses/msc-yoga-vedic-therapy" },
-            ],
-          },
-          {
-            parent: { label: "PG Diploma", href: "/courses/pg-diploma-yoga-therapy" },
-            specializations: [
-              { label: "Yoga Therapy", href: "/courses/pg-diploma-yoga-therapy" },
-              { label: "Yoga for Doctors", href: "/courses/pg-diploma-yoga-for-doctors" },
-            ],
-          },
-          {
-            parent: { label: "M.A. Yoga Darshanam", href: "/courses/master-of-arts-yoga-darshanam" },
-          },
-          {
-            parent: { label: "BNYS", href: "/courses/bachelor-of-naturopathy-yogic-sciences" },
-          },
-          {
-            parent: { label: "MD Yoga", href: "/courses/doctor-of-medicine-yoga" },
-          },
-          {
-            parent: { label: "Ph.D - Yoga", href: "/courses/phd-yoga" },
           },
           {
             parent: { label: "SMET", href: "/courses/self-management-excessive-tension" },
@@ -233,50 +241,25 @@ export const navItems: NavItem[] = [
             parent: { label: "Ayurveda Lifestyle Management", href: "/courses/ayurveda-lifestyle-management" },
           },
           {
-            parent: { label: "Division Of Yoga and Humanities", href: "/courses/division-yoga-humanities" },
+            parent: { label: "PDC - Personality Development Camp", href: "/courses/personality-development-camp" },
           },
         ],
-        links: [
-          { label: "View all Yoga programmes", href: "/programs/yoga-programmes" },
-        ],
       },
       {
-        title: "Physiotherapy",
+        title: "CODE",
         links: [
-          { label: "Bachelor of Physiotherapy (BPT)", href: "/courses/bachelor-of-physiotherapy" },
-          { label: "Master of Physiotherapy (MPT)", href: "/courses/master-of-physiotherapy" },
-          { label: "View Physiotherapy programmes", href: "/programs/physiotherapy" },
-        ],
-      },
-      {
-        title: "Ph.D Programmes",
-        links: [
-          { label: "Ph.D - Computer Science", href: "/courses/phd-computer-science" },
-          { label: "Ph.D - Computer Science and Engineering", href: "/courses/phd-computer-science-engineering" },
-          { label: "Ph.D - Commerce and Management", href: "/courses/phd-commerce-management" },
-          { label: "Ph.D - Applied Sciences", href: "/courses/phd-applied-sciences" },
-          { label: "Ph.D - Allied and Healthcare Professions", href: "/courses/phd-allied-sciences" },
-          { label: "Ph.D - Yoga", href: "/courses/phd-yoga" },
-          { label: "Ph.D - English", href: "/courses/phd-english" },
-          { label: "View all Ph.D programmes", href: "/programs/phd-programmes" },
+          { label: "Yoga Instructor's Course (YIC)", href: "https://svyasadde.com/yic/", external: true },
+          { label: "B.Sc. Yoga", href: "https://svyasadde.com/bsc/", external: true },
+          { label: "M.Sc. Yoga", href: "https://svyasadde.com/msc/", external: true },
+          { label: "Diploma in Yoga Therapy (DYT)", href: "https://svyasadde.com/dyt/", external: true },
+          { label: "PG Diploma in Yoga Therapy (PGDYT)", href: "https://svyasadde.com/pgdyt/", external: true },
+          { label: "PG Diploma in Yoga Therapy for Doctors (PGDYT-D)", href: "https://svyasadde.com/pgdytd/", external: true },
         ],
       },
       {
         title: "D.Sc., D.Litt",
         links: [
           { label: "D.Sc., D.Litt", href: "/courses/dsc-dlitt" },
-        ],
-      },
-      {
-        title: "Distance Learning (Yoga)",
-        links: [
-          { label: "All Distance Learning programmes", href: "/programs/distance-learning" },
-          { label: "Yoga Instructor's Course (YIC)", href: "/courses/yic-distance" },
-          { label: "B.Sc. Yoga", href: "/courses/bsc-yoga-distance" },
-          { label: "M.Sc. Yoga", href: "/courses/msc-yoga-distance" },
-          { label: "Diploma in Yoga Therapy (DYT)", href: "/courses/dyt-distance" },
-          { label: "PG Diploma in Yoga Therapy (PGDYT)", href: "/courses/pgdyt-distance" },
-          { label: "PG Diploma in Yoga Therapy for Doctors (PGDYT-D)", href: "/courses/pgdytd-distance" },
         ],
       },
     ],

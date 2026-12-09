@@ -406,7 +406,7 @@ const MegaMenuDropdown = ({
 
           <div className="container mx-auto px-4 py-6">
             {hasColumns ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 max-h-[75vh] overflow-y-auto">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 max-h-[75vh] overflow-y-auto">
                 {item.columns!.map((column, colIndex) => (
                   <motion.div
                     key={column.title}

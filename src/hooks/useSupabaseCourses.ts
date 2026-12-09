@@ -365,8 +365,21 @@ export function useCategoryForCourse(courseSlug: string | undefined, courseCateg
         return;
       }
 
-      // Fallback: find any category matching the course's category field
+      // Fallback: the category named by the course's category field, else one of the same level
       if (courseCategorySlug) {
+        const { data: exact } = await supabase
+          .from("categories")
+          .select("*")
+          .eq("is_published", true)
+          .eq("slug", courseCategorySlug)
+          .maybeSingle();
+
+        if (exact) {
+          setCategory(mapCategoryRow(exact));
+          setIsLoading(false);
+          return;
+        }
+
         const { data: byCat } = await supabase
           .from("categories")
           .select("*")
@@ -418,7 +431,11 @@ export function useCoursesByCategory(categorySlug: string | undefined) {
         .eq("is_published", true);
 
       if (direct && direct.length > 0) {
-        setCourses(withStaticOverrides(direct.map(mapCourseRow)));
+        // Add static courses filed under this DB category (e.g. the newer Ph.D pages)
+        const dbCourses = withStaticOverrides(direct.map(mapCourseRow));
+        const dbSlugs = new Set(dbCourses.map((c) => c.slug));
+        const extra = staticCourses.filter((c) => c.category === categorySlug && !dbSlugs.has(c.slug));
+        setCourses([...dbCourses, ...extra]);
         setIsLoading(false);
         return;
       }
@@ -437,7 +454,10 @@ export function useCoursesByCategory(categorySlug: string | undefined) {
           .in("slug", cat.program_slugs as string[])
           .eq("is_published", true);
         if (error) console.error("Courses by category slugs error:", error);
-        setCourses(withStaticOverrides((bySlug || []).map(mapCourseRow)));
+        const dbCourses = withStaticOverrides((bySlug || []).map(mapCourseRow));
+        const dbSlugs = new Set(dbCourses.map((c) => c.slug));
+        const extra = staticCourses.filter((c) => c.category === categorySlug && !dbSlugs.has(c.slug));
+        setCourses([...dbCourses, ...extra]);
       } else {
         setCourses([]);
       }
