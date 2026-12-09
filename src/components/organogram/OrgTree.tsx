@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
@@ -18,13 +19,14 @@ import {
 // drawn as a tree the way the PDF draws it. An item with `href` links to its page on this site;
 // one without is shown as plain text.
 
-type OrgItem = { name: string; href?: string; children?: OrgItem[] };
-type Theme = "orange" | "blue";
+type PaletteName = "orange" | "blue" | "red" | "gray" | "forest" | "olive" | "purple" | "indigo";
+/** `palette` gives one box (and its children) its own colors, drawn as a filled box. */
+type OrgItem = { name: string; href?: string; palette?: PaletteName; children?: OrgItem[] };
 type OrgUnit = {
   name: string;
   href?: string;
   icon: LucideIcon;
-  theme: Theme;
+  theme: PaletteName;
   /** "chain": boxes stacked under each other with stems (as in the PDF's division columns);
    *  "rail": boxes hanging off one side line (as in the PDF's Centres bus). */
   layout: "chain" | "rail";
@@ -40,7 +42,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga Spirituality",
     href: "/divisions/yoga-spirituality",
     icon: Heart,
-    theme: "orange",
+    theme: "red",
     layout: "chain",
     items: [
       { name: "School of Yogic Sciences (SYS)", href: school("yoga-spirituality", "school-of-yogic-sciences") },
@@ -68,7 +70,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga & Physical Sciences",
     href: "/divisions/yoga-physical-sciences",
     icon: Monitor,
-    theme: "orange",
+    theme: "gray",
     layout: "chain",
     items: [
       { name: "School of Computer Sciences & Applications (CSA)", href: school("yoga-physical-sciences", "school-of-computer-sciences") },
@@ -89,7 +91,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga & Management Studies",
     href: "/divisions/yoga-management-studies",
     icon: Briefcase,
-    theme: "orange",
+    theme: "forest",
     layout: "chain",
     items: [{ name: "School of Management and Commerce (SoMC)", href: school("yoga-management-studies", "school-of-commerce-and-management") }],
     common: { name: "Department – Science & Humanities (S&H)", note: "Common department serving all Schools" },
@@ -111,9 +113,10 @@ export const orgUnits: OrgUnit[] = [
       {
         name: "ANVESANA – Advanced Research Laboratories",
         href: "/research/carim",
+        palette: "indigo",
         children: [{ name: "Centre for Advanced Research in Integrative Medicine" }],
       },
-      { name: "CODE – Center for Online and Distance Education", href: "/divisions/code" },
+      { name: "CODE – Center for Online and Distance Education", href: "/divisions/code", palette: "purple" },
       { name: "Centre for Doctoral Studies", href: "/programs/phd-programmes" },
       { name: "Centre for Short Term Courses" },
     ],
@@ -123,28 +126,79 @@ export const orgUnits: OrgUnit[] = [
     icon: HeartPulse,
     theme: "blue",
     layout: "chain",
-    items: [{ name: "Arogyadhama Health Home" }],
+    items: [{ name: "Arogyadhama Health Home", palette: "olive" }],
   },
 ];
 
-const THEMES = {
+/**
+ * Colors per unit, from the S-VYASA palette images (a tab on a darker underline bar).
+ * from → to: header gradient; bar: underline and strong accents; line: connectors;
+ * soft: resting border of child boxes; glow: hover shadow.
+ * Applied as CSS variables so nested boxes can override their column's colors.
+ */
+type Palette = { from: string; to: string; bar: string; strong: string; line: string; soft: string; glow: string };
+
+const hex = (from: string, to: string, bar: string): Palette => ({
+  from,
+  to,
+  bar,
+  strong: bar,
+  line: to,
+  soft: `${to}59`,
+  glow: `${to}40`,
+});
+
+const PALETTES: Record<PaletteName, Palette> = {
   orange: {
-    header: "from-primary to-accent",
-    glow: "hover:shadow-primary/25",
-    line: "bg-primary/60",
-    border: "border-primary/30 hover:border-primary",
-    text: "group-hover:text-primary",
-    deptBorder: "border-accent/40 hover:border-accent",
+    from: "hsl(var(--primary))",
+    to: "hsl(var(--accent))",
+    bar: "hsl(25 84% 28%)",
+    strong: "hsl(var(--primary))",
+    line: "hsl(var(--primary) / 0.6)",
+    soft: "hsl(var(--primary) / 0.3)",
+    glow: "hsl(var(--primary) / 0.25)",
   },
   blue: {
-    header: "from-blue-700 to-blue-500",
-    glow: "hover:shadow-blue-500/25",
-    line: "bg-blue-400",
-    border: "border-blue-200 hover:border-blue-500",
-    text: "group-hover:text-blue-600",
-    deptBorder: "border-blue-200 hover:border-blue-400",
+    from: "#1d4ed8",
+    to: "#3b82f6",
+    bar: "#1e3a8a",
+    strong: "#2563eb",
+    line: "#60a5fa",
+    soft: "#bfdbfe",
+    glow: "#3b82f640",
   },
-} as const;
+  red: hex("#940000", "#b72828", "#940000"), // Yoga, Spirituality & IKS
+  gray: hex("#4a4a4a", "#a0a0a0", "#4a4a4a"), // Physical Sciences, Engineering, AI & Robotics
+  forest: hex("#1a4502", "#508035", "#1a4502"), // Management Studies
+  olive: hex("#375b03", "#4a7a00", "#375b03"), // Arogyadhama
+  purple: hex("#622c84", "#9b5ec3", "#622c84"), // CODE
+  indigo: hex("#200052", "#41207a", "#200052"), // Anveshana – Research & Innovation
+};
+
+const paletteVars = (name: PaletteName) => {
+  const p = PALETTES[name];
+  return {
+    "--org-from": p.from,
+    "--org-to": p.to,
+    "--org-bar": p.bar,
+    "--org-strong": p.strong,
+    "--org-line": p.line,
+    "--org-soft": p.soft,
+    "--org-glow": p.glow,
+  } as CSSProperties;
+};
+
+const FILL: CSSProperties = {
+  backgroundImage: "linear-gradient(135deg, var(--org-from), var(--org-to))",
+  borderBottom: "4px solid var(--org-bar)",
+};
+
+const C = {
+  line: "bg-[color:var(--org-line)]",
+  border: "border-[color:var(--org-soft)] hover:border-[color:var(--org-strong)]",
+  text: "group-hover:text-[color:var(--org-strong)]",
+  glow: "hover:shadow-[color:var(--org-glow)]",
+};
 
 const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -172,28 +226,28 @@ function useAnim() {
   return { still, box, line };
 }
 
-function Stem({ theme, delay, className = "h-5" }: { theme: Theme; delay: number; className?: string }) {
+function Stem({ delay, className = "h-5" }: { delay: number; className?: string }) {
   const { line } = useAnim();
-  return <motion.span aria-hidden className={`block mx-auto w-[2px] origin-top ${THEMES[theme].line} ${className}`} {...line(delay, "y")} />;
+  return <motion.span aria-hidden className={`block mx-auto w-[2px] origin-top ${C.line} ${className}`} {...line(delay, "y")} />;
 }
 
-/** One box on the chart. Links get an arrow that shows on hover. */
-function ItemBox({ item, theme, delay, size = "school", align = "center" }: {
+/** One box on the chart. Links get an arrow that shows on hover. A box with its own palette is drawn filled. */
+function ItemBox({ item, delay, size = "school", align = "center" }: {
   item: OrgItem;
-  theme: Theme;
   delay: number;
   size?: "school" | "dept";
   align?: "center" | "left";
 }) {
-  const t = THEMES[theme];
   const { still, box } = useAnim();
-  const base =
-    size === "school"
-      ? `px-3 py-2.5 text-[13px] font-medium text-foreground/85 bg-card border-2 ${t.border}`
-      : `px-2.5 py-1.5 text-xs text-muted-foreground bg-muted/40 border ${t.deptBorder}`;
+  const filled = !!item.palette;
+  const base = filled
+    ? "px-3 py-2.5 text-[13px] font-semibold text-white"
+    : size === "school"
+      ? `px-3 py-2.5 text-[13px] font-medium text-foreground/85 bg-card border-2 ${C.border}`
+      : `px-2.5 py-1.5 text-xs text-muted-foreground bg-muted/40 border ${C.border}`;
   const body = (
     <span className={`flex items-start gap-1.5 ${align === "center" ? "justify-center text-center" : "text-left"}`}>
-      <span className={`leading-snug transition-colors ${t.text}`}>{item.name}</span>
+      <span className={`leading-snug transition-colors ${filled ? "" : C.text}`}>{item.name}</span>
       {item.href && (
         <ArrowUpRight aria-hidden className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
       )}
@@ -204,7 +258,8 @@ function ItemBox({ item, theme, delay, size = "school", align = "center" }: {
       data-testid="org-box"
       {...box(delay)}
       whileHover={still ? undefined : { y: -3, scale: 1.02 }}
-      className={`group relative rounded-lg shadow-sm hover:shadow-lg ${t.glow} transition-[box-shadow,border-color] duration-300 ${base}`}
+      style={filled ? FILL : undefined}
+      className={`group relative rounded-lg shadow-sm hover:shadow-lg ${C.glow} transition-[box-shadow,border-color] duration-300 ${base}`}
     >
       {item.href ? (
         <Link to={item.href} className="block">
@@ -218,14 +273,12 @@ function ItemBox({ item, theme, delay, size = "school", align = "center" }: {
 }
 
 /** Boxes hanging off one side line: ├ box / └ box. */
-function Rail({ items, theme, delay, size, depth = 0 }: {
+function Rail({ items, delay, size, depth = 0 }: {
   items: OrgItem[];
-  theme: Theme;
   delay: number;
   size: "school" | "dept";
   depth?: number;
 }) {
-  const t = THEMES[theme];
   const { line } = useAnim();
   // The tick sits level with the first text line of each box.
   const tick = size === "school" ? "1.65rem" : "1.2rem";
@@ -234,22 +287,26 @@ function Rail({ items, theme, delay, size, depth = 0 }: {
       {items.map((item, i) => {
         const last = i === items.length - 1;
         const d = delay + i * 0.08;
+        // An item with its own palette colors its tick, its box and its children; the trunk keeps the column color.
+        const own = item.palette ? paletteVars(item.palette) : undefined;
         return (
           <div key={item.name} className="relative pl-5 pt-2.5">
             <motion.span
               aria-hidden
-              className={`absolute left-0 top-0 w-[2px] origin-top ${t.line}`}
+              className={`absolute left-0 top-0 w-[2px] origin-top ${C.line}`}
               style={{ height: last ? tick : "100%" }}
               {...line(d, "y")}
             />
             <motion.span
               aria-hidden
-              className={`absolute left-0 w-5 h-[2px] origin-left ${t.line}`}
-              style={{ top: tick }}
+              className={`absolute left-0 w-5 h-[2px] origin-left ${C.line}`}
+              style={{ top: tick, ...own }}
               {...line(d + 0.1, "x")}
             />
-            <ItemBox item={item} theme={theme} delay={d + 0.15} size={size} align="left" />
-            {item.children && <Rail items={item.children} theme={theme} delay={d + 0.25} size="dept" depth={depth + 1} />}
+            <div style={own}>
+              <ItemBox item={item} delay={d + 0.15} size={size} align="left" />
+              {item.children && <Rail items={item.children} delay={d + 0.25} size="dept" depth={depth + 1} />}
+            </div>
           </div>
         );
       })}
@@ -259,15 +316,14 @@ function Rail({ items, theme, delay, size, depth = 0 }: {
 
 /** A level-1 box: division, Centres & Specialized Units, or VASHI. */
 function UnitHeader({ unit, delay }: { unit: OrgUnit; delay: number }) {
-  const t = THEMES[unit.theme];
   const { still, box } = useAnim();
   const Icon = unit.icon;
   const inner = (
-    <div className={`flex items-center gap-2.5 bg-gradient-to-br ${t.header} px-3.5 py-3.5 min-h-[76px]`}>
+    <div className="flex items-center gap-2.5 px-3.5 py-3.5 min-h-[76px]" style={FILL}>
       <span className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110">
         <Icon className="w-[18px] h-[18px] text-white" />
       </span>
-      <h3 className="font-heading text-[13px] xl:text-sm font-semibold text-white leading-tight">{unit.name}</h3>
+      <h3 className="font-heading text-[13px] xl:text-sm font-semibold text-white leading-tight [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">{unit.name}</h3>
     </div>
   );
   return (
@@ -275,7 +331,7 @@ function UnitHeader({ unit, delay }: { unit: OrgUnit; delay: number }) {
       data-testid="org-unit"
       {...box(delay)}
       whileHover={still ? undefined : { y: -4 }}
-      className={`group relative rounded-xl overflow-hidden shadow-md hover:shadow-xl ${t.glow} transition-shadow duration-300`}
+      className={`group relative rounded-xl overflow-hidden shadow-md hover:shadow-xl ${C.glow} transition-shadow duration-300`}
     >
       {/* light sweep on hover */}
       <span
@@ -297,22 +353,24 @@ function UnitColumn({ unit, index }: { unit: OrgUnit; index: number }) {
   const base = 0.35 + index * 0.08;
   const childBase = base + 0.35;
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" style={paletteVars(unit.theme)}>
       {/* drop from the bus — desktop tree only */}
       <div className="hidden lg:block">
-        <Stem theme={unit.theme} delay={base - 0.1} className="h-6" />
+        <Stem delay={base - 0.1} className="h-6" />
       </div>
       <UnitHeader unit={unit} delay={base} />
       {unit.layout === "rail" ? (
-        <Rail items={unit.items} theme={unit.theme} delay={childBase} size="school" />
+        <Rail items={unit.items} delay={childBase} size="school" />
       ) : (
         unit.items.map((item, i) => {
           const d = childBase + i * 0.12;
           return (
             <div key={item.name}>
-              <Stem theme={unit.theme} delay={d} />
-              <ItemBox item={item} theme={unit.theme} delay={d + 0.08} />
-              {item.children && <Rail items={item.children} theme={unit.theme} delay={d + 0.2} size="dept" />}
+              <Stem delay={d} />
+              <div style={item.palette ? paletteVars(item.palette) : undefined}>
+                <ItemBox item={item} delay={d + 0.08} />
+                {item.children && <Rail items={item.children} delay={d + 0.2} size="dept" />}
+              </div>
             </div>
           );
         })
@@ -375,11 +433,11 @@ export default function OrgTree({ compact = false }: { compact?: boolean }) {
   const { line } = useAnim();
   return (
     <div className="overflow-x-auto pb-4 -mx-2 px-2">
-      <div data-testid="org-tree" className={compact ? "lg:min-w-[1100px]" : "lg:min-w-[1240px]"}>
+      <div data-testid="org-tree" className={compact ? "lg:min-w-[1100px]" : "lg:min-w-[1240px]"} style={paletteVars("orange")}>
         <Root pulse={!compact} />
         {/* root stem + bus: desktop tree only */}
         <div className="hidden lg:block">
-          <Stem theme="orange" delay={0.2} className="h-8" />
+          <Stem delay={0.2} className="h-8" />
           <div className="relative grid grid-cols-7 gap-4">
             <motion.span
               aria-hidden
