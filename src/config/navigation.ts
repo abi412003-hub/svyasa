@@ -248,12 +248,12 @@ export const navItems: NavItem[] = [
       {
         title: "CODE",
         links: [
-          { label: "Yoga Instructor's Course (YIC)", href: "https://svyasadde.com/yic/", external: true },
           { label: "B.Sc. Yoga", href: "https://svyasadde.com/bsc/", external: true },
           { label: "M.Sc. Yoga", href: "https://svyasadde.com/msc/", external: true },
           { label: "Diploma in Yoga Therapy (DYT)", href: "https://svyasadde.com/dyt/", external: true },
           { label: "PG Diploma in Yoga Therapy (PGDYT)", href: "https://svyasadde.com/pgdyt/", external: true },
           { label: "PG Diploma in Yoga Therapy for Doctors (PGDYT-D)", href: "https://svyasadde.com/pgdytd/", external: true },
+          { label: "Yoga Instructor's Course (YIC)", href: "https://svyasadde.com/yic/", external: true },
         ],
       },
       {

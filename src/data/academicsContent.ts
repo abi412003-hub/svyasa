@@ -435,7 +435,7 @@ export const staticCourses: Course[] = [
     title: "Doctor of Science (D.Sc.) / Doctor of Letters (D.Litt.)",
     shortTitle: "D.Sc., D.Litt.",
     degree: "D.Sc. / D.Litt. (by Thesis)",
-    duration: "2 Years",
+    duration: "5 Years after Ph.D.",
     campus: PRASHANTI,
     campusType: "prashanti",
     category: "dsc-dlitt",

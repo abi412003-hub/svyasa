@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import svyasaLogo from "@/assets/svyasa-logo.svg";
 import { navItems, utilityLinks, NavItem, NavColumn, CourseGroup, NavLink, Division, DivisionSchool } from "@/config/navigation";
 import SearchOverlay from "./SearchOverlay";
-import { useHoverIntent } from "@/hooks/useHoverIntent";
+import { NAV_ROOT_ATTR, useHoverIntent } from "@/hooks/useHoverIntent";
 import { useT, useTx } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 
@@ -113,30 +113,24 @@ const DivisionsMegaMenu = ({
 }) => {
   const [activeDivision, setActiveDivision] = useState<string | null>(null);
   const [activeSchool, setActiveSchool] = useState<string | null>(null);
-  const divisionTimeout = useRef<NodeJS.Timeout | null>(null);
-  const schoolTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const handleDivisionEnter = (name: string) => {
-    if (divisionTimeout.current) clearTimeout(divisionTimeout.current);
     setActiveDivision(name);
     setActiveSchool(null);
   };
-  const handleDivisionLeave = () => {
-    divisionTimeout.current = setTimeout(() => {
-      setActiveDivision(null);
-      setActiveSchool(null);
-    }, 120);
-  };
+  // Leaving a row keeps its flyout open (it is replaced when another row is entered),
+  // so the panel does not collapse when the pointer moves out of it.
   const handleSchoolEnter = (name: string) => {
-    if (schoolTimeout.current) clearTimeout(schoolTimeout.current);
-    if (divisionTimeout.current) clearTimeout(divisionTimeout.current);
     setActiveSchool(name);
   };
-  const handleSchoolLeave = () => {
-    schoolTimeout.current = setTimeout(() => {
+
+  // Start fresh each time the menu opens.
+  useEffect(() => {
+    if (!isOpen) {
+      setActiveDivision(null);
       setActiveSchool(null);
-    }, 120);
-  };
+    }
+  }, [isOpen]);
 
   const currentDivision = divisions.find((d) => d.name === activeDivision);
   const currentSchool = currentDivision?.schools?.find((s) => s.name === activeSchool);
@@ -168,7 +162,6 @@ const DivisionsMegaMenu = ({
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.03 }}
                       onMouseEnter={() => handleDivisionEnter(div.name)}
-                      onMouseLeave={handleDivisionLeave}
                       className={`group flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-all duration-200 ${
                         activeDivision === div.name
                           ? "bg-primary/10 text-primary"
@@ -201,10 +194,6 @@ const DivisionsMegaMenu = ({
                     exit={{ opacity: 0, x: 10 }}
                     transition={{ duration: 0.2 }}
                     className="w-[260px] flex-shrink-0 border-r border-border/30 px-4"
-                    onMouseEnter={() => {
-                      if (divisionTimeout.current) clearTimeout(divisionTimeout.current);
-                    }}
-                    onMouseLeave={handleDivisionLeave}
                   >
                     {currentDivision.schools ? (
                       <>
@@ -216,7 +205,6 @@ const DivisionsMegaMenu = ({
                             <div
                               key={school.name}
                               onMouseEnter={() => handleSchoolEnter(school.name)}
-                              onMouseLeave={handleSchoolLeave}
                               className={`group flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-all duration-200 ${
                                 activeSchool === school.name
                                   ? "bg-primary/10 text-primary"
@@ -292,11 +280,6 @@ const DivisionsMegaMenu = ({
                     exit={{ opacity: 0, x: 10 }}
                     transition={{ duration: 0.2 }}
                     className="flex-1 px-4"
-                    onMouseEnter={() => {
-                      if (schoolTimeout.current) clearTimeout(schoolTimeout.current);
-                      if (divisionTimeout.current) clearTimeout(divisionTimeout.current);
-                    }}
-                    onMouseLeave={handleSchoolLeave}
                   >
                     <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-3">
                       Programmes
@@ -794,6 +777,7 @@ const MegaMenuHeader = () => {
 
       <motion.header
         ref={headerRef}
+        {...{ [NAV_ROOT_ATTR]: "" }}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-card/95 backdrop-blur-lg shadow-medium py-2"

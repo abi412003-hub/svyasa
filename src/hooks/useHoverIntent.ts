@@ -6,14 +6,22 @@ type Point = { x: number; y: number };
 /** How long after the last scroll event hover is ignored. */
 const SCROLL_QUIET_MS = 200;
 
+/** Marks the element (the header) a click must land outside of to close a pinned menu. */
+export const NAV_ROOT_ATTR = "data-nav-root";
+
 /**
  * Hover-intent for navigation dropdowns.
  *
- * Menus open only when a real mouse pointer is moved onto a trigger. When the
- * page scrolls under a resting cursor, browsers fire enter events as the
- * (sticky) header slides beneath it — those are ignored until the pointer has
- * genuinely moved, and any open menu closes as soon as scrolling starts.
- * Touch and keyboard users open menus with a tap/click via `toggle`.
+ * Hovering a trigger previews its menu, which closes again when the pointer
+ * leaves. Clicking a trigger pins the menu open (as on manipal.edu): it then
+ * stays open when the pointer leaves or the page scrolls, and closes only on
+ * a click outside the nav root, Escape, a second click on the same trigger,
+ * a link click (`close`) or a click on another trigger (which pins that one).
+ *
+ * Menus open on hover only when a real mouse pointer is moved onto a trigger.
+ * When the page scrolls under a resting cursor, browsers fire enter events as
+ * the (sticky) header slides beneath it — those are ignored until the pointer
+ * has genuinely moved. Touch and keyboard users open menus via `toggle`.
  */
 export function useHoverIntent(
   activeKey: string | null,
@@ -23,6 +31,7 @@ export function useHoverIntent(
   const openTimer = useRef<ReturnType<typeof setTimeout>>();
   const closeTimer = useRef<ReturnType<typeof setTimeout>>();
   const pendingKey = useRef<string | null>(null);
+  const pinned = useRef(false);
   const lastScrollAt = useRef(0);
   const needsMove = useRef(false);
   const anchor = useRef<Point | null>(null);
@@ -34,11 +43,20 @@ export function useHoverIntent(
   const setRef = useRef(setActiveKey);
   setRef.current = setActiveKey;
 
+  // A menu closed from outside (e.g. on route change) is no longer pinned.
+  if (activeKey === null) pinned.current = false;
+
   const clearTimers = useCallback(() => {
     clearTimeout(openTimer.current);
     clearTimeout(closeTimer.current);
     pendingKey.current = null;
   }, []);
+
+  const close = useCallback(() => {
+    clearTimers();
+    pinned.current = false;
+    setRef.current(null);
+  }, [clearTimers]);
 
   /** Returns true once the pointer has really moved since the last scroll. */
   const registerMove = useCallback((p: Point) => {
@@ -65,6 +83,7 @@ export function useHoverIntent(
       lastScrollAt.current = Date.now();
       needsMove.current = true;
       anchor.current = lastPointer.current;
+      if (pinned.current) return;
       clearTimers();
       if (activeRef.current !== null) setRef.current(null);
     };
@@ -77,11 +96,33 @@ export function useHoverIntent(
     };
   }, [clearTimers, registerMove]);
 
+  // While a menu is open: a click outside the nav or Escape closes it.
+  const isOpen = activeKey !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (target && typeof target.closest === "function" && target.closest(`[${NAV_ROOT_ATTR}]`)) return;
+      close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, close]);
+
   const requestOpen = useCallback(
     (key: string, e: ReactPointerEvent) => {
       lastPointerType.current = e.pointerType;
       if (e.pointerType !== "mouse") return;
       clearTimeout(closeTimer.current);
+      // A pinned menu is switched only by a click.
+      if (pinned.current) return;
       if (Date.now() - lastScrollAt.current < SCROLL_QUIET_MS) return;
       if (!registerMove({ x: e.clientX, y: e.clientY })) return;
       if (activeRef.current === key || pendingKey.current === key) return;
@@ -103,6 +144,7 @@ export function useHoverIntent(
       clearTimeout(openTimer.current);
       pendingKey.current = null;
       clearTimeout(closeTimer.current);
+      if (pinned.current) return;
       closeTimer.current = setTimeout(() => setRef.current(null), closeDelay);
     },
     [closeDelay],
@@ -113,20 +155,23 @@ export function useHoverIntent(
     clearTimeout(closeTimer.current);
   }, []);
 
-  /** Click / tap on a trigger: touch and keyboard toggle; mouse just ensures it is open. */
+  /**
+   * Click / tap on a trigger. A click pins its menu open; a click on the menu
+   * that is already pinned closes it. A mouse click on a menu that hover has
+   * just opened pins it rather than closing it.
+   */
   const toggle = useCallback(
     (key: string) => {
       clearTimers();
-      if (lastPointerType.current === "mouse" && activeRef.current === key) return;
-      setRef.current(activeRef.current === key ? null : key);
+      if (activeRef.current === key && pinned.current) {
+        close();
+        return;
+      }
+      pinned.current = true;
+      setRef.current(key);
     },
-    [clearTimers],
+    [clearTimers, close],
   );
-
-  const close = useCallback(() => {
-    clearTimers();
-    setRef.current(null);
-  }, [clearTimers]);
 
   const triggerProps = useCallback(
     (key: string) => ({

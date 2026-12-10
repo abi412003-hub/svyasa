@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import svyasaLogo from "@/assets/svyasa-logo.svg";
-import { useHoverIntent } from "@/hooks/useHoverIntent";
+import { NAV_ROOT_ATTR, useHoverIntent } from "@/hooks/useHoverIntent";
 import { CODE_SITE } from "@/config/links";
 
 type NavItem = {
@@ -125,7 +125,7 @@ const TrainingHeader = () => {
       </div>
 
       {/* Navigation Bar */}
-      <div className="sticky top-0 z-40 bg-secondary shadow-md">
+      <div className="sticky top-0 z-40 bg-secondary shadow-md" {...{ [NAV_ROOT_ATTR]: "" }}>
         <div className="container mx-auto px-4">
           <nav className="hidden md:flex items-center gap-0 flex-wrap">
             {navLinks.map((item) => (

@@ -3777,7 +3777,7 @@ export const courses: Course[] = [
     title: "Doctor of Science (D.Sc.) / Doctor of Letters (D.Litt.)",
     shortTitle: "D.Sc. / D.Litt.",
     degree: "Honorary Doctorate",
-    duration: "Varies",
+    duration: "5 Years after Ph.D.",
     campus: "Prashanti Kutiram Campus, Bengaluru",
     campusType: "prashanti",
     category: "dsc-dlitt",

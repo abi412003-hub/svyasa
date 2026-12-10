@@ -19,7 +19,7 @@ import {
 // drawn as a tree the way the PDF draws it. An item with `href` links to its page on this site;
 // one without is shown as plain text.
 
-type PaletteName = "orange" | "blue" | "red" | "gray" | "forest" | "olive" | "purple" | "indigo";
+type PaletteName = "orange" | "blue" | "lightRed" | "lightGreen" | "maroon" | "gray" | "olive" | "purple" | "indigo";
 /** `palette` gives one box (and its children) its own colors, drawn as a filled box. */
 type OrgItem = { name: string; href?: string; palette?: PaletteName; children?: OrgItem[] };
 type OrgUnit = {
@@ -42,7 +42,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga Spirituality",
     href: "/divisions/yoga-spirituality",
     icon: Heart,
-    theme: "red",
+    theme: "lightRed",
     layout: "chain",
     items: [
       { name: "School of Yogic Sciences (SYS)", href: school("yoga-spirituality", "school-of-yogic-sciences") },
@@ -54,7 +54,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga and Life Sciences",
     href: "/divisions/yoga-life-sciences",
     icon: FlaskConical,
-    theme: "orange",
+    theme: "lightGreen",
     layout: "chain",
     items: [
       { name: "School of Yoga and Naturopathic Medicine (SSYNM)", href: school("yoga-life-sciences", "school-of-yoga-and-naturopathic-medicine") },
@@ -91,7 +91,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga & Management Studies",
     href: "/divisions/yoga-management-studies",
     icon: Briefcase,
-    theme: "forest",
+    theme: "purple",
     layout: "chain",
     items: [{ name: "School of Management and Commerce (SoMC)", href: school("yoga-management-studies", "school-of-commerce-and-management") }],
     common: { name: "Department – Science & Humanities (S&H)", note: "Common department serving all Schools" },
@@ -124,7 +124,7 @@ export const orgUnits: OrgUnit[] = [
   {
     name: "Vasishtha School of Health Integration (VASHI)",
     icon: HeartPulse,
-    theme: "blue",
+    theme: "maroon",
     layout: "chain",
     items: [{ name: "Arogyadhama Health Home", palette: "olive" }],
   },
@@ -167,11 +167,12 @@ const PALETTES: Record<PaletteName, Palette> = {
     soft: "#bfdbfe",
     glow: "#3b82f640",
   },
-  red: hex("#940000", "#b72828", "#940000"), // Yoga, Spirituality & IKS
+  lightRed: hex("#d63a3a", "#ef6b6b", "#b91c1c"), // Yoga Spirituality
+  lightGreen: hex("#2f8f46", "#5cb86f", "#1f6b33"), // Yoga and Life Sciences
+  maroon: hex("#6b0f1a", "#9b2335", "#4a0a12"), // VASHI
   gray: hex("#4a4a4a", "#a0a0a0", "#4a4a4a"), // Physical Sciences, Engineering, AI & Robotics
-  forest: hex("#1a4502", "#508035", "#1a4502"), // Management Studies
   olive: hex("#375b03", "#4a7a00", "#375b03"), // Arogyadhama
-  purple: hex("#622c84", "#9b5ec3", "#622c84"), // CODE
+  purple: hex("#622c84", "#9b5ec3", "#622c84"), // Management Studies, CODE
   indigo: hex("#200052", "#41207a", "#200052"), // Anveshana – Research & Innovation
 };
 
