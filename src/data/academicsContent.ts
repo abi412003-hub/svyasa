@@ -466,7 +466,7 @@ export const staticCourses: Course[] = [
     title: "Bachelor of Physiotherapy (BPT)",
     shortTitle: "BPT",
     degree: "Bachelor of Physiotherapy",
-    duration: "5 Years",
+    duration: "4 Years + 1 Year Internship",
     campus: PRASHANTI,
     campusType: "prashanti",
     category: "physiotherapy",

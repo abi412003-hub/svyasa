@@ -1,10 +1,11 @@
 import { useRef, useState, useEffect } from "react";
 import { getApplyPath } from "@/lib/applyLink";
 import { motion, AnimatePresence, useReducedMotion, useInView } from "framer-motion";
-import { CheckCircle, HelpCircle, ArrowRight, RefreshCw, Check, Shield } from "lucide-react";
+import { CheckCircle, HelpCircle, ArrowRight, RefreshCw, Check, Shield, BadgePercent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Course } from "@/data/courses";
+import { splitMinMarks } from "@/lib/minMarks";
 
 interface EligibilitySectionProps {
   course: Course;
@@ -22,7 +23,8 @@ const EligibilitySection = ({ course }: EligibilitySectionProps) => {
   const [isEligible, setIsEligible] = useState(false);
   const [progressAnimated, setProgressAnimated] = useState(false);
 
-  const marksPercent = course.eligibility.minMarks ? parseInt(course.eligibility.minMarks.replace(/[^0-9]/g, "")) || 0 : 0;
+  const minMarks = course.eligibility.minMarks ? splitMinMarks(course.eligibility.minMarks) : null;
+  const marksPercent = minMarks?.percent ?? 0;
 
   useEffect(() => {
     if (isInView && !progressAnimated) {
@@ -148,14 +150,16 @@ const EligibilitySection = ({ course }: EligibilitySectionProps) => {
             )}
 
             {/* Minimum Marks Ring - Enhanced */}
-            {course.eligibility.minMarks && (
+            {minMarks && (
               <motion.div
+                data-testid="min-marks"
                 initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="flex items-center gap-8 p-6 rounded-2xl bg-gradient-to-r from-cream to-transparent"
+                className="flex flex-col sm:flex-row sm:items-center gap-6 p-6 rounded-2xl bg-gradient-to-r from-cream to-transparent"
               >
-                <div className="relative w-32 h-32">
+                {minMarks.headline && (
+                <div className="relative w-28 h-28 shrink-0">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="45" fill="none" stroke="hsl(var(--border))" strokeWidth="5" />
                     <circle
@@ -173,13 +177,30 @@ const EligibilitySection = ({ course }: EligibilitySectionProps) => {
                       </linearGradient>
                     </defs>
                   </svg>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-2xl font-black bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{course.eligibility.minMarks}</span>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                    <span data-testid="min-marks-ring" className="text-3xl font-black bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{minMarks.headline}</span>
+                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-[2px] text-muted-foreground">Min.</span>
                   </div>
                 </div>
-                <div>
-                  <p className="text-lg font-semibold text-foreground">Minimum Aggregate</p>
-                  <p className="text-sm text-muted-foreground mt-1">Required across qualifying examination</p>
+                )}
+                <div className="min-w-0">
+                  <p className="text-lg font-semibold text-foreground">Minimum Marks Required</p>
+                  <p className="text-sm text-foreground/80 mt-1 break-words">
+                    {minMarks.headline
+                      ? minMarks.detail
+                        ? `${minMarks.headline} ${minMarks.detail}`
+                        : `${minMarks.headline} aggregate in the qualifying examination`
+                      : minMarks.detail}
+                  </p>
+                  {minMarks.relaxation && (
+                    <p className="mt-3 inline-flex items-start gap-2 rounded-xl bg-primary/10 px-3 py-2 text-sm text-foreground/80 break-words">
+                      <BadgePercent className="w-4 h-4 mt-0.5 shrink-0 text-primary" aria-hidden />
+                      <span>
+                        <span className="font-semibold text-primary">Relaxed: </span>
+                        {minMarks.relaxation}
+                      </span>
+                    </p>
+                  )}
                 </div>
               </motion.div>
             )}

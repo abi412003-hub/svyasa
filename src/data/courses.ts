@@ -3293,7 +3293,7 @@ export const courses: Course[] = [
     title: "Bachelor of Physiotherapy (BPT)",
     shortTitle: "BPT",
     degree: "Bachelor of Physiotherapy",
-    duration: "4.5 Years",
+    duration: "4 Years + 1 Year Internship",
     campus: "Prashanti Kutiram Campus, Bengaluru",
     campusType: "prashanti",
     category: "allied-sciences",

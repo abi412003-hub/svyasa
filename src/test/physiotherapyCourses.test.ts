@@ -5,6 +5,10 @@ import { navItems } from "@/config/navigation";
 const course = (slug: string) => staticCourses.find((c) => c.slug === slug);
 
 describe("physiotherapy courses", () => {
+  it("BPT duration reads 4 years + 1 year internship", () => {
+    expect(course("bachelor-of-physiotherapy")?.duration).toBe("4 Years + 1 Year Internship");
+  });
+
   it("BPT lists the NCAHP subjects for years 1–4 and the 1-year internship", () => {
     const journey = course("bachelor-of-physiotherapy")?.learningJourney ?? [];
     expect(journey.map((y) => y.semester)).toEqual([
