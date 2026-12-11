@@ -55,6 +55,15 @@ export const UNDERGRADUATE_SLUGS = [
   "bachelor-of-physiotherapy",
 ];
 
+// MPT specialisations (pages built from MPT_SPECIALISATIONS below)
+export const MPT_SLUGS = [
+  "mpt-musculoskeletal-sciences",
+  "mpt-sports-sciences",
+  "mpt-neurosciences",
+  "mpt-cardio-pulmonary-sciences",
+  "mpt-community-rehabilitation-sciences",
+];
+
 export const POSTGRADUATE_SLUGS = [
   "mca-cloud-computing-devops",
   "mca-cybersecurity-ethical-hacking-cyber-forensics",
@@ -74,7 +83,7 @@ export const POSTGRADUATE_SLUGS = [
   "msc-neuropsychology",
   "msc-counselling-psychology",
   "msc-health-psychology",
-  "master-of-physiotherapy",
+  ...MPT_SLUGS,
 ];
 
 export const DISTANCE_SLUGS = [
@@ -130,11 +139,27 @@ export const staticCategories: Category[] = [
     bannerImage: alliedBanner,
     level: "undergraduate",
     campusType: "prashanti",
-    programSlugs: ["bachelor-of-physiotherapy", "master-of-physiotherapy"],
+    programSlugs: ["bachelor-of-physiotherapy", ...MPT_SLUGS],
     whyStudy: [
       { stat: "1 Year", label: "Rotatory Clinical Internship (BPT)", icon: "stethoscope" },
       { stat: "BPT + MPT", label: "Undergraduate to Specialisation", icon: "graduation-cap" },
       { stat: "Clinical", label: "Rotations at Partner Hospitals", icon: "hospital" },
+    ],
+    domainTheme: "health",
+  },
+  {
+    slug: "mpt",
+    title: "Master of Physiotherapy (MPT)",
+    shortTitle: "MPT",
+    subtitle: "5 Specialisations · 2 Years · Admissions Open 2026-27",
+    bannerImage: alliedBanner,
+    level: "postgraduate",
+    campusType: "prashanti",
+    programSlugs: MPT_SLUGS,
+    whyStudy: [
+      { stat: "5", label: "Specialisations", icon: "graduation-cap" },
+      { stat: "2 Years", label: "Full-time Programme", icon: "calendar" },
+      { stat: "18 Months", label: "Supervised Dissertation", icon: "file-text" },
     ],
     domainTheme: "health",
   },
@@ -244,6 +269,194 @@ const phdJourney = (researchFocus: string[]): Course["learningJourney"] => [
 const distanceEligibilityYIC ="Completion of the Yoga Instructor's Course (YIC) from S-VYASA / VYASA";
 
 // --------------------------------------------
+// Master of Physiotherapy (MPT): shared details and the 5 specialisations
+// Source: MPT flyer 2026-27 and the School of Physiotherapy NCAHP subject list (Batch 26-27)
+// --------------------------------------------
+const MPT_ELIGIBILITY: Course["eligibility"] = {
+  primary: "Bachelor of Physiotherapy (BPT) with a minimum 50% score from any recognised university",
+  minMarks: "50%",
+  extras: [
+    "Undergraduate degree in Bachelor of Physiotherapy (BPT) with a minimum 50% score, from any recognised university",
+    "Physical fitness certificate from a registered medical practitioner, submitted with the application",
+    "Two character references from persons who are not relatives",
+    "Admission through a State/University-level entrance test and interview — both are mandatory",
+  ],
+  quizQuestions: [
+    { question: "Have you completed a Bachelor of Physiotherapy (BPT) from a recognised university?", yesIsCorrect: true },
+    { question: "Did you secure at least 50% in your BPT?", yesIsCorrect: true },
+    { question: "Are you prepared to appear for the entrance test and interview?", yesIsCorrect: true },
+  ],
+};
+
+const MPT_HIGHLIGHTS: Course["highlights"] = [
+  { number: "01", icon: "graduation-cap", title: "Advanced Specialised Learning", description: "In-depth study in the chosen physiotherapy specialisation." },
+  { number: "02", icon: "stethoscope", title: "Physical & Functional Diagnosis", description: "Advanced assessment and diagnostic reasoning." },
+  { number: "03", icon: "microscope", title: "Evidence-Based Clinical Practice", description: "Applying current research to patient care." },
+  { number: "04", icon: "hospital", title: "Extensive Clinical Training", description: "Supervised clinical postings across specialities." },
+  { number: "05", icon: "file-text", title: "Research & Dissertation", description: "Research methodology, biostatistics and a supervised dissertation." },
+  { number: "06", icon: "presentation", title: "Skills Refinement", description: "Case presentations, seminars, journal clubs and teaching assignments." },
+  { number: "07", icon: "award", title: "Leadership & Professional Development", description: "Clinical leadership, ethics and professional practice." },
+  { number: "08", icon: "users", title: "Multidisciplinary Rehabilitation", description: "Working within integrated rehabilitation teams." },
+];
+
+const MPT_CAREERS: Course["careers"] = [
+  { icon: "stethoscope", title: "Specialist Physiotherapist", description: "Advanced care in a chosen speciality.", demand: "high" },
+  { icon: "award", title: "Senior Physiotherapist", description: "Lead clinical physiotherapy services.", demand: "high" },
+  { icon: "heart-pulse", title: "Rehabilitation Specialist", description: "Plan and lead rehabilitation programmes.", demand: "high" },
+  { icon: "trophy", title: "Sports Physiotherapist", description: "Care for athletes and sports teams.", demand: "growing" },
+  { icon: "brain", title: "Neurological Physiotherapist", description: "Stroke, spinal and neuro rehabilitation.", demand: "growing" },
+  { icon: "activity", title: "Cardiopulmonary Physiotherapist", description: "ICU, cardiac and pulmonary rehab.", demand: "growing" },
+  { icon: "baby", title: "Paediatric Physiotherapist", description: "Developmental and paediatric care.", demand: "growing" },
+  { icon: "home", title: "Geriatric Physiotherapist", description: "Mobility and independence for older adults.", demand: "growing" },
+  { icon: "microscope", title: "Clinical Research Associate", description: "Clinical trials and rehabilitation research.", demand: "medium" },
+  { icon: "graduation-cap", title: "Clinical Educator", description: "Teach and mentor physiotherapy students.", demand: "medium" },
+];
+
+const MPT_FEE: Course["fee"] = {
+  registration: "₹5,000 (University Registration Fee, Year 1)",
+  yearlyFees: [
+    { year: "1st Year", amount: "₹2,40,000" },
+    { year: "2nd Year", amount: "₹2,00,000" },
+  ],
+  fullTable: {
+    headers: ["Particulars (Indian Students, 2026-27)", "Year 1", "Year 2", "Total"],
+    rows: [
+      ["University Registration Fee", "5,000", "NA", "5,000"],
+      ["Tuition Fee", "2,00,000", "2,00,000", "4,00,000"],
+      ["Caution Deposit (Library & Lab) — 50% refundable on completion", "20,000", "NA", "20,000"],
+      ["Student Kit & Uniform", "15,000", "NA", "15,000"],
+      ["Total (Academic)", "2,40,000", "2,00,000", "4,40,000"],
+      ["Hostel Fee (Food & Accommodation)", "85,000", "85,000", "1,70,000"],
+      ["Total including Hostel", "3,25,000", "2,85,000", "6,10,000"],
+    ],
+  },
+};
+
+/** Year-wise MPT subjects; `speciality` names the speciality papers (generic when omitted). */
+const mptJourney = (speciality?: string): Course["learningJourney"] => [
+  {
+    semester: "1st Year MPT",
+    title: "Core & Speciality Foundations",
+    subjects: [
+      "Laws, Ethics, Administration & Educational Methodology",
+      "Research Methodology, Biostatistics & Evidence-Based Practice",
+      "Biomechanics & Therapeutics",
+      speciality
+        ? `Speciality Paper I – Physical & Functional Diagnosis in ${speciality}`
+        : "Speciality Paper I – Physical & Functional Diagnosis in the Speciality",
+      "Skills Acquisition & Refinement (SAR-I)",
+      "Clinical Training (CT-I)",
+      "Dissertation",
+    ],
+  },
+  {
+    semester: "2nd Year MPT",
+    title: "Advanced Speciality Practice",
+    subjects: [
+      "Exercise Physiology",
+      speciality ? `Speciality Paper II – ${speciality}` : "Speciality Paper II",
+      speciality ? `Speciality Paper III – Recent Advances in ${speciality}` : "Speciality Paper III – Recent Advances in the Speciality",
+      "Dissertation (spread over a period of 18 months)",
+      "Skills Acquisition & Refinement (SAR-II)",
+      "Clinical Training (CT-II)",
+    ],
+  },
+];
+
+type MptSpecialisation = {
+  slug: string;
+  /** As on the flyer, e.g. "Sports Sciences" */
+  area: string;
+  /** As in the NCAHP list, e.g. "Sports Physiotherapy" */
+  speciality: string;
+  hookLine: string;
+  focus: string;
+  bannerImage: string;
+  careerTitles: string[];
+};
+
+export const MPT_SPECIALISATIONS: MptSpecialisation[] = [
+  {
+    slug: "mpt-musculoskeletal-sciences",
+    area: "Musculoskeletal Sciences",
+    speciality: "Musculoskeletal Physiotherapy",
+    hookLine: "Master the assessment and rehabilitation of bones, joints, muscles and the spine.",
+    focus: "The specialisation covers orthopaedic and spinal conditions, manual therapy, post-operative and trauma rehabilitation, pain management and ergonomics.",
+    bannerImage: bptOverview,
+    careerTitles: ["Specialist Physiotherapist", "Senior Physiotherapist", "Rehabilitation Specialist", "Clinical Educator"],
+  },
+  {
+    slug: "mpt-sports-sciences",
+    area: "Sports Sciences",
+    speciality: "Sports Physiotherapy",
+    hookLine: "Keep athletes performing — injury prevention, on-field care and return-to-sport rehabilitation.",
+    focus: "The specialisation covers sports injury assessment and management, on-field emergency care, performance enhancement, strength and conditioning and return-to-sport decision making.",
+    bannerImage: sportsBanner,
+    careerTitles: ["Sports Physiotherapist", "Specialist Physiotherapist", "Rehabilitation Specialist", "Clinical Research Associate"],
+  },
+  {
+    slug: "mpt-neurosciences",
+    area: "NeuroSciences",
+    speciality: "Neuro Physiotherapy",
+    hookLine: "Restore movement and independence after stroke, spinal cord injury and neurological disease.",
+    focus: "The specialisation covers adult and paediatric neurological rehabilitation — stroke, spinal cord and brain injury, Parkinson's disease, cerebral palsy and neuromuscular disorders.",
+    bannerImage: bptHero,
+    careerTitles: ["Neurological Physiotherapist", "Paediatric Physiotherapist", "Rehabilitation Specialist", "Clinical Research Associate"],
+  },
+  {
+    slug: "mpt-cardio-pulmonary-sciences",
+    area: "Cardio-Pulmonary Sciences",
+    speciality: "Cardio-Pulmonary Physiotherapy",
+    hookLine: "Lead heart and lung rehabilitation — from the ICU to community cardiac care.",
+    focus: "The specialisation covers ICU and critical-care physiotherapy, cardiac and pulmonary rehabilitation, airway clearance, ventilator care and pre- and post-operative cardiothoracic management.",
+    bannerImage: bptOverview,
+    careerTitles: ["Cardiopulmonary Physiotherapist", "Specialist Physiotherapist", "Senior Physiotherapist", "Clinical Educator"],
+  },
+  {
+    slug: "mpt-community-rehabilitation-sciences",
+    area: "Community Rehabilitation Sciences",
+    speciality: "Community Rehabilitation Physiotherapy",
+    hookLine: "Take rehabilitation to people — community, rural, geriatric and occupational health.",
+    focus: "The specialisation covers community-based rehabilitation, disability and geriatric care, women's and occupational health, health promotion and rural outreach programmes.",
+    bannerImage: bptHero,
+    careerTitles: ["Rehabilitation Specialist", "Geriatric Physiotherapist", "Senior Physiotherapist", "Clinical Educator"],
+  },
+];
+
+
+const mptSpecialisationCourse = (m: MptSpecialisation): Course => ({
+  slug: m.slug,
+  title: `Master of Physiotherapy in ${m.area}`,
+  shortTitle: `MPT – ${m.area}`,
+  degree: "Master of Physiotherapy (MPT)",
+  duration: "2 Years",
+  campus: PRASHANTI,
+  campusType: "prashanti",
+  category: "physiotherapy",
+  bannerImage: m.bannerImage,
+  hookLine: m.hookLine,
+  overview: [
+    `The Master of Physiotherapy in ${m.area} is a two-year, full-time postgraduate programme at the School of Physiotherapy, Prashanti Kutiram Campus. It builds specialised knowledge, advanced clinical competence and research capability in ${m.speciality}.`,
+    m.focus,
+    "Students refine physical and functional diagnosis, evidence-based clinical decision-making and teaching skills through extensive clinical training, skills acquisition and refinement sessions, case presentations, seminars and journal clubs, and complete a supervised research dissertation spread over 18 months.",
+    "Graduates are prepared for specialist clinical roles, academic careers, clinical research, independent practice and doctoral studies.",
+  ],
+  statCallout: { text: "Admissions open for 2026-27 — 2-year full-time programme.", source: "S-VYASA School of Physiotherapy" },
+  eligibility: MPT_ELIGIBILITY,
+  highlights: MPT_HIGHLIGHTS,
+  careers: MPT_CAREERS.filter((c) => m.careerTitles.includes(c.title)),
+  learningJourney: mptJourney(m.speciality),
+  relatedPrograms: [
+    "bachelor-of-physiotherapy",
+    ...MPT_SLUGS.filter((s) => s !== m.slug).slice(0, 2),
+  ],
+  fee: MPT_FEE,
+  applyLink: PRASHANTI_APPLY,
+  brochureLink: null,
+  domainTheme: "health",
+});
+
+// --------------------------------------------
 // Courses
 // --------------------------------------------
 export const staticCourses: Course[] = [
@@ -263,6 +476,7 @@ export const staticCourses: Course[] = [
       "The Bachelor of Physiotherapy (BPT) at the School of Physiotherapy, Prashanti Kutiram Campus, prepares students to assess, diagnose and manage movement and functional impairments arising from injury, illness, disability, ageing and lifestyle conditions.",
       "The programme runs for four years of full-time academic study followed by a compulsory one-year rotatory clinical internship, taken after all academic examinations are cleared. Teaching is in English with annual university examinations.",
       "A competency-based curriculum, hands-on practicals and structured clinical exposure prepare graduates to practise independently or as part of multidisciplinary healthcare teams, and to progress to the Master of Physiotherapy (MPT).",
+      "From the 2026-27 batch the curriculum follows the NCAHP (National Commission for Allied and Healthcare Professions) model curriculum.",
     ],
     statCallout: { text: "4 years of academic study + 1 year of compulsory rotatory clinical internship.", source: "S-VYASA BPT Regulations" },
     eligibility: {
@@ -300,14 +514,86 @@ export const staticCourses: Course[] = [
       { icon: "briefcase", title: "Corporate Health & Ergonomics", description: "Workplace wellness and ergonomic assessment.", demand: "growing" },
       { icon: "graduation-cap", title: "Academic & Research Institutions", description: "Teaching and clinical research.", demand: "medium" },
     ],
+    // Subjects as per the NCAHP curriculum, Batch 2026-27 (School of Physiotherapy)
     learningJourney: [
-      { semester: "Year 1", title: "Foundations of Movement Science", subjects: ["Anatomy", "Physiology", "Biochemistry", "Biomechanics", "Exercise Therapy Fundamentals"] },
-      { semester: "Year 2", title: "Therapeutic Skills", subjects: ["Exercise Therapy", "Electrotherapy", "Pathology & Microbiology", "Pharmacology", "Movement Sciences"] },
-      { semester: "Year 3", title: "Clinical Physiotherapy I", subjects: ["Musculoskeletal Physiotherapy", "Neurological Physiotherapy", "General Medicine & Surgery", "Clinical Postings"] },
-      { semester: "Year 4", title: "Clinical Physiotherapy II", subjects: ["Cardiopulmonary Physiotherapy", "Paediatric Physiotherapy", "Sports & Community Physiotherapy", "Research Methodology", "Clinical Postings"] },
-      { semester: "Year 5", title: "Rotatory Clinical Internship", subjects: ["Compulsory one-year rotatory internship across clinical specialities after clearing all academic examinations"] },
+      {
+        semester: "1st Year BPT",
+        title: "Foundation Sciences",
+        subjects: [
+          "Human Anatomy",
+          "Human Physiology",
+          "Biochemistry",
+          "Fundamentals of Exercise Modalities",
+          "Fundamentals of Electro-Physical Agents",
+          "Psychology & Sociology",
+          "Fundamentals of Healthcare Delivery System in India",
+          "English Communication & Soft Skills",
+          "Information Technology",
+          "Clinical Orientation",
+        ],
+      },
+      {
+        semester: "2nd Year BPT",
+        title: "Therapeutic Foundations",
+        subjects: [
+          "Pathology & Microbiology",
+          "Pharmacology",
+          "Public Health & Health Promotion",
+          "Emergency Care & Life Support Skills",
+          "Exercise Therapy",
+          "Electrotherapy",
+          "Biomechanics & Kinesiology",
+          "Yoga & Systems of Medicine",
+          "Clinical Observation",
+        ],
+      },
+      {
+        semester: "3rd Year BPT",
+        title: "Clinical Sciences & Physiotherapy I",
+        subjects: [
+          "General Medicine & Paediatrics",
+          "General Surgery",
+          "Orthopaedics",
+          "Physiotherapy in Adult & Paediatric Medical & Surgical Conditions",
+          "Physiotherapy in Adult & Paediatric Orthopaedic Conditions",
+          "Clinical & Functional Diagnosis & Prescription",
+          "Research Methodology, Biostatistics & Evidence-Based Practice",
+          "Clinical Education",
+        ],
+      },
+      {
+        semester: "4th Year BPT",
+        title: "Clinical Sciences & Physiotherapy II",
+        subjects: [
+          "Neurology, Psychiatry & Neurosurgery",
+          "Physiotherapy in Adult & Paediatric Neurological & Neurosurgical Conditions",
+          "Cardiothoracic Diseases & Surgeries",
+          "Physiotherapy in Adult & Paediatric Cardiothoracic & Surgical Conditions",
+          "Sports Physiotherapy & Exercise Prescription",
+          "Physiotherapy Ethics, Medico-Legal Aspects, Management & Administration",
+          "Community Physiotherapy & Rehabilitation",
+          "Project Work Orientation",
+          "Clinical Rotation",
+        ],
+      },
+      {
+        semester: "Internship – 1 Year",
+        title: "Compulsory Rotatory Internship",
+        subjects: [
+          "Musculoskeletal / Orthopaedic Physiotherapy — 45 days",
+          "Neurological Physiotherapy — 45 days",
+          "Community Physiotherapy / Rural Posting — 2 months",
+          "Cardiology ICU / NICU — 1 month",
+          "Pulmonology / TB Hospital / Medicine — 1 month",
+          "Sports Physiotherapy — 1 month",
+          "Obstetrics & Gynaecological Physiotherapy — 1 month",
+          "Paediatrics — 1 month",
+          "Surgery / Oncology — 1 month",
+          "Burns & Plastic Surgery — 1 month",
+        ],
+      },
     ],
-    relatedPrograms: ["master-of-physiotherapy", "bachelor-of-occupational-therapy", "phd-allied-sciences"],
+    relatedPrograms: ["mpt-musculoskeletal-sciences", "mpt-sports-sciences", "bachelor-of-occupational-therapy"],
     fee: {
       registration: "₹5,000 (University Registration Fee, Year 1)",
       yearlyFees: [
@@ -363,71 +649,22 @@ export const staticCourses: Course[] = [
     hookLine: "Specialise, research and lead — advanced clinical expertise in physiotherapy and rehabilitation.",
     overview: [
       "The Master of Physiotherapy (MPT) is a two-year, full-time postgraduate programme at the School of Physiotherapy, Prashanti Kutiram Campus. It builds specialised knowledge, advanced clinical competence and research capability in the candidate's chosen area of physiotherapy.",
+      `Five specialisations are offered: ${MPT_SPECIALISATIONS.map((m) => m.area).join(", ")}.`,
       "Students refine physical and functional diagnosis, evidence-based clinical decision-making and teaching skills through extensive clinical training, case presentations, seminars and journal clubs, and complete a supervised research dissertation.",
       "Graduates are prepared for specialist clinical roles, academic careers, clinical research, independent practice and doctoral studies.",
     ],
-    statCallout: null,
-    eligibility: {
-      primary: "Bachelor of Physiotherapy (BPT) from a recognised university",
-      minMarks: "50%",
-      extras: [
-        "BPT with pass marks (50%) from a recognised university",
-        "Physical fitness certificate from a registered medical practitioner, submitted with the application",
-        "Two character references from persons who are not relatives",
-        "Admission through a State/University-level entrance test and interview — both are mandatory",
-      ],
-      quizQuestions: [
-        { question: "Have you completed a Bachelor of Physiotherapy (BPT) from a recognised university?", yesIsCorrect: true },
-        { question: "Did you secure at least 50% in your BPT?", yesIsCorrect: true },
-        { question: "Are you prepared to appear for the entrance test and interview?", yesIsCorrect: true },
-      ],
-    },
-    highlights: [
-      { number: "01", icon: "graduation-cap", title: "Advanced Specialised Learning", description: "In-depth study in the chosen physiotherapy specialisation." },
-      { number: "02", icon: "stethoscope", title: "Physical & Functional Diagnosis", description: "Advanced assessment and diagnostic reasoning." },
-      { number: "03", icon: "microscope", title: "Evidence-Based Clinical Practice", description: "Applying current research to patient care." },
-      { number: "04", icon: "hospital", title: "Extensive Clinical Training", description: "Supervised clinical postings across specialities." },
-      { number: "05", icon: "file-text", title: "Research & Dissertation", description: "Research methodology, biostatistics and a supervised dissertation." },
-      { number: "06", icon: "presentation", title: "Skills Refinement", description: "Case presentations, seminars, journal clubs and teaching assignments." },
-      { number: "07", icon: "award", title: "Leadership & Professional Development", description: "Clinical leadership, ethics and professional practice." },
-      { number: "08", icon: "users", title: "Multidisciplinary Rehabilitation", description: "Working within integrated rehabilitation teams." },
-    ],
-    careers: [
-      { icon: "stethoscope", title: "Specialist Physiotherapist", description: "Advanced care in a chosen speciality.", demand: "high" },
-      { icon: "award", title: "Senior Physiotherapist", description: "Lead clinical physiotherapy services.", demand: "high" },
-      { icon: "heart-pulse", title: "Rehabilitation Specialist", description: "Plan and lead rehabilitation programmes.", demand: "high" },
-      { icon: "trophy", title: "Sports Physiotherapist", description: "Care for athletes and sports teams.", demand: "growing" },
-      { icon: "brain", title: "Neurological Physiotherapist", description: "Stroke, spinal and neuro rehabilitation.", demand: "growing" },
-      { icon: "activity", title: "Cardiopulmonary Physiotherapist", description: "ICU, cardiac and pulmonary rehab.", demand: "growing" },
-      { icon: "baby", title: "Paediatric Physiotherapist", description: "Developmental and paediatric care.", demand: "growing" },
-      { icon: "home", title: "Geriatric Physiotherapist", description: "Mobility and independence for older adults.", demand: "growing" },
-      { icon: "microscope", title: "Clinical Research Associate", description: "Clinical trials and rehabilitation research.", demand: "medium" },
-      { icon: "graduation-cap", title: "Clinical Educator", description: "Teach and mentor physiotherapy students.", demand: "medium" },
-    ],
-    relatedPrograms: ["bachelor-of-physiotherapy", "phd-allied-sciences", "msc-health-psychology"],
-    fee: {
-      registration: "₹5,000 (University Registration Fee, Year 1)",
-      yearlyFees: [
-        { year: "1st Year", amount: "₹2,40,000" },
-        { year: "2nd Year", amount: "₹2,00,000" },
-      ],
-      fullTable: {
-        headers: ["Particulars (Indian Students, 2026-27)", "Year 1", "Year 2", "Total"],
-        rows: [
-          ["University Registration Fee", "5,000", "NA", "5,000"],
-          ["Tuition Fee", "2,00,000", "2,00,000", "4,00,000"],
-          ["Caution Deposit (Library & Lab) — 50% refundable on completion", "20,000", "NA", "20,000"],
-          ["Student Kit & Uniform", "15,000", "NA", "15,000"],
-          ["Total (Academic)", "2,40,000", "2,00,000", "4,40,000"],
-          ["Hostel Fee (Food & Accommodation)", "85,000", "85,000", "1,70,000"],
-          ["Total including Hostel", "3,25,000", "2,85,000", "6,10,000"],
-        ],
-      },
-    },
+    statCallout: { text: "Admissions open for 2026-27 — 5 specialisations, 2-year full-time programme.", source: "S-VYASA School of Physiotherapy" },
+    eligibility: MPT_ELIGIBILITY,
+    highlights: MPT_HIGHLIGHTS,
+    careers: MPT_CAREERS,
+    learningJourney: mptJourney(),
+    relatedPrograms: ["bachelor-of-physiotherapy", "mpt-musculoskeletal-sciences", "mpt-sports-sciences"],
+    fee: MPT_FEE,
     applyLink: PRASHANTI_APPLY,
     brochureLink: null,
     domainTheme: "health",
   },
+  ...MPT_SPECIALISATIONS.map(mptSpecialisationCourse),
 
   // ===================== D.Sc. / D.Litt. =====================
   {

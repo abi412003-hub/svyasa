@@ -56,7 +56,7 @@ const CourseStructureSection = ({ learningJourney }: CourseStructureSectionProps
             Course Structure
           </h2>
           <p className="text-muted-foreground mt-3 max-w-2xl">
-            A carefully designed semester-wise curriculum that progressively builds expertise from fundamentals to advanced specialization.
+            A carefully designed curriculum that progressively builds expertise from fundamentals to advanced specialization.
           </p>
         </motion.div>
 

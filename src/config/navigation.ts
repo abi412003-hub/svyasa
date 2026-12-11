@@ -144,7 +144,7 @@ export const navItems: NavItem[] = [
             parent: { label: "BOT - Bachelor of Occupational Therapy", href: "/courses/bachelor-of-occupational-therapy" },
           },
           {
-            parent: { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
+            parent: { label: "BPT – Bachelor of Physiotherapy", href: "/courses/bachelor-of-physiotherapy" },
           },
         ],
       },
@@ -205,7 +205,14 @@ export const navItems: NavItem[] = [
             ],
           },
           {
-            parent: { label: "MPT - Master of Physiotherapy", href: "/courses/master-of-physiotherapy" },
+            parent: { label: "MPT – Master of Physiotherapy", href: "/programs/mpt" },
+            specializations: [
+              { label: "Musculoskeletal Sciences", href: "/courses/mpt-musculoskeletal-sciences" },
+              { label: "Sports Sciences", href: "/courses/mpt-sports-sciences" },
+              { label: "NeuroSciences", href: "/courses/mpt-neurosciences" },
+              { label: "Cardio-Pulmonary Sciences", href: "/courses/mpt-cardio-pulmonary-sciences" },
+              { label: "Community Rehabilitation Sciences", href: "/courses/mpt-community-rehabilitation-sciences" },
+            ],
           },
         ],
       },
@@ -316,7 +323,8 @@ export const navItems: NavItem[] = [
             name: "School of Physiotherapy (SoPT)",
             href: "/divisions/yoga-life-sciences/schools/school-of-physiotherapy",
             courses: [
-              { label: "BPT", href: "/courses/bachelor-of-physiotherapy" },
+              { label: "BPT – Bachelor of Physiotherapy", href: "/courses/bachelor-of-physiotherapy" },
+              { label: "MPT – Master of Physiotherapy", href: "/programs/mpt" },
             ],
           },
           {
