@@ -19,7 +19,7 @@ import {
 // drawn as a tree the way the PDF draws it. An item with `href` links to its page on this site;
 // one without is shown as plain text.
 
-type PaletteName = "orange" | "blue" | "lightRed" | "lightGreen" | "maroon" | "gray" | "olive" | "purple" | "indigo";
+type PaletteName = "orange" | "fullOrange" | "blue" | "lightRed" | "lightGreen" | "maroon" | "gray" | "olive" | "purple" | "indigo";
 /** `palette` gives one box (and its children) its own colors, drawn as a filled box. */
 type OrgItem = { name: string; href?: string; palette?: PaletteName; children?: OrgItem[] };
 type OrgUnit = {
@@ -100,7 +100,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga & Humanities",
     href: "/divisions/yoga-humanities",
     icon: BookOpen,
-    theme: "orange",
+    theme: "fullOrange",
     layout: "chain",
     items: [{ name: "School of Performing Arts", href: school("yoga-humanities", "school-of-performing-arts") }],
   },
@@ -167,6 +167,7 @@ const PALETTES: Record<PaletteName, Palette> = {
     soft: "#bfdbfe",
     glow: "#3b82f640",
   },
+  fullOrange: hex("#ea580c", "#f97316", "#c2410c"), // Yoga & Humanities
   lightRed: hex("#d63a3a", "#ef6b6b", "#b91c1c"), // Yoga Spirituality
   lightGreen: hex("#2f8f46", "#5cb86f", "#1f6b33"), // Yoga and Life Sciences
   maroon: hex("#6b0f1a", "#9b2335", "#4a0a12"), // VASHI
