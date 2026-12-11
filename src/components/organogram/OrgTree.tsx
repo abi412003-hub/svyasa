@@ -20,7 +20,7 @@ import {
 // drawn as a tree the way the PDF draws it. An item with `href` links to its page on this site;
 // one without is shown as plain text.
 
-type PaletteName = "orange" | "fullOrange" | "blue" | "lightRed" | "lightGreen" | "maroon" | "gray" | "olive" | "purple" | "indigo";
+type PaletteName = "orange" | "fullOrange" | "gold" | "blue" | "lightGreen" | "maroon" | "gray" | "olive" | "purple" | "indigo";
 /** `palette` gives one box (and its children) its own colors, drawn as a filled box. */
 type OrgItem = { name: string; href?: string; palette?: PaletteName; children?: OrgItem[] };
 type OrgUnit = {
@@ -43,7 +43,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga Spirituality",
     href: "/divisions/yoga-spirituality",
     icon: Heart,
-    theme: "lightRed",
+    theme: "fullOrange",
     layout: "chain",
     items: [
       { name: "School of Yogic Sciences (SYS)", href: school("yoga-spirituality", "school-of-yogic-sciences") },
@@ -101,7 +101,7 @@ export const orgUnits: OrgUnit[] = [
     name: "Division of Yoga & Humanities",
     href: "/divisions/yoga-humanities",
     icon: BookOpen,
-    theme: "fullOrange",
+    theme: "gold",
     layout: "chain",
     items: [{ name: "School of Performing Arts", href: school("yoga-humanities", "school-of-performing-arts") }],
   },
@@ -134,10 +134,10 @@ export const orgUnits: OrgUnit[] = [
 /**
  * Colors per unit, from the S-VYASA palette images (a tab on a darker underline bar).
  * from → to: header gradient; bar: underline and strong accents; line: connectors;
- * soft: resting border of child boxes; glow: hover shadow.
+ * soft: resting border of child boxes; glow: hover shadow; ink: text on a filled box (white unless the fill is light).
  * Applied as CSS variables so nested boxes can override their column's colors.
  */
-type Palette = { from: string; to: string; bar: string; strong: string; line: string; soft: string; glow: string };
+type Palette = { from: string; to: string; bar: string; strong: string; line: string; soft: string; glow: string; ink?: string };
 
 const hex = (from: string, to: string, bar: string): Palette => ({
   from,
@@ -168,8 +168,18 @@ const PALETTES: Record<PaletteName, Palette> = {
     soft: "#bfdbfe",
     glow: "#3b82f640",
   },
-  fullOrange: hex("#ea580c", "#f97316", "#c2410c"), // Yoga & Humanities
-  lightRed: hex("#d63a3a", "#ef6b6b", "#b91c1c"), // Yoga Spirituality
+  fullOrange: hex("#ea580c", "#f97316", "#c2410c"), // Yoga Spirituality
+  // Yoga & Humanities: a light gold, so its text is dark brown instead of white
+  gold: {
+    from: "#F5C46B",
+    to: "#F8D58C",
+    bar: "#D9A441",
+    strong: "#A8741A",
+    line: "#E3AE4A",
+    soft: "#F5C46B8C",
+    glow: "#F5C46B66",
+    ink: "#3B2A0A",
+  },
   lightGreen: hex("#2f8f46", "#5cb86f", "#1f6b33"), // Yoga and Life Sciences
   maroon: hex("#6b0f1a", "#9b2335", "#4a0a12"), // VASHI
   gray: hex("#4a4a4a", "#a0a0a0", "#4a4a4a"), // Physical Sciences, Engineering, AI & Robotics
@@ -188,6 +198,7 @@ const paletteVars = (name: PaletteName) => {
     "--org-line": p.line,
     "--org-soft": p.soft,
     "--org-glow": p.glow,
+    "--org-ink": p.ink ?? "#ffffff",
   } as CSSProperties;
 };
 
@@ -244,10 +255,10 @@ function ItemBox({ item, delay, size = "school", align = "center" }: {
   const { still, box } = useAnim();
   const filled = !!item.palette;
   const base = filled
-    ? "px-3 py-2.5 text-[13px] font-semibold text-white"
+    ? "px-3 py-2.5 text-[13px] font-bold text-[color:var(--org-ink)]"
     : size === "school"
-      ? `px-3 py-2.5 text-[13px] font-medium text-foreground/85 bg-card border-2 ${C.border}`
-      : `px-2.5 py-1.5 text-xs text-muted-foreground bg-muted/40 border ${C.border}`;
+      ? `px-3 py-2.5 text-[13px] font-bold text-foreground/85 bg-card border-2 ${C.border}`
+      : `px-2.5 py-1.5 text-xs font-bold text-muted-foreground bg-muted/40 border ${C.border}`;
   const body = (
     <span className={`flex items-start gap-1.5 ${align === "center" ? "justify-center text-center" : "text-left"}`}>
       <span className={`leading-snug transition-colors ${filled ? "" : C.text}`}>{item.name}</span>
@@ -328,9 +339,15 @@ function UnitHeader({ unit, delay }: { unit: OrgUnit; delay: number }) {
   const inner = (
     <div className="flex items-center gap-2.5 px-3.5 py-3.5 min-h-[76px]" style={FILL}>
       <span className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-110">
-        <Icon className="w-[18px] h-[18px] text-white" />
+        <Icon className="w-[18px] h-[18px] text-[color:var(--org-ink)]" />
       </span>
-      <h3 className="font-heading text-[13px] xl:text-sm font-semibold text-white leading-tight [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">{unit.name}</h3>
+      <h3
+        className={`font-heading text-[13px] xl:text-sm font-bold text-[color:var(--org-ink)] leading-tight ${
+          PALETTES[unit.theme].ink ? "[text-shadow:0_1px_0_rgb(255_255_255/0.35)]" : "[text-shadow:0_1px_2px_rgb(0_0_0/0.25)]"
+        }`}
+      >
+        {unit.name}
+      </h3>
     </div>
   );
   return (
@@ -397,8 +414,8 @@ function CommonDept({ name, note, delay }: { name: string; note: string; delay: 
         className="rounded-lg border-2 border-dashed border-accent/60 bg-accent/5 px-3 py-2.5 text-center shadow-sm hover:shadow-lg hover:shadow-accent/20 transition-shadow"
       >
         <Library className="w-4 h-4 text-accent mx-auto mb-1" />
-        <p className="text-[13px] font-semibold text-foreground leading-snug">{name}</p>
-        <p className="text-[11px] text-muted-foreground mt-0.5">{note}</p>
+        <p className="text-[13px] font-bold text-foreground leading-snug">{name}</p>
+        <p className="text-[11px] font-bold text-muted-foreground mt-0.5">{note}</p>
       </motion.div>
     </div>
   );
