@@ -1,5 +1,7 @@
 // Navigation configuration for S-VYASA mega-menu
 
+import { CODE_ONLINE_COURSES, CODE_SITE } from "./links";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -36,6 +38,8 @@ export interface DivisionSchool {
 export interface Division {
   name: string;
   href?: string;
+  /** `href` is another site: opened in a new tab */
+  external?: boolean;
   icon?: string; // e.g. "laptop", "flask"
   schools?: DivisionSchool[];
   courses?: DivisionCourse[]; // For divisions without schools (CODE, ANVESANA)
@@ -407,13 +411,11 @@ export const navItems: NavItem[] = [
       },
       {
         name: "CODE — Online & Distance Education",
-        href: "/divisions/code",
+        href: CODE_SITE,
+        external: true,
         icon: "laptop",
         courses: [
-          { label: "Distance Learning Portal", href: "https://svyasadde.com/", external: true },
-          { label: "Distance Learning", href: "/divisions/code/schools/distance-learning" },
-          { label: "Online Courses", href: "/divisions/code/schools/online-courses" },
-          { label: "Short Programmes", href: "/divisions/code/schools/short-programmes" },
+          { label: "Online Courses", href: CODE_ONLINE_COURSES, external: true },
         ],
       },
       {

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
+import { CODE_SITE } from "@/config/links";
 import {
   ArrowUpRight,
   BookOpen,
@@ -116,7 +117,7 @@ export const orgUnits: OrgUnit[] = [
         palette: "indigo",
         children: [{ name: "Centre for Advanced Research in Integrative Medicine" }],
       },
-      { name: "CODE – Center for Online and Distance Education", href: "/divisions/code", palette: "purple" },
+      { name: "CODE – Center for Online and Distance Education", href: CODE_SITE, palette: "purple" },
       { name: "Centre for Doctoral Studies", href: "/programs/phd-programmes" },
       { name: "Centre for Short Term Courses" },
     ],
@@ -263,7 +264,11 @@ function ItemBox({ item, delay, size = "school", align = "center" }: {
       style={filled ? FILL : undefined}
       className={`group relative rounded-lg shadow-sm hover:shadow-lg ${C.glow} transition-[box-shadow,border-color] duration-300 ${base}`}
     >
-      {item.href ? (
+      {item.href && /^https?:\/\//.test(item.href) ? (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" className="block">
+          {body}
+        </a>
+      ) : item.href ? (
         <Link to={item.href} className="block">
           {body}
         </Link>

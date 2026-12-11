@@ -8,7 +8,7 @@ import { ScrollToAnchor } from "@/hooks/useScrollToAnchor";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import Index from "./pages/Index";
 import ExternalRedirect from "./components/ExternalRedirect";
-import { CODE_SITE } from "./config/links";
+import { CODE_ONLINE_COURSES, CODE_SITE } from "./config/links";
 import { APPLY_URL } from "./lib/applyLink";
 
 const About = lazy(() => import("./pages/About"));
@@ -112,6 +112,9 @@ const App = () => (
           
           {/* Divisions & Schools */}
           <Route path="/divisions/yoga-humanities/schools/school-of-sports-sciences" element={<Navigate to="/divisions/yoga-humanities" replace />} />
+          {/* CODE lives on its own site */}
+          <Route path="/divisions/code/schools/online-courses" element={<ExternalRedirect to={CODE_ONLINE_COURSES} label="CODE online courses – svyasadde.com" />} />
+          <Route path="/divisions/code/*" element={<ExternalRedirect to={CODE_SITE} label="CODE – svyasadde.com" />} />
           <Route path="/divisions/:slug" element={<DivisionPage />} />
           <Route path="/divisions/:divisionSlug/schools/:schoolSlug" element={<SchoolPage />} />
           

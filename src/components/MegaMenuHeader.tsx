@@ -169,7 +169,18 @@ const DivisionsMegaMenu = ({
                       }`}
                     >
                       {div.icon && <DivisionIcon icon={div.icon} />}
-                      {div.href ? (
+                      {div.href && div.external ? (
+                        <a
+                          href={div.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium leading-tight flex-1 hover:text-primary"
+                          onClick={onLinkClick}
+                        >
+                          {div.name}
+                          <ExternalLink className="inline-block w-3 h-3 ml-1 -mt-0.5 opacity-50" aria-hidden />
+                        </a>
+                      ) : div.href ? (
                         <Link to={div.href} className="text-sm font-medium leading-tight flex-1 hover:text-primary" onClick={onLinkClick}>{div.name}</Link>
                       ) : (
                         <span className="text-sm font-medium leading-tight flex-1">{div.name}</span>
@@ -601,7 +612,15 @@ const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                               <div className="p-4 space-y-4">
                                 {item.divisions.map((div) => (
                                   <div key={div.name}>
-                                    <h4 className="text-gold text-base font-semibold mb-2">{div.name}</h4>
+                                    <h4 className="text-gold text-base font-semibold mb-2">
+                                      {div.href && div.external ? (
+                                        <a href={div.href} target="_blank" rel="noopener noreferrer">
+                                          {div.name} ↗
+                                        </a>
+                                      ) : (
+                                        div.name
+                                      )}
+                                    </h4>
                                     {div.schools?.map((school) => (
                                       <div key={school.name} className="mb-2">
                                         <p className={`text-white/50 text-sm mb-1 ${school.italic ? "italic" : "font-medium"}`}>{school.name}</p>

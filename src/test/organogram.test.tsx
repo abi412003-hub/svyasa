@@ -73,6 +73,9 @@ describe("Organogram", () => {
     expect(link("School of Computer Sciences & Applications (CSA)")).toBe("/divisions/yoga-physical-sciences/schools/school-of-computer-sciences");
     expect(link("School of Engineering & Technology (ET)")).toBe("/divisions/yoga-physical-sciences/schools/school-of-engineering");
     expect(link("ANVESANA – Advanced Research Laboratories")).toBe("/research/carim");
+    const code = screen.getByText("CODE – Center for Online and Distance Education").closest("a");
+    expect(code?.getAttribute("href")).toBe("https://svyasadde.com/");
+    expect(code?.getAttribute("target")).toBe("_blank");
     expect(link("Centre for Doctoral Studies")).toBe("/programs/phd-programmes");
     ["IKS Centre", "School of Design (UID)", "Centre for Short Term Courses", "Arogyadhama Health Home"].forEach((name) =>
       expect(screen.queryByRole("link", { name })).toBeNull(),
